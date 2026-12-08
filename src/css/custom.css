@@ -108,3 +108,33 @@ article :is(p, li, td, th, dd, blockquote, figcaption) a:not(.hash-link):not(.bu
 main p a:not([class]):hover {
   text-decoration-thickness: 2px;
 }
+
+/*
+ * Page title row: the page title (h1) and the "Copy page" menu side by
+ * side (src/theme/MDXComponents.js). On narrow screens the menu wraps
+ * under the title.
+ */
+.page-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  column-gap: 1.5rem;
+  row-gap: 0.25rem;
+  margin-bottom: var(--ifm-leading);
+}
+
+.page-title-row > h1 {
+  flex: 1 1 16rem;
+  margin-bottom: 0;
+}
+
+@media (max-width: 576px) {
+  .page-title-row {
+    flex-direction: column;
+    row-gap: 0.75rem;
+  }
+  .page-title-row > h1 {
+    flex: none;
+  }
+}

@@ -8,7 +8,9 @@
  * site index: a hidden note (with a link to llms.txt) at the top of each
  * HTML page's <body>, and the TWIN_DIRECTIVE line at the top of each
  * twin. And it checks that no twin still has a root-relative link to a
- * page, such as `](/about)`, outside code (those should be absolute).
+ * page, such as `](/about)`, outside code (those should be absolute),
+ * and that no twin still has MDX/JSX site code (imports, components,
+ * className, require()) outside code, so copied Markdown is plain.
  *
  * Run against a completed `build/` (i.e. after `npm run build`, which
  * also runs the `postbuild` generator at scripts/generate-llm-content.mjs
@@ -32,6 +34,7 @@ import {
   LLMS_TXT_URL,
   TWIN_DIRECTIVE,
   collectPages,
+  findMdxLeftovers,
   rewriteInternalLinks,
   existsSync,
   mdTwinPublicHref,
@@ -66,6 +69,9 @@ function checkRoute(route, label, failures) {
   }
   if (rewriteInternalLinks(md) !== md) {
     failures.push(`${label}: ${path.relative(BUILD_DIR, mdFile)} still has root-relative page links (e.g. \`](/about)\`).`);
+  }
+  for (const {line, text} of findMdxLeftovers(md)) {
+    failures.push(`${label}: ${path.relative(BUILD_DIR, mdFile)} line ${line} still has MDX/JSX site code: ${text}`);
   }
 }
 

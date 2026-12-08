@@ -177,3 +177,113 @@ export function rewriteInternalLinks(raw) {
 }
 
 export {mkdirSync, existsSync};
+
+/**
+ * Turn MDX-only code in a published twin into plain Markdown, so a person
+ * who copies the page (or an agent that reads it) gets text, not site code.
+ * The source files keep their MDX. Lines inside fenced code blocks are left
+ * alone. What changes:
+ *
+ *   - Front matter keeps only `title` and `description`; site settings
+ *     such as `sidebar_position` are dropped.
+ *   - `import …` / `export …` lines are removed (MDX module code).
+ *   - `<SampleGrid items={name} />` becomes a Markdown list of the cards in
+ *     `sampleData[name]` (from src/components/SampleGrid/data.js).
+ *   - A JSX `<img src={require('@site/static/…').default} alt="…" />`
+ *     becomes a Markdown image with an absolute URL, and the layout
+ *     `<div className={…}>` wrapped around it is dropped.
+ *
+ * Anything else that looks like JSX is left as is, and md-twin-checker
+ * flags it (see findMdxLeftovers), so a new component can't slip through.
+ */
+export function stripMdxForTwin(raw, sampleData = {}) {
+  const fm = raw.match(FRONTMATTER);
+  if (fm) {
+    const keep = fm[0]
+      .split(/\r?\n/)
+      .filter((l) => /^(title|description):/.test(l));
+    raw = (keep.length ? `---\n${keep.join('\n')}\n---\n` : '') + raw.slice(fm[0].length);
+  }
+  const lines = raw.split('\n');
+  const out = [];
+  let inFence = null;
+  let inImport = false;
+  for (const line of lines) {
+    const fence = line.match(/^\s*(`{3,}|~{3,})/);
+    if (fence) {
+      if (!inFence) inFence = fence[1][0];
+      else if (fence[1][0] === inFence) inFence = null;
+      out.push(line);
+      continue;
+    }
+    if (inFence) {
+      out.push(line);
+      continue;
+    }
+    if (inImport) {
+      if (/;\s*$/.test(line) || /from\s+['"][^'"]+['"]\s*;?\s*$/.test(line)) inImport = false;
+      continue;
+    }
+    if (/^(import|export)\s/.test(line)) {
+      const done = /;\s*$/.test(line) || /from\s+['"][^'"]+['"]\s*;?\s*$/.test(line) || /^import\s+['"]/.test(line);
+      if (!done) inImport = true;
+      continue;
+    }
+    const grid = line.match(/^\s*<SampleGrid\s+items=\{(\w+)\}\s*\/>\s*$/);
+    if (grid) {
+      const items = sampleData[grid[1]];
+      if (!Array.isArray(items)) {
+        throw new Error(`No sample data named "${grid[1]}" for <SampleGrid> in a Markdown twin.`);
+      }
+      for (const item of items) {
+        const href = item.href.startsWith('/') ? `${SITE_URL}${item.href}` : item.href;
+        out.push(`- **[${item.title}](${href})** (${item.meta}): ${item.blurb}`);
+      }
+      continue;
+    }
+    out.push(line);
+  }
+
+  let text = out.join('\n');
+  // JSX images that use require() -> Markdown images with absolute URLs.
+  text = text.replace(
+    /<img\b[^>]*?src=\{require\(['"]@site\/static\/([^'"]+)['"]\)\.default\}[^>]*?\/>/gs,
+    (whole, file) => {
+      const alt = (whole.match(/\balt="([^"]*)"/) || [])[1] || '';
+      return `![${alt}](${SITE_URL}/${file})`;
+    }
+  );
+  // Layout-only wrappers: <div className={…}> … </div> around plain content.
+  text = text.replace(/^<div\s+className=\{[^}]*\}>\s*\n([\s\S]*?)\n<\/div>[ \t]*$/gm, (whole, inner) =>
+    inner.replace(/^\s+/gm, '')
+  );
+  return text.replace(/\n{3,}/g, '\n\n');
+}
+
+/**
+ * Lines in a published twin that still look like MDX/JSX code (outside
+ * fenced code blocks). Used by md-twin-checker. Returns [{line, text}].
+ */
+export function findMdxLeftovers(raw) {
+  const found = [];
+  let inFence = null;
+  raw.split('\n').forEach((line, i) => {
+    const fence = line.match(/^\s*(`{3,}|~{3,})/);
+    if (fence) {
+      if (!inFence) inFence = fence[1][0];
+      else if (fence[1][0] === inFence) inFence = null;
+      return;
+    }
+    if (inFence) return;
+    const noCode = line.replace(/`[^`]*`/g, '');
+    if (
+      /^(import|export)\s/.test(noCode) ||
+      /<[A-Z][A-Za-z0-9]*[\s/>]/.test(noCode) ||
+      /\bclassName=/.test(noCode) ||
+      /\brequire\(/.test(noCode)
+    ) {
+      found.push({line: i + 1, text: line.trim()});
+    }
+  });
+  return found;
+}
