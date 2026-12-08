@@ -4,6 +4,12 @@
  * matching Markdown twin (<route>/index.md) and an
  * `<link rel="alternate" type="text/markdown">` tag pointing at it.
  *
+ * It also checks the two llms.txt directives that help agents find the
+ * site index: a hidden note (with a link to llms.txt) at the top of each
+ * HTML page's <body>, and the TWIN_DIRECTIVE line at the top of each
+ * twin. And it checks that no twin still has a root-relative link to a
+ * page, such as `](/about)`, outside code (those should be absolute).
+ *
  * Run against a completed `build/` (i.e. after `npm run build`, which
  * also runs the `postbuild` generator at scripts/generate-llm-content.mjs
  * that this check verifies).
@@ -23,7 +29,10 @@ import path from 'node:path';
 import {
   BUILD_DIR,
   HOME_ROUTE,
+  LLMS_TXT_URL,
+  TWIN_DIRECTIVE,
   collectPages,
+  rewriteInternalLinks,
   existsSync,
   mdTwinPublicHref,
   routeToBuildDir,
@@ -47,6 +56,17 @@ function checkRoute(route, label, failures) {
   if (!html.includes(expectedTag)) {
     failures.push(`${label}: ${path.relative(BUILD_DIR, htmlFile)} is missing the tag ${expectedTag}`);
   }
+  const directive = html.match(/<body[^>]*>\s*<div data-llms-txt-directive[^>]*>([\s\S]*?)<\/div>/i);
+  if (!directive || !directive[1].includes(`href="${LLMS_TXT_URL}"`)) {
+    failures.push(`${label}: ${path.relative(BUILD_DIR, htmlFile)} is missing the hidden llms.txt directive at the top of <body>.`);
+  }
+  const md = readFileSync(mdFile, 'utf8');
+  if (!md.includes(TWIN_DIRECTIVE)) {
+    failures.push(`${label}: ${path.relative(BUILD_DIR, mdFile)} is missing the llms.txt directive line.`);
+  }
+  if (rewriteInternalLinks(md) !== md) {
+    failures.push(`${label}: ${path.relative(BUILD_DIR, mdFile)} still has root-relative page links (e.g. \`](/about)\`).`);
+  }
 }
 
 function main() {
@@ -69,7 +89,7 @@ function main() {
     process.exit(1);
   }
 
-  console.log(`[md-twin-checker] PASS — all ${checkedCount} page(s) have a Markdown twin and alternate-link tag.`);
+  console.log(`[md-twin-checker] PASS — all ${checkedCount} page(s) have a Markdown twin, alternate-link tag, and llms.txt directives.`);
 }
 
 main();
