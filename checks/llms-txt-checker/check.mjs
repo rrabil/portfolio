@@ -17,10 +17,12 @@
 
 import {readFileSync} from 'node:fs';
 import path from 'node:path';
-import {BASE_URL, BUILD_DIR, HOME_ROUTE, collectPages, existsSync, routeToBuildDir} from '../../scripts/lib/pages.mjs';
+import {BUILD_DIR, HOME_ROUTE, SITE_URL, collectPages, existsSync, mdTwinAbsoluteUrl} from '../../scripts/lib/pages.mjs';
 
+// Each llms.txt entry links straight to the page's Markdown twin, as an
+// absolute URL: https://portfolio.richardrabil.com/about/index.md
 function expectedUrl(route) {
-  return BASE_URL + route.replace(/^\//, '');
+  return mdTwinAbsoluteUrl(route);
 }
 
 function parseLlmsTxtUrls(llmsTxt) {
@@ -48,11 +50,12 @@ function main() {
 
   const missingFromLlmsTxt = [...expectedUrls].filter((url) => !actualUrls.has(url));
   const staleInLlmsTxt = [...actualUrls].filter((url) => {
-    // A page exists in the build output at <url minus BASE_URL>/index.html.
-    if (!url.startsWith(BASE_URL)) return false; // not a page link (e.g. an external URL) — not our concern
-    const route = '/' + url.slice(BASE_URL.length);
-    const htmlFile = path.join(routeToBuildDir(route), 'index.html');
-    return !existsSync(htmlFile);
+    // A twin URL maps to a file in the build output: <url minus SITE_URL>.
+    // Both the twin and the HTML page next to it must still exist.
+    if (!url.startsWith(SITE_URL + '/')) return false; // not one of our pages (e.g. an external URL) — not our concern
+    const mdFile = path.join(BUILD_DIR, ...url.slice(SITE_URL.length).split('/').filter(Boolean));
+    const htmlFile = path.join(path.dirname(mdFile), 'index.html');
+    return !existsSync(mdFile) || !existsSync(htmlFile);
   });
 
   if (missingFromLlmsTxt.length > 0 || staleInLlmsTxt.length > 0) {

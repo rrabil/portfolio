@@ -18,6 +18,11 @@ export const BUILD_DIR = path.join(ROOT, 'build');
 // Must match `baseUrl` in docusaurus.config.js.
 export const BASE_URL = '/';
 
+// Must match `url` in docusaurus.config.js (no trailing slash). Used to
+// build the absolute links that agents need: llms.txt entries, the
+// llms.txt directives, and internal links inside the Markdown twins.
+export const SITE_URL = 'https://portfolio.richardrabil.com';
+
 export const PAGE_SOURCE_ROOTS = [
   {dir: path.join(ROOT, 'src', 'pages'), routePrefix: ''},
   {dir: path.join(ROOT, 'docs'), routePrefix: 'docs'},
@@ -105,6 +110,70 @@ export function collectPages() {
     }
   }
   return pages;
+}
+
+// /about -> https://portfolio.richardrabil.com/about/index.md
+export function mdTwinAbsoluteUrl(route) {
+  return SITE_URL + mdTwinPublicHref(route);
+}
+
+export const LLMS_TXT_URL = `${SITE_URL}/llms.txt`;
+
+// The line added to the top of every published twin (after front matter).
+export const TWIN_DIRECTIVE = `> For the complete documentation index, see [llms.txt](${LLMS_TXT_URL})`;
+
+const FRONTMATTER = /^---\r?\n[\s\S]*?\r?\n---\r?\n?/;
+
+/** Put TWIN_DIRECTIVE after the front matter (or at the top if none). */
+export function addTwinDirective(raw) {
+  if (raw.includes(TWIN_DIRECTIVE)) return raw;
+  const fm = raw.match(FRONTMATTER);
+  const head = fm ? fm[0].replace(/\r?\n?$/, '\n') : '';
+  const rest = fm ? raw.slice(fm[0].length).replace(/^(\r?\n)+/, '') : raw;
+  return `${head}${fm ? '\n' : ''}${TWIN_DIRECTIVE}\n\n${rest}`;
+}
+
+/**
+ * Rewrite root-relative Markdown links to page routes into absolute URLs
+ * with a trailing slash: `](/about)` -> `](https://…/about/)`, and
+ * `](/x#y)` -> `](https://…/x/#y)`. GitHub Pages redirects `/about` to
+ * `/about/`, and a root-relative link means nothing once an agent has
+ * copied the Markdown somewhere else.
+ *
+ * Left alone: external links, `#anchor` links, file paths with an
+ * extension (images, PDFs), and anything inside fenced code blocks or
+ * inline code.
+ */
+export function rewriteInternalLinks(raw) {
+  const rewriteLine = (line) =>
+    line
+      .split(/(`[^`]*`)/)
+      .map((part, i) =>
+        i % 2 === 1
+          ? part
+          : part.replace(/\]\((\/[^)\s#?]*)([?#][^)\s]*)?\)/g, (whole, p, suffix = '') => {
+              if (p.startsWith('//')) return whole; // protocol-relative: external
+              const last = p.split('/').pop();
+              if (/\.[a-z0-9]+$/i.test(last)) return whole; // a file, not a page
+              const withSlash = p.endsWith('/') ? p : `${p}/`;
+              return `](${SITE_URL}${withSlash}${suffix})`;
+            })
+      )
+      .join('');
+
+  let inFence = null;
+  return raw
+    .split('\n')
+    .map((line) => {
+      const fence = line.match(/^\s*(`{3,}|~{3,})/);
+      if (fence) {
+        if (!inFence) inFence = fence[1][0];
+        else if (fence[1][0] === inFence) inFence = null;
+        return line;
+      }
+      return inFence ? line : rewriteLine(line);
+    })
+    .join('\n');
 }
 
 export {mkdirSync, existsSync};
