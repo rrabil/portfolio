@@ -11,7 +11,8 @@
  *   3. Inserts a hidden llms.txt directive at the top of that page's
  *      HTML <body>, so an agent that lands on any page can find the
  *      site index and the page's own Markdown twin.
- *   4. In the published twin only (never the source file): adds an
+ *   4. In the published twin only (never the source file): turns MDX
+ *      code (imports, components, JSX images) into plain Markdown, adds an
  *      llms.txt directive line after the front matter, and rewrites
  *      internal links to absolute URLs with a trailing slash.
  *   5. Regenerates llms.txt at the site root from page frontmatter,
@@ -45,7 +46,19 @@ import {
   mkdirSync,
   rewriteInternalLinks,
   routeToBuildDir,
+  ROOT,
+  stripMdxForTwin,
 } from './lib/pages.mjs';
+
+// Card data for <SampleGrid> on the Work page, so the twin can list the
+// cards as plain Markdown. Loaded from source text (not a file import)
+// because package.json has no "type": "module" and data.js uses `export`.
+async function loadSampleData() {
+  const file = path.join(ROOT, 'src', 'components', 'SampleGrid', 'data.js');
+  const code = readFileSync(file, 'utf8');
+  return import(`data:text/javascript;base64,${Buffer.from(code).toString('base64')}`);
+}
+
 
 const HOME_ENTRY = {
   title: 'Richard Rabil — Principal Technical Writer · Knowledge Architecture · Content Engineering',
@@ -104,25 +117,26 @@ function injectHtmlDirective(htmlFile, route) {
   writeFileSync(htmlFile, html.slice(0, at) + directive + html.slice(at));
 }
 
-function publishTwin(route, raw) {
+function publishTwin(route, raw, sampleData) {
   const buildDir = routeToBuildDir(route);
   mkdirSync(buildDir, {recursive: true});
-  writeFileSync(path.join(buildDir, 'index.md'), addTwinDirective(rewriteInternalLinks(raw)));
+  writeFileSync(path.join(buildDir, 'index.md'), addTwinDirective(rewriteInternalLinks(stripMdxForTwin(raw, sampleData))));
   const htmlFile = path.join(buildDir, 'index.html');
   injectAlternateLink(htmlFile, mdTwinPublicHref(route));
   injectHtmlDirective(htmlFile, route);
 }
 
-function main() {
+async function main() {
+  const sampleData = await loadSampleData();
   const pages = collectPages();
   for (const page of pages) {
-    publishTwin(page.route, page.raw);
+    publishTwin(page.route, page.raw, sampleData);
   }
 
   if (!existsSync(HOME_SOURCE)) {
     throw new Error(`Expected the homepage's hand-authored Markdown twin at ${HOME_SOURCE}.`);
   }
-  publishTwin(HOME_ROUTE, readFileSync(HOME_SOURCE, 'utf8'));
+  publishTwin(HOME_ROUTE, readFileSync(HOME_SOURCE, 'utf8'), sampleData);
 
   pages.sort((a, b) => a.route.localeCompare(b.route));
 
@@ -150,4 +164,7 @@ function main() {
   );
 }
 
-main();
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
