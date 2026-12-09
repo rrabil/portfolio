@@ -135,3 +135,111 @@
     display: none;
   }
 }
+
+/* Topic filter chips (TopicFilter.js) and the matching tags on each card. */
+
+.filter {
+  margin: 28px 0 8px;
+}
+
+.filterLabel {
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  font: inherit;
+  font-size: 0.88rem;
+  line-height: 1.2;
+  padding: 7px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--chip-border);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.chip:hover {
+  border-color: var(--accent);
+  background: var(--bg-surface-hover);
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.chipSelected,
+.chipSelected:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.cardTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.cardTag {
+  font-size: 0.7rem;
+  line-height: 1.2;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--chip-border);
+  color: var(--text-muted);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* FilterSection wraps each Work section in a <section>. Docusaurus spaces
+   headings and paragraphs only when they sit directly in .markdown, so
+   repeat its rules here to keep the page spacing exactly as before. */
+.filterSection > h2 {
+  --ifm-h2-font-size: 2rem;
+  margin-bottom: calc(var(--ifm-heading-vertical-rhythm-bottom) * var(--ifm-leading));
+  margin-top: calc(var(--ifm-h2-vertical-rhythm-top) * var(--ifm-leading));
+}
+
+.filterSection > p {
+  margin-bottom: var(--ifm-leading);
+}
+
+@media (width <= 576px) {
+  .filterSection > h2 {
+    --ifm-h2-font-size: 1.5rem;
+  }
+}
+
+.filterSection:last-child > :last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 640px) {
+  .chipRow {
+    gap: 8px;
+  }
+
+  .chip {
+    font-size: 0.82rem;
+    padding: 6px 12px;
+  }
+}

@@ -1,5 +1,6 @@
 import React from 'react';
 import {useBaseUrlUtils} from '@docusaurus/useBaseUrl';
+import {useTopic, matches} from './filterStore';
 import styles from './styles.module.css';
 
 function ExternalIcon() {
@@ -20,9 +21,10 @@ function ExternalIcon() {
 
 export default function SampleGrid({items}) {
   const {withBaseUrl} = useBaseUrlUtils();
+  const topic = useTopic();
   return (
     <div className={styles.cardRow}>
-      {items.map((item) => (
+      {items.filter((item) => matches(item, topic)).map((item) => (
         <a
           className={`${styles.card} ${styles.cardWithThumb}`}
           href={item.internal ? withBaseUrl(item.href) : item.href}
@@ -44,6 +46,17 @@ export default function SampleGrid({items}) {
             <span className={styles.cardMeta}>{item.meta}</span>
             <h3>{item.title}</h3>
             {item.blurb && <p>{item.blurb}</p>}
+            {item.tags && item.tags.length > 0 && (
+              <span className={styles.cardTags}>
+                <span className={styles.srOnly}>Topics: </span>
+                {item.tags.map((tag, i) => (
+                  <span className={styles.cardTag} key={tag}>
+                    {tag}
+                    {i < item.tags.length - 1 && <span className={styles.srOnly}>, </span>}
+                  </span>
+                ))}
+              </span>
+            )}
             <span className={styles.cardRead}>
               {item.readLabel}
               <ExternalIcon />

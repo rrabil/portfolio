@@ -6,11 +6,17 @@ description: Published, production work in three practices—technical communica
 ---
 
 import SampleGrid from '@site/src/components/SampleGrid';
+import TopicFilter from '@site/src/components/SampleGrid/TopicFilter';
+import FilterSection from '@site/src/components/SampleGrid/FilterSection';
 import {technicalWriting, iaKm, aiKnowledge, careerCraft} from '@site/src/components/SampleGrid/data';
 
 # Work
 
 My work falls into three practices that build on each other: technical communication (the docs people read), knowledge architecture (the structure under the docs), and content engineering (the systems that run them). In some cases the original venue is paywalled, and I've linked to an archived copy on my blog instead.
+
+<TopicFilter />
+
+<FilterSection items={technicalWriting}>
 
 ## Technical Communication
 
@@ -18,11 +24,19 @@ Technical writing and documentation for SaaS and enterprise products: user, admi
 
 <SampleGrid items={technicalWriting} />
 
+</FilterSection>
+
+<FilterSection items={iaKm}>
+
 ## Knowledge Architecture
 
 Information architecture, content models, taxonomy, and knowledge management: the structure that keeps docs findable, consistent, and ready for AI.
 
 <SampleGrid items={iaKm} />
+
+</FilterSection>
+
+<FilterSection items={aiKnowledge}>
 
 ## Content Engineering
 
@@ -32,8 +46,14 @@ Most of the content engineering work I do professionally is proprietary and can'
 
 <SampleGrid items={aiKnowledge} />
 
+</FilterSection>
+
+<FilterSection items={careerCraft}>
+
 ## Career & Craft
 
 Writing on the craft of technical communication.
 
 <SampleGrid items={careerCraft} />
+
+</FilterSection>

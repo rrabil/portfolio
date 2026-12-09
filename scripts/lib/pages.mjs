@@ -188,7 +188,11 @@ export {mkdirSync, existsSync};
  *     such as `sidebar_position` are dropped.
  *   - `import …` / `export …` lines are removed (MDX module code).
  *   - `<SampleGrid items={name} />` becomes a Markdown list of the cards in
- *     `sampleData[name]` (from src/components/SampleGrid/data.js).
+ *     `sampleData[name]` (from src/components/SampleGrid/data.js), each
+ *     ending with its topics (the card's `tags` list).
+ *   - The Work page's filter code is dropped: the `<TopicFilter />` chip row
+ *     (it only works with JavaScript) and the `<FilterSection …>` /
+ *     `</FilterSection>` wrapper lines (the content inside them stays).
  *   - A JSX `<img src={require('@site/static/…').default} alt="…" />`
  *     becomes a Markdown image with an absolute URL, and the layout
  *     `<div className={…}>` wrapped around it is dropped.
@@ -229,6 +233,9 @@ export function stripMdxForTwin(raw, sampleData = {}) {
       if (!done) inImport = true;
       continue;
     }
+    if (/^\s*(<TopicFilter\s*\/>|<FilterSection\b[^>]*>|<\/FilterSection>)\s*$/.test(line)) {
+      continue;
+    }
     const grid = line.match(/^\s*<SampleGrid\s+items=\{(\w+)\}\s*\/>\s*$/);
     if (grid) {
       const items = sampleData[grid[1]];
@@ -237,7 +244,8 @@ export function stripMdxForTwin(raw, sampleData = {}) {
       }
       for (const item of items) {
         const href = item.href.startsWith('/') ? `${SITE_URL}${item.href}` : item.href;
-        out.push(`- **[${item.title}](${href})** (${item.meta}): ${item.blurb}`);
+        const topics = item.tags && item.tags.length ? ` Topics: ${item.tags.join(', ')}.` : '';
+        out.push(`- **[${item.title}](${href})** (${item.meta}): ${item.blurb}${topics}`);
       }
       continue;
     }
