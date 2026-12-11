@@ -30,6 +30,8 @@ const config = {
     locales: ['en'],
   },
 
+  plugins: ['./plugins/work-tags.mjs'],
+
   presets: [
     [
       'classic',

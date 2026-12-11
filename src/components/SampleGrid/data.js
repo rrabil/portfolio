@@ -1,8 +1,8 @@
-// Work card data. Each card has one `tags` list: plain topic names, kept in
-// the same simple form as the `tags` list in a sample.meta.yml file, so the
-// tags can come from there later. The Work page builds its topic filter
-// chips from these lists (see TopicFilter.js). Reuse an existing tag where
-// one fits; each new tag adds a new chip to the filter row.
+// Work card data. Each card has one `tags` list of keys from docs/tags.yml
+// (the same form as the `tags` list in a sample.meta.yml file, so the tags
+// can come from there later). The build fails on a key that is not in
+// docs/tags.yml. The Work page builds its filter chips from these lists
+// (see TopicFilter.js); each tag a card uses becomes a chip.
 
 export const technicalWriting = [
   {
@@ -12,7 +12,7 @@ export const technicalWriting = [
     href: 'https://docs.oracle.com/en/industries/utilities/digital-self-service/energy-management-overview/energy_use_view_residential.html',
     readLabel: 'Read the documentation',
     thumb: '/img/samples/dss-solar-bidirectional.webp',
-    tags: ['Product docs', 'Energy and utilities'],
+    tags: ['oracle-utilities', 'user-documentation'],
   },
   {
     meta: 'User Guide',
@@ -21,7 +21,7 @@ export const technicalWriting = [
     href: 'https://docs.oracle.com/en/industries/utilities/opower-analytics-visualization/opower-av-user-guide/get-started-opower-av.html#GUID-46E22F9F-E5D5-41C6-829C-06803B7B0350',
     readLabel: 'Read the documentation',
     thumb: '/img/samples/av-user-guide.webp',
-    tags: ['Product docs', 'Data and analytics', 'Energy and utilities'],
+    tags: ['oracle-utilities', 'user-documentation'],
   },
   {
     meta: 'Integration Guide',
@@ -30,7 +30,7 @@ export const technicalWriting = [
     href: 'https://docs.oracle.com/en/industries/utilities/digital-self-service/energy-management-widget-integration-guide/improving_user_experience_scenarios_with_custom_events.html',
     readLabel: 'Read the documentation',
     thumb: '/img/samples/widget-integration-guide.webp',
-    tags: ['Developer docs', 'Energy and utilities'],
+    tags: ['oracle-utilities', 'developer-documentation'],
   },
   {
     meta: 'Admin Guide',
@@ -39,7 +39,7 @@ export const technicalWriting = [
     href: 'https://docs.oracle.com/en/industries/utilities/data-intelligence/266/data-intelligence-admin-guide/about-oracle-utilities-data-intelligence.html',
     readLabel: 'Read the documentation',
     thumb: '/img/samples/admin-guide-object-storage.webp',
-    tags: ['Product docs', 'Data and analytics', 'Energy and utilities'],
+    tags: ['oracle-utilities', 'admin-documentation'],
   },
   {
     meta: 'Technical Specification',
@@ -48,7 +48,7 @@ export const technicalWriting = [
     href: 'https://docs.oracle.com/en/industries/utilities/opower-platform/data-transfer/rates-data-file-specifications.html#GUID-0973077D-0779-414D-97AD-F687C19345DB',
     readLabel: 'Read the documentation',
     thumb: '/img/samples/data-transfer-spec.webp',
-    tags: ['Developer docs', 'Data and analytics', 'Energy and utilities'],
+    tags: ['oracle-utilities', 'developer-documentation', 'data-specifications'],
   },
   {
     meta: 'Overview Guide',
@@ -57,7 +57,7 @@ export const technicalWriting = [
     href: 'https://docs.oracle.com/en/industries/utilities/business-customer-engagement/business-customer-engagement-overview/power_view.html',
     readLabel: 'Read the documentation',
     thumb: '/img/samples/bce-power-view.webp',
-    tags: ['Product docs', 'Energy and utilities'],
+    tags: ['oracle-utilities', 'user-documentation'],
   },
   {
     meta: 'Interactive Technical Report',
@@ -66,7 +66,7 @@ export const technicalWriting = [
     href: 'https://storytelling.richardrabil.com/',
     readLabel: 'Explore the report',
     thumb: '/img/samples/storytelling-report-site.webp',
-    tags: ['Authoring tools', 'Games'],
+    tags: ['research', 'game-design'],
   },
   {
     meta: 'Instructional Design',
@@ -75,7 +75,7 @@ export const technicalWriting = [
     href: 'https://www.youtube.com/watch?v=fbQ2ypdel0I',
     readLabel: 'Watch the video',
     thumb: '/img/samples/robohelp-video.webp',
-    tags: ['Authoring tools', 'Training'],
+    tags: ['adobe-robohelp', 'instructional-design'],
   },
   {
     meta: 'Writing Workshop',
@@ -84,7 +84,7 @@ export const technicalWriting = [
     href: '/files/Procedure-Writing-Workshop.pdf',
     readLabel: 'View deck',
     thumb: '/img/samples/procedure-writing-workshop.webp',
-    tags: ['Training', 'Writing craft'],
+    tags: ['instructional-design', 'writing-craft'],
     internal: true,
   },
   {
@@ -94,7 +94,7 @@ export const technicalWriting = [
     href: 'https://gamedesigndoc.richardrabil.com/',
     readLabel: 'Explore the design doc',
     thumb: '/img/samples/calydon-design-doc-site.webp',
-    tags: ['Games', 'Docs-as-code'],
+    tags: ['mkdocs', 'game-design', 'docs-as-code'],
   },
 ];
 
@@ -106,7 +106,7 @@ export const iaKm = [
     href: 'https://richardrabil.com/2020/04/20/some-suggestions-for-content-reuse/',
     readLabel: 'Read the piece',
     thumb: '/img/samples/content-reuse.webp',
-    tags: ['Information architecture', 'Content strategy'],
+    tags: ['content-reuse', 'information-architecture'],
   },
   {
     meta: 'Article · Intercom (archived)',
@@ -115,7 +115,7 @@ export const iaKm = [
     href: 'https://richardrabil.com/2023/12/21/my-article-from-stc-intercom-content-strategy-in-action-how-documentation-can-enable-sales/',
     readLabel: 'Read the piece',
     thumb: '/img/samples/stc-intercom-article.webp',
-    tags: ['Content strategy'],
+    tags: ['content-strategy'],
   },
   {
     meta: 'Article · A List Apart',
@@ -124,7 +124,7 @@ export const iaKm = [
     href: 'https://alistapart.com/article/order-out-of-chaos-patterns-of-organization-for-writing-on-the-job',
     readLabel: 'Read the piece',
     thumb: '/img/samples/alistapart-article.webp',
-    tags: ['Information architecture', 'Writing craft'],
+    tags: ['information-architecture', 'writing-craft'],
   },
   {
     meta: 'Article · Intercom (archived)',
@@ -133,7 +133,7 @@ export const iaKm = [
     href: 'https://richardrabil.com/2018/06/12/my-article-from-stc-intercom-designing-wiki-templates-for-todays-web/',
     readLabel: 'Read the piece',
     thumb: '/img/samples/wiki-template.webp',
-    tags: ['Knowledge management', 'Information architecture'],
+    tags: ['knowledge-management', 'content-modeling'],
   },
   {
     meta: 'Presentation · SlideShare',
@@ -142,7 +142,7 @@ export const iaKm = [
     href: 'https://www.slideshare.net/slideshow/getting-organized-practical-guidelines-for-documentation-scalability/41119405',
     readLabel: 'View slides',
     thumb: '/img/samples/getting-organized-slide2.webp',
-    tags: ['Information architecture', 'Knowledge management'],
+    tags: ['information-architecture', 'content-governance'],
   },
 ];
 
@@ -154,7 +154,7 @@ export const aiKnowledge = [
     href: 'https://richardrabil.com/2026/08/08/on-delegating-tech-writing-to-ai-what-we-gain-and-what-we-lose/',
     readLabel: 'Read the piece',
     thumb: '/img/samples/ai-delegating.webp',
-    tags: ['AI'],
+    tags: ['ai-workflow-design'],
   },
   {
     meta: 'Article',
@@ -163,7 +163,7 @@ export const aiKnowledge = [
     href: 'https://richardrabil.com/2026/02/28/technical-writing-is-dead-long-live-technical-writing/',
     readLabel: 'Read the piece',
     thumb: '/img/samples/tw-is-dead.webp',
-    tags: ['AI'],
+    tags: ['ai-workflow-design'],
   },
   {
     meta: 'Article',
@@ -172,7 +172,7 @@ export const aiKnowledge = [
     href: 'https://richardrabil.com/2025/09/04/experiments-with-generative-ai-simple-use-cases-for-technical-writing-and-reflections-on-writer-responsibility/',
     readLabel: 'Read the piece',
     thumb: '/img/samples/genai-experiments.webp',
-    tags: ['AI'],
+    tags: ['ai-workflow-design', 'prompt-design'],
   },
 ];
 
@@ -184,7 +184,7 @@ export const careerCraft = [
     href: 'https://document360.com/blog/why-aesthetics-matter-in-technical-docs-with-richard-oracle/',
     readLabel: 'Listen to the episode',
     thumb: '/img/samples/podcast-document360.webp',
-    tags: ['Design and usability'],
+    tags: ['usability'],
   },
   {
     meta: 'Article',
@@ -193,7 +193,7 @@ export const careerCraft = [
     href: 'https://richardrabil.com/2024/08/18/the-best-books-on-technical-writing-an-in-depth-analysis/',
     readLabel: 'Read the piece',
     thumb: '/img/samples/best-books.webp',
-    tags: ['Writing craft'],
+    tags: ['writing-craft'],
   },
   {
     meta: 'Article',
@@ -202,7 +202,7 @@ export const careerCraft = [
     href: 'https://richardrabil.com/2023/12/04/theres-no-such-thing-as-an-optimal-technical-writer-to-developer-ratio/',
     readLabel: 'Read the piece',
     thumb: '/img/samples/writer-ratio.webp',
-    tags: ['Teams and hiring'],
+    tags: ['team-leadership'],
   },
   {
     meta: 'Article',
@@ -211,7 +211,7 @@ export const careerCraft = [
     href: 'https://richardrabil.com/2023/05/17/notes-on-further-research-into-aesthetics-and-usability-and-what-it-means-for-technical-writers/',
     readLabel: 'Read the piece',
     thumb: '/img/samples/aesthetics-usability.webp',
-    tags: ['Design and usability'],
+    tags: ['usability', 'research'],
   },
   {
     meta: 'Article',
@@ -220,7 +220,7 @@ export const careerCraft = [
     href: 'https://richardrabil.com/2018/08/10/do-technical-writers-dream-of-arbortext-editor/',
     readLabel: 'Read the piece',
     thumb: '/img/samples/arbortext-dream.webp',
-    tags: ['Authoring tools'],
+    tags: ['arbortext-editor', 'dita'],
   },
   {
     meta: 'Article · TechWhirl',
@@ -229,7 +229,7 @@ export const careerCraft = [
     href: 'https://techwhirl.com/how-to-be-amazing-tech-comm-job-applicant-tips-tech-comm-hiring-manager/',
     readLabel: 'Read the piece',
     thumb: '/img/samples/glasses-envelope.webp',
-    tags: ['Teams and hiring'],
+    tags: ['team-leadership'],
   },
   {
     meta: 'Article · TechWhirl',
@@ -238,15 +238,6 @@ export const careerCraft = [
     href: 'https://techwhirl.com/evaluating-writing-samples-strategies-techcomm-hiring-managers/',
     readLabel: 'Read the piece',
     thumb: '/img/samples/peacock.webp',
-    tags: ['Teams and hiring'],
+    tags: ['team-leadership'],
   },
 ];
-
-// Every tag used on a card, sorted A to Z, for the filter chips.
-export const allTags = [
-  ...new Set(
-    [technicalWriting, iaKm, aiKnowledge, careerCraft].flatMap((items) =>
-      items.flatMap((item) => item.tags || [])
-    )
-  ),
-].sort((a, b) => a.localeCompare(b));

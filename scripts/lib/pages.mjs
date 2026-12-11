@@ -189,7 +189,8 @@ export {mkdirSync, existsSync};
  *   - `import …` / `export …` lines are removed (MDX module code).
  *   - `<SampleGrid items={name} />` becomes a Markdown list of the cards in
  *     `sampleData[name]` (from src/components/SampleGrid/data.js), each
- *     ending with its topics (the card's `tags` list).
+ *     ending with its topics (the card's `tags`, shown by their labels
+ *     from docs/tags.yml via `tagVocab`).
  *   - The Work page's filter code is dropped: the `<TopicFilter />` chip row
  *     (it only works with JavaScript) and the `<FilterSection …>` /
  *     `</FilterSection>` wrapper lines (the content inside them stays).
@@ -200,7 +201,7 @@ export {mkdirSync, existsSync};
  * Anything else that looks like JSX is left as is, and md-twin-checker
  * flags it (see findMdxLeftovers), so a new component can't slip through.
  */
-export function stripMdxForTwin(raw, sampleData = {}) {
+export function stripMdxForTwin(raw, sampleData = {}, tagVocab = {}) {
   const fm = raw.match(FRONTMATTER);
   if (fm) {
     const keep = fm[0]
@@ -244,7 +245,7 @@ export function stripMdxForTwin(raw, sampleData = {}) {
       }
       for (const item of items) {
         const href = item.href.startsWith('/') ? `${SITE_URL}${item.href}` : item.href;
-        const topics = item.tags && item.tags.length ? ` Topics: ${item.tags.join(', ')}.` : '';
+        const topics = item.tags && item.tags.length ? ` Topics: ${item.tags.map((t) => tagVocab[t]?.label ?? t).join(', ')}.` : '';
         out.push(`- **[${item.title}](${href})** (${item.meta}): ${item.blurb}${topics}`);
       }
       continue;

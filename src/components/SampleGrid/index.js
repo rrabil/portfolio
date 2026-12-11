@@ -1,6 +1,7 @@
 import React from 'react';
 import {useBaseUrlUtils} from '@docusaurus/useBaseUrl';
 import {useTopic, matches} from './filterStore';
+import {useTagVocab} from './tagVocab';
 import styles from './styles.module.css';
 
 function ExternalIcon() {
@@ -22,6 +23,7 @@ function ExternalIcon() {
 export default function SampleGrid({items}) {
   const {withBaseUrl} = useBaseUrlUtils();
   const topic = useTopic();
+  const vocab = useTagVocab();
   return (
     <div className={styles.cardRow}>
       {items.filter((item) => matches(item, topic)).map((item) => (
@@ -51,7 +53,7 @@ export default function SampleGrid({items}) {
                 <span className={styles.srOnly}>Topics: </span>
                 {item.tags.map((tag, i) => (
                   <span className={styles.cardTag} key={tag}>
-                    {tag}
+                    {vocab[tag]?.label ?? tag}
                     {i < item.tags.length - 1 && <span className={styles.srOnly}>, </span>}
                   </span>
                 ))}

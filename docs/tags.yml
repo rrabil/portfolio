@@ -1,0 +1,131 @@
+# Allowed tags for Work cards and Work detail pages: the portfolio's
+# controlled vocabulary. The docs-that-work kit checks only that a sample's
+# `tags` is a list of strings; this file holds the allowed values (kit
+# decision K23).
+#
+# Each card's `tags` in src/components/SampleGrid/data.js (and, later, each
+# copied sample.meta.yml) must use keys from this file. A tag that is not
+# here fails the build (see plugins/work-tags.mjs).
+#
+# The permalink's first segment sets the tag's group:
+#   /organization/...  Organization
+#   /tools/...         Tools
+#   /skills/...        Skills
+#
+# Add a tag on purpose. Reuse an existing tag where one fits, and never add
+# a near-duplicate. Each tag a card uses becomes a filter chip on Work.
+
+# Organizations
+oracle-utilities:
+  label: Oracle Utilities
+  permalink: /organization/oracle-utilities
+  description: Work for Oracle Utilities (Opower products, analytics, and platform documentation), 2016 to the present.
+oracle-industries:
+  label: Oracle Industries
+  permalink: /organization/oracle-industries
+  description: Work that serves documentation teams across Oracle Industries business lines.
+opower:
+  label: Opower
+  permalink: /organization/opower
+  description: Work at Opower, an energy-efficiency SaaS company for utilities, 2012 to 2016 (acquired by Oracle in 2016).
+
+# Tools
+madcap-flare:
+  label: MadCap Flare
+  permalink: /tools/madcap-flare
+dita:
+  label: DITA/XML
+  permalink: /tools/dita
+oxygen-xml-author:
+  label: Oxygen XML Author
+  permalink: /tools/oxygen-xml-author
+markdown:
+  label: Markdown
+  permalink: /tools/markdown
+git:
+  label: Git
+  permalink: /tools/git
+css:
+  label: CSS
+  permalink: /tools/css
+chatgpt:
+  label: ChatGPT
+  permalink: /tools/chatgpt
+codex:
+  label: OpenAI Codex
+  permalink: /tools/codex
+adobe-robohelp:
+  label: Adobe RoboHelp
+  permalink: /tools/adobe-robohelp
+
+mkdocs:
+  label: MkDocs
+  permalink: /tools/mkdocs
+arbortext-editor:
+  label: Arbortext Editor
+  permalink: /tools/arbortext-editor
+
+# Skills
+content-migration:
+  label: Content migration
+  permalink: /skills/content-migration
+information-architecture:
+  label: Information architecture
+  permalink: /skills/information-architecture
+content-modeling:
+  label: Content modeling
+  permalink: /skills/content-modeling
+content-reuse:
+  label: Content reuse
+  permalink: /skills/content-reuse
+knowledge-management:
+  label: Knowledge management
+  permalink: /skills/knowledge-management
+content-governance:
+  label: Content governance
+  permalink: /skills/content-governance
+ai-workflow-design:
+  label: AI workflow design
+  permalink: /skills/ai-workflow-design
+prompt-design:
+  label: Prompt design
+  permalink: /skills/prompt-design
+product-requirements:
+  label: Product requirements
+  permalink: /skills/product-requirements
+docs-as-code:
+  label: Docs-as-code
+  permalink: /skills/docs-as-code
+user-documentation:
+  label: User documentation
+  permalink: /skills/user-documentation
+admin-documentation:
+  label: Admin documentation
+  permalink: /skills/admin-documentation
+developer-documentation:
+  label: Developer documentation
+  permalink: /skills/developer-documentation
+data-specifications:
+  label: Data specifications
+  permalink: /skills/data-specifications
+instructional-design:
+  label: Instructional design
+  permalink: /skills/instructional-design
+research:
+  label: Research
+  permalink: /skills/research
+content-strategy:
+  label: Content strategy
+  permalink: /skills/content-strategy
+game-design:
+  label: Game design and writing
+  permalink: /skills/game-design
+usability:
+  label: Design and usability
+  permalink: /skills/usability
+team-leadership:
+  label: Team leadership and hiring
+  permalink: /skills/team-leadership
+writing-craft:
+  label: Writing craft
+  permalink: /skills/writing-craft

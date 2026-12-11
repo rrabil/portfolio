@@ -32,6 +32,7 @@
  */
 
 import {readFileSync, writeFileSync} from 'node:fs';
+import {loadTagVocabulary} from './lib/work-tags.mjs';
 import path from 'node:path';
 import {
   BUILD_DIR,
@@ -117,10 +118,10 @@ function injectHtmlDirective(htmlFile, route) {
   writeFileSync(htmlFile, html.slice(0, at) + directive + html.slice(at));
 }
 
-function publishTwin(route, raw, sampleData) {
+function publishTwin(route, raw, sampleData, tagVocab) {
   const buildDir = routeToBuildDir(route);
   mkdirSync(buildDir, {recursive: true});
-  writeFileSync(path.join(buildDir, 'index.md'), addTwinDirective(rewriteInternalLinks(stripMdxForTwin(raw, sampleData))));
+  writeFileSync(path.join(buildDir, 'index.md'), addTwinDirective(rewriteInternalLinks(stripMdxForTwin(raw, sampleData, tagVocab))));
   const htmlFile = path.join(buildDir, 'index.html');
   injectAlternateLink(htmlFile, mdTwinPublicHref(route));
   injectHtmlDirective(htmlFile, route);
@@ -128,15 +129,16 @@ function publishTwin(route, raw, sampleData) {
 
 async function main() {
   const sampleData = await loadSampleData();
+  const tagVocab = loadTagVocabulary();
   const pages = collectPages();
   for (const page of pages) {
-    publishTwin(page.route, page.raw, sampleData);
+    publishTwin(page.route, page.raw, sampleData, tagVocab);
   }
 
   if (!existsSync(HOME_SOURCE)) {
     throw new Error(`Expected the homepage's hand-authored Markdown twin at ${HOME_SOURCE}.`);
   }
-  publishTwin(HOME_ROUTE, readFileSync(HOME_SOURCE, 'utf8'), sampleData);
+  publishTwin(HOME_ROUTE, readFileSync(HOME_SOURCE, 'utf8'), sampleData, tagVocab);
 
   pages.sort((a, b) => a.route.localeCompare(b.route));
 
