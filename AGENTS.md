@@ -56,7 +56,8 @@ Favicon is a custom RR monogram (`static/img/favicon.ico`), not the Docusaurus d
   /checks/site-health       → daily check of the live site: uptime, links, Pa11y, Lighthouse
 /styles                    → Vale style packages; styles/Google fetched via `vale sync`
                              (not tracked in git), styles/config/ holds the project vocab
-/.claude                   → local Claude Code settings (gitignored except settings.local.json)
+/.claude/settings.json     → turns on Richard's shared skills library (rrabil/skills):
+                             the docs and dev plugins. See "Skills and local checks".
 /.github/workflows/pages.yml → single CI/CD workflow: lint → link-check → build →
                              machine-readable-checks → deploy
 static/                    → images, favicon, .nojekyll
@@ -140,6 +141,21 @@ Note: the earlier version of this page carried an "Editorial judgment" section (
 - Web formatting: italic date lines, en dashes, the Tools table, straight apostrophes.
 - Site-native links: Selected Projects links to How I Built This; Publications ends with a link to Work Samples instead of the master's "See more samples" line.
 - Evidence links inside bullets (to samples, How I Built This, blog posts) — added value for portfolio visitors; the words around them still match the master.
+
+## Skills and local checks
+
+`.claude/settings.json` turns on two plugins from Richard's shared skills library, [rrabil/skills](https://github.com/rrabil/skills): `docs` (for example docs-review and de-slop) and `dev` (precheck). Claude Code asks to install them the first time it opens this repo. Other agents can install the same skills with `npx skills add rrabil/skills`.
+
+- **Before a push:** use the library's `precheck` skill. It reads `.github/workflows/pages.yml` and runs the same steps here: `vale docs/ src/pages/`, `npm run build`, then `npm run check:md-twins` and `npm run check:llms-txt`. Lychee is not blocking (`fail: false`), so run it only if it is installed.
+- **Page reviews:** use the library's `docs-review` skill.
+
+Facts about this repo that `precheck` needs to know:
+
+- Vale must be on PATH (CI uses v3.17.1). In a new git worktree, Vale fails with "style 'Google' does not exist" because `styles/Google` is gitignored. Run `vale sync`.
+- A flagged word can be a correct term that is not yet in `styles/config/vocabularies/Portfolio/accept.txt`. Add it there. The file accepts regexes, and case matters.
+- `check:md-twins` only checks that each twin exists. It does not compare `src/pages/index.js` with `src/pages/home.md`. Compare those two by eye after a homepage edit.
+- Do not run `npm run test:docs` on Richard's Windows computer. Corporate endpoint security stops Chrome from starting. This is a known problem and is not related to the change.
+- Richard's Windows shell has `HTTP_PROXY`/`HTTPS_PROXY` set for a VPN helper that is not always on. If `npm install`, `git fetch`, or `git push` fails with a connection error, run that one command again with the variables empty: `HTTP_PROXY= HTTPS_PROXY= http_proxy= https_proxy= npm install`. Do not change his shell profile.
 
 ## Messaging & positioning context (for content generation, not code)
 
