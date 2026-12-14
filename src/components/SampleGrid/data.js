@@ -1,5 +1,13 @@
 export const technicalWriting = [
   {
+    meta: 'Overview and Admin Guide',
+    title: 'Intelligent Customer Assistant',
+    blurb: "Docs for an AI assistant that explains a customer's utility bill from their own cost and usage data. Written in Markdown, tested by agents against the product, and published with Markdown copies for AI agents.",
+    href: 'https://docs.oracle.com/en/industries/utilities/intelligent-customer-assistant/intelligent-customer-assistant-overview/index.html',
+    readLabel: 'Read the documentation',
+    thumb: '/img/samples/ica-admin-guide.webp',
+  },
+  {
     meta: 'Overview Guide',
     title: 'Digital Self-Service - Energy Management',
     blurb: 'The complete guide to the Digital Self Service - Energy Management product experience, from bill comparisons to data trends to solar power usage.',
