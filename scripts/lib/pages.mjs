@@ -178,6 +178,16 @@ export function rewriteInternalLinks(raw) {
 
 export {mkdirSync, existsSync};
 
+// Plain-Markdown version of src/components/PipelineDiagram. Keep the two in
+// sync: same steps, same tools, same Link Check exception.
+export const PIPELINE_DIAGRAM_MARKDOWN = [
+  '1. **Source:** Markdown in Git. Plain text. Every change is a commit.',
+  '2. **Gated pipeline:** Lint (Vale), Link Check (Lychee), Build (Docusaurus), Content Checks (custom scripts), Deploy (GitHub Pages). Each step must pass before the next one runs. Link Check is the exception: it reports broken links but doesn\'t stop the deploy.',
+  '3. **Two outputs:**',
+  '   - For people: a web page, designed for reading in a browser.',
+  '   - For agents: a Markdown twin and an `llms.txt` entry, clean source that an AI agent reads without scraping.',
+].join('\n');
+
 /**
  * Turn MDX-only code in a published twin into plain Markdown, so a person
  * who copies the page (or an agent that reads it) gets text, not site code.
@@ -189,6 +199,8 @@ export {mkdirSync, existsSync};
  *   - `import …` / `export …` lines are removed (MDX module code).
  *   - `<SampleGrid items={name} />` becomes a Markdown list of the cards in
  *     `sampleData[name]` (from src/components/SampleGrid/data.js).
+ *   - `<PipelineDiagram />` becomes PIPELINE_DIAGRAM_MARKDOWN, a numbered
+ *     list of the same source, steps, and outputs.
  *   - A JSX `<img src={require('@site/static/…').default} alt="…" />`
  *     becomes a Markdown image with an absolute URL, and the layout
  *     `<div className={…}>` wrapped around it is dropped.
@@ -227,6 +239,10 @@ export function stripMdxForTwin(raw, sampleData = {}) {
     if (/^(import|export)\s/.test(line)) {
       const done = /;\s*$/.test(line) || /from\s+['"][^'"]+['"]\s*;?\s*$/.test(line) || /^import\s+['"]/.test(line);
       if (!done) inImport = true;
+      continue;
+    }
+    if (/^\s*<PipelineDiagram\s*\/>\s*$/.test(line)) {
+      out.push(PIPELINE_DIAGRAM_MARKDOWN);
       continue;
     }
     const grid = line.match(/^\s*<SampleGrid\s+items=\{(\w+)\}\s*\/>\s*$/);

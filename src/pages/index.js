@@ -2,6 +2,7 @@ import React from 'react';
 import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
 import {useBaseUrlUtils} from '@docusaurus/useBaseUrl';
+import PipelineDiagram from '@site/src/components/PipelineDiagram';
 import styles from './index.module.css';
 
 const samples = [
@@ -91,32 +92,7 @@ const layers = [
   },
 ];
 
-// The five CI stages in .github/workflows/pages.yml. Link Check runs with
-// fail: false, so it reports broken links but does not block a deploy.
-const pipelineStages = [
-  {name: 'Lint', tool: 'Vale', gate: true},
-  {name: 'Link Check', tool: 'Lychee', gate: false},
-  {name: 'Build', tool: 'Docusaurus', gate: true},
-  {name: 'Content Checks', tool: 'Custom scripts', gate: true},
-  {name: 'Deploy', tool: 'GitHub Pages', gate: true},
-];
-
 const LINKEDIN_URL = 'https://www.linkedin.com/in/rrabil/';
-
-function CheckIcon({className}) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
-      <path
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M5 12.5l4.5 4.5L19 7.5"
-      />
-    </svg>
-  );
-}
 
 function LinkedInLogo({size = 18}) {
   return (
@@ -286,66 +262,7 @@ export default function Home() {
             One Markdown source goes through a gated pipeline. Out come two
             versions of every page: one for people, one for AI agents.
           </p>
-          <div className={styles.flow}>
-            <div className={styles.flowBox}>
-              <svg
-                className={styles.flowDocIcon}
-                viewBox="0 0 40 48"
-                width="34"
-                height="40"
-                aria-hidden="true">
-                <path d="M4 2h22l10 10v34H4z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-                <path d="M26 2v10h10" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-                <path d="M10 22h20M10 29h20M10 36h13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-              </svg>
-              <h3>Markdown in Git</h3>
-              <p>Plain text. Every change is a commit.</p>
-            </div>
-
-            <div className={styles.flowWire} aria-hidden="true" />
-
-            <div className={styles.flowPipe}>
-              <p className={styles.flowLabel}>Gated pipeline</p>
-              <ol className={styles.flowSteps}>
-                {pipelineStages.map((stage) => (
-                  <li
-                    key={stage.name}
-                    className={stage.gate ? undefined : styles.flowStepReport}>
-                    <CheckIcon className={styles.flowCheck} />
-                    <span className={styles.flowStepName}>{stage.name}</span>
-                    <span className={styles.flowStepTool}>{stage.tool}</span>
-                  </li>
-                ))}
-              </ol>
-              <p className={styles.flowNote}>
-                Each step must pass before the next one runs. Link Check is
-                the exception: it reports broken links but doesn&apos;t stop
-                the deploy.
-              </p>
-            </div>
-
-            <div className={styles.flowFork} aria-hidden="true">
-              <svg viewBox="0 0 60 200" preserveAspectRatio="none">
-                <path d="M0 100 C 30 100, 30 40, 60 40" />
-                <path d="M0 100 C 30 100, 30 160, 60 160" />
-              </svg>
-            </div>
-
-            <div className={styles.flowOuts}>
-              <div className={styles.flowBox}>
-                <p className={styles.flowLabel}>For people</p>
-                <h3>Web page</h3>
-                <p>Designed for reading in a browser.</p>
-              </div>
-              <div className={styles.flowBox}>
-                <p className={styles.flowLabel}>For agents</p>
-                <h3>
-                  Markdown twin + <code>llms.txt</code>
-                </h3>
-                <p>Clean source that an AI agent reads without scraping.</p>
-              </div>
-            </div>
-          </div>
+          <PipelineDiagram />
           <Link className={styles.sectionLink} to="/how-i-built-this">
             Learn more →
           </Link>
