@@ -5,7 +5,7 @@ description: Principal Technical Writer specializing in product and engineering 
 
 # Richard Rabil, Jr.
 
-**Principal Technical Writer | Product & Engineering Docs | Docs-as-Code & AI Content Engineering**
+**Principal Technical Writer | Knowledge Architecture | Content Engineering & Docs-as-Code**
 
 I create documentation and knowledge systems that people and AI agents can trust. For 20+ years, I've documented SaaS and enterprise products in corporate, startup, and regulated environments, from user and developer guides to data specifications and the knowledge bases teams rely on. Today, in addition to my docs and knowledge management work, I lead my team's transformation to docs-as-code: moving content into Git and building the AI workflows, standards, and governance writers need to work there.
 
