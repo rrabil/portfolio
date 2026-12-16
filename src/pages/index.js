@@ -91,7 +91,43 @@ const layers = [
   },
 ];
 
-const pipelineStages = ['Lint', 'Link Check', 'Build', 'Content Checks', 'Deploy'];
+// The five CI stages in .github/workflows/pages.yml. Link Check runs with
+// fail: false, so it reports broken links but does not block a deploy.
+const pipelineStages = [
+  {name: 'Lint', tool: 'Vale', gate: true},
+  {name: 'Link Check', tool: 'Lychee', gate: false},
+  {name: 'Build', tool: 'Docusaurus', gate: true},
+  {name: 'Content Checks', tool: 'Custom scripts', gate: true},
+  {name: 'Deploy', tool: 'GitHub Pages', gate: true},
+];
+
+const LINKEDIN_URL = 'https://www.linkedin.com/in/rrabil/';
+
+function CheckIcon({className}) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+      <path
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M5 12.5l4.5 4.5L19 7.5"
+      />
+    </svg>
+  );
+}
+
+function LinkedInLogo({size = 18}) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+      />
+    </svg>
+  );
+}
 
 export default function Home() {
   const {withBaseUrl} = useBaseUrlUtils();
@@ -134,7 +170,7 @@ export default function Home() {
             </Link>
             <a
               className={styles.btnGhost}
-              href="https://www.linkedin.com/in/rrabil/"
+              href={LINKEDIN_URL}
               target="_blank"
               rel="noopener noreferrer">
               Contact Me on LinkedIn
@@ -246,43 +282,97 @@ export default function Home() {
             <p className={styles.eyebrow}>What Is This Site?</p>
             <h2>Not a metaphor.</h2>
           </div>
-          <div className={styles.pipeline}>
-            {pipelineStages.map((stage, i) => (
-              <React.Fragment key={stage}>
-                <span className={styles.pipelineStage}>{stage}</span>
-                {i < pipelineStages.length - 1 && (
-                  <span className={styles.pipelineConnector} />
-                )}
-              </React.Fragment>
-            ))}
-          </div>
-          <p className={styles.pipelineCaption}>
-            Every push runs all five before anything ships. If a check fails,
-            the site doesn&apos;t deploy. Every page also publishes a Markdown
-            twin and an <code>llms.txt</code> entry, so an agent can read the
-            source instead of scraping the page.
+          <p className={styles.flowLede}>
+            One Markdown source goes through a gated pipeline. Out come two
+            versions of every page: one for people, one for AI agents.
           </p>
+          <div className={styles.flow}>
+            <div className={styles.flowBox}>
+              <svg
+                className={styles.flowDocIcon}
+                viewBox="0 0 40 48"
+                width="34"
+                height="40"
+                aria-hidden="true">
+                <path d="M4 2h22l10 10v34H4z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+                <path d="M26 2v10h10" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+                <path d="M10 22h20M10 29h20M10 36h13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              </svg>
+              <h3>Markdown in Git</h3>
+              <p>Plain text. Every change is a commit.</p>
+            </div>
+
+            <div className={styles.flowWire} aria-hidden="true" />
+
+            <div className={styles.flowPipe}>
+              <p className={styles.flowLabel}>Gated pipeline</p>
+              <ol className={styles.flowSteps}>
+                {pipelineStages.map((stage) => (
+                  <li
+                    key={stage.name}
+                    className={stage.gate ? undefined : styles.flowStepReport}>
+                    <CheckIcon className={styles.flowCheck} />
+                    <span className={styles.flowStepName}>{stage.name}</span>
+                    <span className={styles.flowStepTool}>{stage.tool}</span>
+                  </li>
+                ))}
+              </ol>
+              <p className={styles.flowNote}>
+                Each step must pass before the next one runs. Link Check is
+                the exception: it reports broken links but doesn&apos;t stop
+                the deploy.
+              </p>
+            </div>
+
+            <div className={styles.flowFork} aria-hidden="true">
+              <svg viewBox="0 0 60 200" preserveAspectRatio="none">
+                <path d="M0 100 C 30 100, 30 40, 60 40" />
+                <path d="M0 100 C 30 100, 30 160, 60 160" />
+              </svg>
+            </div>
+
+            <div className={styles.flowOuts}>
+              <div className={styles.flowBox}>
+                <p className={styles.flowLabel}>For people</p>
+                <h3>Web page</h3>
+                <p>Designed for reading in a browser.</p>
+              </div>
+              <div className={styles.flowBox}>
+                <p className={styles.flowLabel}>For agents</p>
+                <h3>
+                  Markdown twin + <code>llms.txt</code>
+                </h3>
+                <p>Clean source that an AI agent reads without scraping.</p>
+              </div>
+            </div>
+          </div>
           <Link className={styles.sectionLink} to="/how-i-built-this">
             Learn more →
           </Link>
         </section>
 
         <section className={styles.section}>
-          <div className={styles.sectionHead}>
-            <p className={styles.eyebrow}>Want to Get in Touch?</p>
-            <h2>Contact me on LinkedIn.</h2>
-          </div>
-          <div className={styles.contactLinks}>
-            <a
-              className={styles.sectionLink}
-              href="https://www.linkedin.com/in/rrabil/"
-              target="_blank"
-              rel="noopener noreferrer">
-              Connect on LinkedIn →
-            </a>
-            <Link className={styles.sectionLink} to="/resume">
-              View my resume →
-            </Link>
+          <div className={styles.contactPanel}>
+            <div>
+              <p className={styles.eyebrow}>Want to Get in Touch?</p>
+              <h2 className={styles.contactHead}>Contact me on LinkedIn.</h2>
+              <p className={styles.contactText}>
+                Send me a message or connect with me there.
+              </p>
+            </div>
+            <div className={styles.contactButtons}>
+              <a
+                className={styles.btnLinkedIn}
+                href={LINKEDIN_URL}
+                target="_blank"
+                rel="noopener noreferrer">
+                <LinkedInLogo size={20} />
+                Connect on LinkedIn
+              </a>
+              <Link className={styles.btnGhost} to="/resume">
+                View My Resume
+              </Link>
+            </div>
           </div>
         </section>
       </main>

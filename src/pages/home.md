@@ -40,13 +40,19 @@ A sampling of things I've shipped, including:
 
 ## What Is This Site?
 
-Not a metaphor. This portfolio is built and deployed through a real, gated pipeline: Lint, Link Check, Build, Content Checks, Deploy. Every push runs all five before anything ships. If a check fails, the site doesn't deploy. Every page also publishes a Markdown twin and an `llms.txt` entry, so an agent can read the source instead of scraping the page.
+Not a metaphor. One Markdown source goes through a gated pipeline. Out come two versions of every page: one for people, one for AI agents.
+
+1. **Source:** Markdown in Git. Plain text. Every change is a commit.
+2. **Gated pipeline:** Lint (Vale), Link Check (Lychee), Build (Docusaurus), Content Checks (custom scripts), Deploy (GitHub Pages). Each step must pass before the next one runs. Link Check is the exception: it reports broken links but doesn't stop the deploy.
+3. **Two outputs:**
+   - For people: a web page, designed for reading in a browser.
+   - For agents: a Markdown twin and an `llms.txt` entry, clean source that an AI agent reads without scraping.
 
 [Learn more about how this site was built](/how-i-built-this)
 
 ## Want to Get in Touch?
 
-Contact me on LinkedIn.
+Contact me on LinkedIn. Send me a message or connect with me there.
 
 [Connect on LinkedIn](https://www.linkedin.com/in/rrabil/)
 
