@@ -2,6 +2,7 @@ import React from 'react';
 import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
 import {useBaseUrlUtils} from '@docusaurus/useBaseUrl';
+import PipelineDiagram from '@site/src/components/PipelineDiagram';
 import styles from './index.module.css';
 
 const samples = [
@@ -91,7 +92,18 @@ const layers = [
   },
 ];
 
-const pipelineStages = ['Lint', 'Link Check', 'Build', 'Content Checks', 'Deploy'];
+const LINKEDIN_URL = 'https://www.linkedin.com/in/rrabil/';
+
+function LinkedInLogo({size = 18}) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+      />
+    </svg>
+  );
+}
 
 export default function Home() {
   const {withBaseUrl} = useBaseUrlUtils();
@@ -134,7 +146,7 @@ export default function Home() {
             </Link>
             <a
               className={styles.btnGhost}
-              href="https://www.linkedin.com/in/rrabil/"
+              href={LINKEDIN_URL}
               target="_blank"
               rel="noopener noreferrer">
               Contact Me on LinkedIn
@@ -246,43 +258,38 @@ export default function Home() {
             <p className={styles.eyebrow}>What Is This Site?</p>
             <h2>Not a metaphor.</h2>
           </div>
-          <div className={styles.pipeline}>
-            {pipelineStages.map((stage, i) => (
-              <React.Fragment key={stage}>
-                <span className={styles.pipelineStage}>{stage}</span>
-                {i < pipelineStages.length - 1 && (
-                  <span className={styles.pipelineConnector} />
-                )}
-              </React.Fragment>
-            ))}
-          </div>
-          <p className={styles.pipelineCaption}>
-            Every push runs all five before anything ships. If a check fails,
-            the site doesn&apos;t deploy. Every page also publishes a Markdown
-            twin and an <code>llms.txt</code> entry, so an agent can read the
-            source instead of scraping the page.
+          <p className={styles.flowLede}>
+            One Markdown source goes through a gated pipeline. Out come two
+            versions of every page: one for people, one for AI agents.
           </p>
+          <PipelineDiagram />
           <Link className={styles.sectionLink} to="/how-i-built-this">
             Learn more →
           </Link>
         </section>
 
         <section className={styles.section}>
-          <div className={styles.sectionHead}>
-            <p className={styles.eyebrow}>Want to Get in Touch?</p>
-            <h2>Contact me on LinkedIn.</h2>
-          </div>
-          <div className={styles.contactLinks}>
-            <a
-              className={styles.sectionLink}
-              href="https://www.linkedin.com/in/rrabil/"
-              target="_blank"
-              rel="noopener noreferrer">
-              Connect on LinkedIn →
-            </a>
-            <Link className={styles.sectionLink} to="/resume">
-              View my resume →
-            </Link>
+          <div className={styles.contactPanel}>
+            <div>
+              <p className={styles.eyebrow}>Want to Get in Touch?</p>
+              <h2 className={styles.contactHead}>Contact me on LinkedIn.</h2>
+              <p className={styles.contactText}>
+                Send me a message or connect with me there.
+              </p>
+            </div>
+            <div className={styles.contactButtons}>
+              <a
+                className={styles.btnLinkedIn}
+                href={LINKEDIN_URL}
+                target="_blank"
+                rel="noopener noreferrer">
+                <LinkedInLogo size={20} />
+                Connect on LinkedIn
+              </a>
+              <Link className={styles.btnGhost} to="/resume">
+                View My Resume
+              </Link>
+            </div>
           </div>
         </section>
       </main>

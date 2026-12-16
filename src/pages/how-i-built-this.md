@@ -3,6 +3,8 @@ title: How I Built This
 description: The system, content pipeline, automated checks, skills, and agent context behind this site.
 ---
 
+import PipelineDiagram from '@site/src/components/PipelineDiagram';
+
 # How I Built This
 
 My goal in this portfolio is to demonstrate my deep experience in technical writing, content engineering, knowledge architecture, and AI-assisted workflow design. To that end, I created this page to showcase the underlying system, content pipeline, skills, and agents I used to produce this site.
@@ -12,6 +14,10 @@ My goal in this portfolio is to demonstrate my deep experience in technical writ
 This site is a [Docusaurus](https://docusaurus.io/) (Markdown/MDX) static site, hosted on [GitHub Pages](https://docs.github.com/en/pages) and deployed through a single GitHub Actions workflow. Every push runs the same lint, link-check, and build jobs, and a pull request (PR) shows whether it's safe to merge the changes. Only pushes to main trigger deployments. I review all PRs before merging them.
 
 ## Content Pipeline
+
+Every change to this site takes the same path: from one Markdown source, through five pipeline steps, to two outputs.
+
+<PipelineDiagram />
 
 **Vale:** Vale enforces prose style. I configured it to use the [Google developer documentation style guide](https://developers.google.com/style) as a base and layered a few rules on top that are specific to this site, such as grammar exceptions, a project vocabulary file for proper nouns and jargon, and overrides for cases where a rule shouldn't apply just to satisfy a linter. Only error-level findings block a deploy, whereas warnings and suggestions are flagged without stalling anything.
 
