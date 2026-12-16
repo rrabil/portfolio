@@ -53,3 +53,7 @@ docsets?
 nullability
 toolset
 [Pp]recheck
+rollouts?
+[Aa]rchitected
+automations?
+AFDocs
