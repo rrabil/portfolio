@@ -47,7 +47,6 @@ PRDs?
 SMEs?
 onboarded
 Figma
-
 Gliffy
 docsets?
 nullability
@@ -57,5 +56,4 @@ rollouts?
 [Aa]rchitected
 automations?
 AFDocs
-
 repos?
