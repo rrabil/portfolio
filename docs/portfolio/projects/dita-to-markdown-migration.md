@@ -9,41 +9,41 @@ description: How I designed the repository architecture and built the AI skills 
 
 ## The Problem
 
-In the summer of 2026, Oracle gave every documentation team the same mandate: move all content to Markdown, whether it was stored in structured DITA or some other format. The mandate was part of a broad initiative to bring AI into more of our content creation and knowledge management work.
+In the summer of 2026, Oracle delivered a mandate to all documentation teams: migrate all content to Markdown, whether it was stored in structured DITA or otherwise. The mandate came as part of a broad digital transformation initiative to integrate AI into more of our content creation and knowledge management tasks.
 
-Markdown was the format of choice for two main reasons. It's lightweight, so AI agents can read and generate it quickly. It also suits docs-as-code, where writers store and review their docs in Git, the way developers handle code.
+Markdown was chosen for two main reasons. It's a lightweight format that AI agents can read and generate very quickly, and it's conducive to a docs-as-code approach to documentation and collaboration, where writers store and review their docs in Git repositories, similar to how developers do it.
 
-For Oracle Industries, that meant moving thousands of publications, owned by 60+ writers, and moving them fast.
+For Oracle Industries, that meant moving thousands of publications, owned by 60+ writers—and doing it fast.
 
 ## The Solution
 
-Our team came together quickly to plan and run the migration for all the Oracle Industries documentation teams. I worked on both sides of it: the structure the content would move into, and the tools that would move it.
+Our team came together quickly to develop and execute a plan for rapid migration across all the Oracle Industries documentation teams. My role in this effort ranged from designing the information architecture to running the migrations themselves.
 
 ### Designing the Structure
 
-I designed a reusable information architecture for the GitLab repositories where the publications would live. I gathered best practices from industry peers, then worked through the big decisions: how much content each repository should hold, and how to handle content reuse, variables, and condition tags in a way that scales.
+I designed a reusable information architecture for the GitLab repos where all the publications would be routed. This entailed gathering best practices from industry peers, making decisions about repo granularity (how much content belongs in each repo), and finding scalable solutions for content reuse, variables, and condition tags.
 
-I also designed the rules that every repository follows. They cover the standard publishing directories, which files to sync and which to ignore, who owns what, and how branches work. Each repository also gets contributor guidelines, an `AGENTS.md` file, and an AI writing policy.
+I also designed the rules for how each repo works: the standard publishing directories, what files to ignore and what files to sync, codebase ownership, branching policies, contributor guidelines, `AGENTS.md` files, and an AI writing policy.
 
 ### Moving the Content
 
-I worked with engineers to identify the metadata each publication needed and the repositories we had to create. Together we developed an automated sequence that downloads each publication through an API, converts it, and routes it to the right directory in the right repository.
+I worked with engineers to identify the metadata required for each publication, as well as the destination repos we needed to create. Together we developed a programmatic sequence to download the publications via an API, convert them to the proper format, and route them to the appropriate repo directory.
 
-The engineers built this into a migration tool, and I run it. I create the mappings between the legacy publications and their new homes, review and update them with each team, and then run the migrations overnight. When a migration teaches us something, or a routing rule changes, I use Codex to contribute the code update to the tool.
+Using the migration tool the engineers created, I create mappings between the legacy publications and their destinations, review and update those mappings with the teams, and execute the migrations using overnight runs. I also work with Codex to contribute code updates to the tool, based on updated routing rules and the lessons learned from each migration.
 
 ### Checking and Finishing the Work
 
-Converting a guide is only part of the job. Someone still has to check it, fix it, and publish it, so I built AI agent skills for those steps:
+Of course, converting the content was only part of the effort. I also created a set of AI agent skills to help with the rest:
 
-- **Repair skill.** Renders each guide, compares it against the original, checks for errors, and fixes formatting and structure issues.
-- **Publishing skill.** Takes a guide through the publishing pipeline with far less manual effort.
-- **Housekeeping skill.** Removes leftover test files and folders, and brings each repository's `README`, contributor guidelines, and `AGENTS.md` file back in line with the master template.
+- A repair skill that renders each guide, compares it against the original, checks for errors, and resolves formatting and structure issues.
+- A publishing skill that dramatically shortens the manual effort needed to publish each guide through our predefined publishing pipeline.
+- A repository housekeeping skill that removes unnecessary test files and folders, and aligns each repo's `README`, contributor guidelines, and `AGENTS.md` file with the master repo template for consistency.
 
-I also created a test harness that chains the steps together, and I ran pressure tests on it to validate the whole process, repairs included.
+To tie it all together, I created a test harness that chained together the steps in the process, and I ran pressure tests to validate everything from end to end, including the repairs.
 
 ## The Outcome
 
-The migration is still in progress. So far:
+The migration is still in progress, but so far:
 
 - The migration tool has converted and placed 1,000+ publications in under 30 hours of automated run time.
 - The repository architecture is now standard across 115 repositories.
