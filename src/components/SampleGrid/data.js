@@ -135,6 +135,15 @@ export const iaKm = [
 
 export const aiKnowledge = [
   {
+    meta: 'Migration Project',
+    title: 'Migration from DITA to Markdown and Docs-as-Code',
+    blurb: 'How I designed the repositories and built the AI skills and test harness for moving Oracle Industries docs to Markdown in Git. 1,000+ publications migrated so far.',
+    href: '/docs/portfolio/projects/dita-to-markdown-migration/',
+    readLabel: 'Read the story',
+    thumb: '/img/samples/dita-to-markdown-migration.webp',
+    page: true,
+  },
+  {
     meta: 'Article',
     title: 'On Delegating Tech Writing to AI: What We Gain and What We Lose',
     blurb: 'What actually transfers well to AI-delegated technical writing, and where there are risks to address.',

@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from '@docusaurus/Link';
 import {useBaseUrlUtils} from '@docusaurus/useBaseUrl';
 import styles from './styles.module.css';
 
@@ -18,17 +19,36 @@ function ExternalIcon() {
   );
 }
 
+// `page: true` marks a card for a page on this site: it opens in the same
+// tab, and Docusaurus checks its link at build time. `internal: true` is for
+// files such as PDFs, which open in a new tab like the external links do.
+function CardLink({item, children}) {
+  const {withBaseUrl} = useBaseUrlUtils();
+  const className = `${styles.card} ${styles.cardWithThumb}`;
+  if (item.page) {
+    return (
+      <Link className={className} to={item.href}>
+        {children}
+      </Link>
+    );
+  }
+  return (
+    <a
+      className={className}
+      href={item.internal ? withBaseUrl(item.href) : item.href}
+      target="_blank"
+      rel="noopener noreferrer">
+      {children}
+    </a>
+  );
+}
+
 export default function SampleGrid({items}) {
   const {withBaseUrl} = useBaseUrlUtils();
   return (
     <div className={styles.cardRow}>
       {items.map((item) => (
-        <a
-          className={`${styles.card} ${styles.cardWithThumb}`}
-          href={item.internal ? withBaseUrl(item.href) : item.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          key={item.title}>
+        <CardLink item={item} key={item.title}>
           {item.thumb ? (
             <img
               className={styles.cardThumb}
@@ -46,10 +66,10 @@ export default function SampleGrid({items}) {
             {item.blurb && <p>{item.blurb}</p>}
             <span className={styles.cardRead}>
               {item.readLabel}
-              <ExternalIcon />
+              {!item.page && <ExternalIcon />}
             </span>
           </div>
-        </a>
+        </CardLink>
       ))}
     </div>
   );

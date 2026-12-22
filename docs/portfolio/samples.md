@@ -28,7 +28,7 @@ Information architecture, content models, taxonomy, and knowledge management: th
 
 Docs-as-code, publishing pipelines, AI workflows, and agent skills.
 
-Most of the content engineering work I do professionally is proprietary and can't be shared directly. What I can point to: this site itself, a docs-as-code pipeline documented in [How I Built This](/how-i-built-this) (see its [content pipeline](/how-i-built-this#content-pipeline), [Doc Detective checks](/how-i-built-this#doc-detective-checks), [skills](/how-i-built-this#skills), and [AGENTS.md](/how-i-built-this#agentsmd)); my writing on the practice, below; and specific project examples in my [resume](/resume).
+Most of the content engineering work I do professionally is proprietary and can't be shared directly. What I can point to: the story of a large migration, below; this site itself, a docs-as-code pipeline documented in [How I Built This](/how-i-built-this) (see its [content pipeline](/how-i-built-this#content-pipeline), [Doc Detective checks](/how-i-built-this#doc-detective-checks), [skills](/how-i-built-this#skills), and [AGENTS.md](/how-i-built-this#agentsmd)); my writing on the practice, below; and specific project examples in my [resume](/resume).
 
 <SampleGrid items={aiKnowledge} />
 
