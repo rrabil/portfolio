@@ -1,0 +1,45 @@
+{
+  "sources": [
+    {
+      "name": "Docs That Work kit",
+      "repo": "rrabil/docs-that-work-kit",
+      "reviewed": "77b7460673d259dce48ce7409007661bb417100d",
+      "watch": [
+        "menu",
+        "template",
+        "checks/agent-readiness",
+        "docs/standard.md",
+        "docs/changelog-standard.md",
+        "docs/release-notes-how-it-works.md",
+        "release-notes",
+        "changelog",
+        ".github/workflows/release-notes-weekly.yml"
+      ],
+      "copies": [
+        {
+          "from": "menu/use-with-ai.js",
+          "to": "src/components/UseWithAI/use-with-ai.js"
+        },
+        {
+          "from": "menu/use-with-ai.css",
+          "to": "src/components/UseWithAI/use-with-ai.css"
+        },
+        {
+          "from": "template/plugins/docs-that-work/theme/UseWithAI/index.js",
+          "to": "src/components/UseWithAI/index.js"
+        },
+        {
+          "from": "template/.github/workflows/release-notes.yml",
+          "to": ".github/workflows/release-notes.yml"
+        }
+      ]
+    },
+    {
+      "name": "Shared skills library",
+      "repo": "rrabil/skills",
+      "reviewed": "4542cbba4bc4a00132c5a2b72faac2c1a35c1ac5",
+      "watch": ["skills", ".claude-plugin"],
+      "copies": []
+    }
+  ]
+}

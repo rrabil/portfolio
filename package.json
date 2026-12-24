@@ -9,6 +9,7 @@
     "postbuild": "node scripts/generate-llm-content.mjs",
     "check:md-twins": "node checks/md-twin-checker/check.mjs",
     "check:llms-txt": "node checks/llms-txt-checker/check.mjs",
+    "check:kit-updates": "node checks/kit-updates/check.mjs",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
     "clear": "docusaurus clear",

@@ -22,6 +22,9 @@ Current modules:
 - `site-health/` — daily check of the live, published site: uptime,
   broken links, Pa11y accessibility, and Lighthouse speed. Opens a
   GitHub issue when something fails.
+- `kit-updates/` — weekly check for changes in the Docs That Work kit and
+  the shared skills library. Opens a GitHub issue when there is something
+  to review.
 
 Backlog (not yet built): broken image references, heading-anchor drift.
 
