@@ -22,11 +22,22 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      # Both downloads retry, because a stalled GitHub download once failed
+      # this job before Vale ever ran (run 49880892762, 2026-12-16).
       - name: Install Vale
         run: |
-          curl -sSL https://github.com/vale-cli/vale/releases/download/v3.17.1/vale_3.17.1_Linux_64-bit.tar.gz | tar -xz -C /usr/local/bin vale
+          curl -fsSL --retry 3 --retry-delay 10 --retry-all-errors --connect-timeout 20 --max-time 60 \
+            -o vale.tar.gz https://github.com/vale-cli/vale/releases/download/v3.17.1/vale_3.17.1_Linux_64-bit.tar.gz
+          tar -xzf vale.tar.gz -C /usr/local/bin vale
+          rm vale.tar.gz
       - name: Sync Vale styles
-        run: vale sync
+        run: |
+          for attempt in 1 2 3; do
+            vale sync && exit 0
+            echo "vale sync failed (attempt $attempt of 3); retrying in 10 seconds"
+            sleep 10
+          done
+          exit 1
       - name: Run Vale
         run: vale docs/ src/pages/
 
