@@ -2,6 +2,12 @@
 
 All notable changes to this project are in this file. The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/).
 
+## 2026-12-24
+
+### Added
+
+- Add a changelog and a weekly check for kit and skills updates ([#38](https://github.com/rrabil/portfolio/pull/38))
+
 ## 2026-12-14
 
 ### Added
