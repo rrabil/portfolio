@@ -54,10 +54,14 @@ Favicon is a custom RR monogram (`static/img/favicon.ico`), not the Docusaurus d
   /checks/md-twin-checker   → verifies every page has a Markdown twin + alternate-link tag
   /checks/llms-txt-checker  → verifies llms.txt matches the site's actual pages
   /checks/site-health       → daily check of the live site: uptime, links, Pa11y, Lighthouse
+  /checks/kit-updates       → weekly check for changes in the kit and the skills library
 /styles                    → Vale style packages; styles/Google fetched via `vale sync`
                              (not tracked in git), styles/config/ holds the project vocab
 /.claude/settings.json     → turns on Richard's shared skills library (rrabil/skills):
-                             the docs and dev plugins. See "Skills and local checks".
+                             the docs and dev plugins, with auto-update on. See
+                             "Skills and local checks".
+/CHANGELOG.md              → the full record of changes; written by the weekly job
+/release-notes.yml         → settings for that job (changelog on, release notes page off)
 /.github/workflows/pages.yml → single CI/CD workflow: lint → link-check → build →
                              machine-readable-checks → deploy
 static/                    → images, favicon, .nojekyll
@@ -75,10 +79,12 @@ One workflow, five sequential jobs, each gated on the previous via `needs`:
 
 Runs on push/PR to `main` and on manual `workflow_dispatch`.
 
-Two scheduled workflows sit outside this pipeline and never block a deploy. Each reports through one self-closing GitHub issue:
+Four scheduled workflows sit outside this pipeline and never block a deploy. The first three each report through one self-closing GitHub issue:
 
 - **`sample-links.yml`** — daily Lychee check of the home and Work card links (label `broken-sample-link`).
 - **`site-health.yml`** — daily check of the *published* site, pages taken from the live `sitemap.xml`: uptime, Lychee on every live page, Pa11y (WCAG 2 AA errors, HTML CodeSniffer + axe), and Lighthouse CI (performance, best practices, SEO thresholds in `checks/site-health/lighthouserc.json`). Label `site-health`. Also runs as a test on PRs that change it, without opening an issue. See `checks/site-health/README.md`.
+- **`kit-updates.yml`** — weekly check (Monday) of the two repos this site depends on, rrabil/docs-that-work-kit and rrabil/skills: copied files that no longer match, and changes since the last review. Label `kit-updates`. See `checks/kit-updates/README.md`.
+- **`release-notes.yml`** — weekly changelog job (Monday). It calls the kit's shared workflow, adds merged pull requests and direct commits to `CHANGELOG.md`, and opens one pull request on `release-notes/next`. It opens no issue. The release notes page is off, so the AI step never runs and no `CLAUDE_CODE_OAUTH_TOKEN` secret is needed. The caller file is a copy from the kit; do not edit it here. Don't add `CHANGELOG.md` lines by hand in a pull request, because the job adds them after the merge.
 
 ## Self-healing docs principle
 
@@ -100,7 +106,7 @@ GitHub Pages is a static host with no server-side content negotiation, so agents
 - **Directive line at the top of every twin:** the published `index.md` gets `> For the complete documentation index, see [llms.txt](…)` after the front matter (or at the top if there is none).
 - **Absolute links inside twins:** the published `index.md` has root-relative page links rewritten to absolute URLs with a trailing slash (`](/about)` → `](https://portfolio.richardrabil.com/about/)`; anchors are kept, e.g. `/how-i-built-this/#skills`). External links, `#anchor`-only links, file paths with an extension (images, PDFs), inline code, and fenced code blocks are left alone. GitHub Pages 301-redirects `/about` to `/about/`, and a root-relative link is useless once an agent copies the Markdown elsewhere.
 - **Plain Markdown in twins:** the published `index.md` has MDX-only code turned into plain Markdown (`stripMdxForTwin` in `scripts/lib/pages.mjs`): front matter keeps only `title` and `description`, `import`/`export` lines are removed, `<SampleGrid items={…} />` becomes a Markdown list of that section's cards from `src/components/SampleGrid/data.js`, `<PipelineDiagram />` becomes the numbered list in `PIPELINE_DIAGRAM_MARKDOWN` (keep it in sync with `src/components/PipelineDiagram`), and a JSX `<img src={require('@site/static/…')}>` becomes a Markdown image with an absolute URL (its layout `<div className>` wrapper is dropped). md-twin-checker fails the build if any twin still has JSX, `className`, `require(`, or `import`/`export` outside code, so a new component needs a matching rule here first.
-- **"Use with AI" menu:** every page built from Markdown shows the Docs That Work kit's "Use with AI" menu beside its title (`src/components/UseWithAI`, added through the swizzled `src/theme/MDXComponents.js` h1 wrapper and `.page-title-row` in `custom.css`). `use-with-ai.js` and `use-with-ai.css` in that folder are copies of the kit's shared menu (`menu/` in rrabil/docs-that-work-kit); do not edit them here, copy them again from the kit when the kit changes. The menu takes the site's colors through the `--uwa-*` variables in `custom.css`. **Three options, on purpose:** Copy as Markdown, View as Markdown (opens the page's twin in a new tab), and View llms.txt. No "Open in Claude/ChatGPT" links on this site. History: on 2026-12-08 Richard decided against a one-click copy action and against Claude/ChatGPT links; on 2026-12-13 he reversed the copy decision (Copy as Markdown is now on) and kept the no-Claude/ChatGPT rule. The homepage (`index.js`) is plain React and has no menu. Twins only exist in a production build, so View as Markdown 404s under `npm start`; test with `npm run build && npm run serve`.
+- **"Use with AI" menu:** every page built from Markdown shows the Docs That Work kit's "Use with AI" menu beside its title (`src/components/UseWithAI`, added through the swizzled `src/theme/MDXComponents.js` h1 wrapper and `.page-title-row` in `custom.css`). `use-with-ai.js` and `use-with-ai.css` in that folder are copies of the kit's shared menu (`menu/` in rrabil/docs-that-work-kit); do not edit them here, copy them again from the kit when the kit changes (`checks/kit-updates` reports when they no longer match). The menu takes the site's colors through the `--uwa-*` variables in `custom.css`. **Three options, on purpose:** Copy as Markdown, View as Markdown (opens the page's twin in a new tab), and View llms.txt. No "Open in Claude/ChatGPT" links on this site. History: on 2026-12-08 Richard decided against a one-click copy action and against Claude/ChatGPT links; on 2026-12-13 he reversed the copy decision (Copy as Markdown is now on) and kept the no-Claude/ChatGPT rule. The homepage (`index.js`) is plain React and has no menu. Twins only exist in a production build, so View as Markdown 404s under `npm start`; test with `npm run build && npm run serve`.
 - All three twin/HTML changes happen at publish time, in the generator. **Never edit `docs/` or `src/pages/` source files to get them** — the sources keep normal root-relative links.
 - The homepage is a deliberate special case: `index.js` is hand-written React with no Markdown source, so `src/pages/home.md` is a **hand-authored** Markdown twin — excluded from Docusaurus's own page routing (`docusaurus.config.js` → `pages.exclude`) so it doesn't also render as a real `/home` page, but still copied to `/index.md` and linked from `/index.html` by the same build step. Its `llms.txt` entry is hardcoded in the generator script rather than read from frontmatter, since there's no "real" content page backing it — keep that entry in sync with `home.md` by hand if either changes.
 - `checks/md-twin-checker` (twin + alternate link + both directives + no leftover root-relative page links) and `checks/llms-txt-checker` (two-way match between llms.txt twin URLs and the build output) verify this output independently, as a safety net on top of automatic regeneration (e.g., catching a manual/partial deploy that skipped the build step) — not a substitute for it.
@@ -144,7 +150,7 @@ Note: the earlier version of this page carried an "Editorial judgment" section (
 
 ## Skills and local checks
 
-`.claude/settings.json` turns on two plugins from Richard's shared skills library, [rrabil/skills](https://github.com/rrabil/skills): `docs` (for example docs-review and de-slop) and `dev` (precheck). Claude Code asks to install them the first time it opens this repo. Other agents can install the same skills with `npx skills add rrabil/skills`.
+`.claude/settings.json` turns on two plugins from Richard's shared skills library, [rrabil/skills](https://github.com/rrabil/skills): `docs` (for example docs-review and de-slop) and `dev` (precheck). Claude Code asks to install them the first time it opens this repo, and `autoUpdate` keeps them current on that computer. Cloud sessions don't read the marketplace from this file; they get the plugins from Richard's claude.ai account. Other agents can install the same skills with `npx skills add rrabil/skills`.
 
 - **Before a push:** use the library's `precheck` skill. It reads `.github/workflows/pages.yml` and runs the same steps here: `vale docs/ src/pages/`, `npm run build`, then `npm run check:md-twins` and `npm run check:llms-txt`. Lychee is not blocking (`fail: false`), so run it only if it is installed.
 - **Page reviews:** use the library's `docs-review` skill.
