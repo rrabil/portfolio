@@ -62,6 +62,8 @@ Favicon is a custom RR monogram (`static/img/favicon.ico`), not the Docusaurus d
 /.claude/settings.json     → turns on Richard's shared skills library (rrabil/skills):
                              the docs and dev plugins, with auto-update on. See
                              "Skills and local checks".
+/.claude/skills            → skills for this site only: sample-card-manager (cards and
+                             story pages) and portfolio-page-review
 /CHANGELOG.md              → the full record of changes; written by the weekly job
 /release-notes.yml         → settings for that job (changelog on, release notes page off)
 /.github/workflows/pages.yml → single CI/CD workflow: lint → link-check → build →
@@ -158,6 +160,13 @@ Note: the earlier version of this page carried an "Editorial judgment" section (
 
 - **Before a push:** use the library's `precheck` skill. It reads `.github/workflows/pages.yml` and runs the same steps here: `vale docs/ src/pages/`, `npm run build`, then `npm run check:md-twins` and `npm run check:llms-txt`. Lychee is not blocking (`fail: false`), so run it only if it is installed.
 - **Page reviews:** use the library's `docs-review` skill.
+
+Two skills are only for this site, so they live here in `.claude/skills/` and not in the library. Claude Code finds them by itself. Other agents can read each `SKILL.md` as instructions:
+
+- **`sample-card-manager`:** add or change a Work card, its thumbnail, or a project story page. It holds the standard design for both.
+- **`portfolio-page-review`:** review draft copy for this site: facts, copyedits, and agreement between pages.
+
+This repo is public. Keep private details out of these skills, such as folder paths on Richard's computer and personal notes.
 
 Facts about this repo that `precheck` needs to know:
 
