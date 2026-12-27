@@ -9,6 +9,7 @@
  */
 import React from 'react';
 import MDXComponents from '@theme-original/MDXComponents';
+import keepHyphenatedWords from '@site/src/components/keepHyphenatedWords';
 import UseWithAI from '@site/src/components/UseWithAI';
 
 const OriginalH1 = MDXComponents.h1;
@@ -16,9 +17,9 @@ const MENU_OPTIONS = ['copy-markdown', 'view-markdown', 'view-llms-txt'];
 
 export default {
   ...MDXComponents,
-  h1: (props) => (
+  h1: ({children, ...props}) => (
     <div className="page-title-row">
-      <OriginalH1 {...props} />
+      <OriginalH1 {...props}>{keepHyphenatedWords(children)}</OriginalH1>
       <UseWithAI options={MENU_OPTIONS} />
     </div>
   ),

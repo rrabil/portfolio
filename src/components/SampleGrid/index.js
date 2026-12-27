@@ -1,20 +1,48 @@
 import React from 'react';
+import Link from '@docusaurus/Link';
 import {useBaseUrlUtils} from '@docusaurus/useBaseUrl';
+import ExternalIcon from '../ExternalIcon';
+import keepHyphenatedWords from '../keepHyphenatedWords';
 import styles from './styles.module.css';
 
-function ExternalIcon() {
+// The sideways arrow on "Read more": the link stays on this site.
+function ForwardIcon() {
   return (
-    <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+    <svg className={styles.forwardIcon} viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
       <path
-        fill="currentColor"
-        d="M7 17L17 7M17 7H9M17 7V15"
+        d="M4 12H20M20 12L14 6M20 12L14 18"
+        fill="none"
         stroke="currentColor"
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
-        fillOpacity="0"
       />
     </svg>
+  );
+}
+
+// `page: true` marks a card for a story page on this site: its link always
+// says "Read more", it opens in the same tab, and Docusaurus checks its link
+// at build time. `internal: true` is for files such as PDFs, which open in a
+// new tab like the external links do.
+function CardLink({item, children}) {
+  const {withBaseUrl} = useBaseUrlUtils();
+  const className = `${styles.card} ${styles.cardWithThumb}`;
+  if (item.page) {
+    return (
+      <Link className={className} to={item.href}>
+        {children}
+      </Link>
+    );
+  }
+  return (
+    <a
+      className={className}
+      href={item.internal ? withBaseUrl(item.href) : item.href}
+      target="_blank"
+      rel="noopener noreferrer">
+      {children}
+    </a>
   );
 }
 
@@ -23,12 +51,7 @@ export default function SampleGrid({items}) {
   return (
     <div className={styles.cardRow}>
       {items.map((item) => (
-        <a
-          className={`${styles.card} ${styles.cardWithThumb}`}
-          href={item.internal ? withBaseUrl(item.href) : item.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          key={item.title}>
+        <CardLink item={item} key={item.title}>
           {item.thumb ? (
             <img
               className={styles.cardThumb}
@@ -42,14 +65,14 @@ export default function SampleGrid({items}) {
           )}
           <div className={styles.cardBody}>
             <span className={styles.cardMeta}>{item.meta}</span>
-            <h3>{item.title}</h3>
+            <h3>{keepHyphenatedWords(item.title)}</h3>
             {item.blurb && <p>{item.blurb}</p>}
             <span className={styles.cardRead}>
-              {item.readLabel}
-              <ExternalIcon />
+              {item.page ? 'Read more' : item.readLabel}
+              {item.page ? <ForwardIcon /> : <ExternalIcon />}
             </span>
           </div>
-        </a>
+        </CardLink>
       ))}
     </div>
   );

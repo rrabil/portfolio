@@ -1,6 +1,6 @@
 ---
 sidebar_position: 1
-hide_table_of_contents: false
+hide_table_of_contents: true
 title: Work
 description: Published, production work in three practices—technical communication, knowledge architecture, and content engineering—plus writing on the craft.
 ---
@@ -28,7 +28,9 @@ Information architecture, content models, taxonomy, and knowledge management: th
 
 Docs-as-code, publishing pipelines, AI workflows, and agent skills.
 
-Most of the content engineering work I do professionally is proprietary and can't be shared directly. What I can point to: this site itself, a docs-as-code pipeline documented in [How I Built This](/how-i-built-this) (see its [content pipeline](/how-i-built-this#content-pipeline), [Doc Detective checks](/how-i-built-this#doc-detective-checks), [skills](/how-i-built-this#skills), and [AGENTS.md](/how-i-built-this#agentsmd)); my writing on the practice, below; and specific project examples in my [resume](/resume).
+This is where I build the systems behind the docs: the pipelines, automations, and AI workflows that cut manual effort for writers and make content usable for both people and AI agents.
+
+Most of these projects run inside Oracle, so I can't share the source files. Instead, each story below covers the problem, what I built, and what came of it. For a pipeline you can look inside, see [How I Built This](/how-i-built-this), which covers the [content pipeline](/how-i-built-this#content-pipeline), [Doc Detective checks](/how-i-built-this#doc-detective-checks), [agent skills](/how-i-built-this#skills), and [AGENTS.md](/how-i-built-this#agentsmd) file behind this site.
 
 <SampleGrid items={aiKnowledge} />
 

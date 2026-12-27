@@ -188,6 +188,16 @@ export const PIPELINE_DIAGRAM_MARKDOWN = [
   '   - For agents: a Markdown twin and an `llms.txt` entry, clean source that an AI agent reads without scraping.',
 ].join('\n');
 
+// Plain-Markdown version of src/components/MigrationDiagram. Keep the two
+// in sync.
+export const MIGRATION_DIAGRAM_MARKDOWN =
+  '**Diagram:** DITA publications are converted and repaired, then routed as Markdown files into several Git repositories.';
+
+// Plain-Markdown version of src/components/AgentReadyDiagram. Keep the two
+// in sync.
+export const AGENT_READY_DIAGRAM_MARKDOWN =
+  '**Diagram:** One Markdown source becomes a web page with a "Use with AI" button for people. The Markdown twin and `llms.txt` file for AI agents are generated from that page.';
+
 /**
  * Turn MDX-only code in a published twin into plain Markdown, so a person
  * who copies the page (or an agent that reads it) gets text, not site code.
@@ -201,6 +211,12 @@ export const PIPELINE_DIAGRAM_MARKDOWN = [
  *     `sampleData[name]` (from src/components/SampleGrid/data.js).
  *   - `<PipelineDiagram />` becomes PIPELINE_DIAGRAM_MARKDOWN, a numbered
  *     list of the same source, steps, and outputs.
+ *   - `<MigrationDiagram />` becomes MIGRATION_DIAGRAM_MARKDOWN, a one-line
+ *     description of the diagram.
+ *   - `<AgentReadyDiagram />` becomes AGENT_READY_DIAGRAM_MARKDOWN, a short
+ *     description of the diagram.
+ *   - `<WorkTags skills="…" tools="…" docs="…" />` becomes a list of the same
+ *     labels, plus the documentation link if there is one.
  *   - A JSX `<img src={require('@site/static/…').default} alt="…" />`
  *     becomes a Markdown image with an absolute URL, and the layout
  *     `<div className={…}>` wrapped around it is dropped.
@@ -243,6 +259,22 @@ export function stripMdxForTwin(raw, sampleData = {}) {
     }
     if (/^\s*<PipelineDiagram\s*\/>\s*$/.test(line)) {
       out.push(PIPELINE_DIAGRAM_MARKDOWN);
+      continue;
+    }
+    if (/^\s*<MigrationDiagram\s*\/>\s*$/.test(line)) {
+      out.push(MIGRATION_DIAGRAM_MARKDOWN);
+      continue;
+    }
+    if (/^\s*<AgentReadyDiagram\s*\/>\s*$/.test(line)) {
+      out.push(AGENT_READY_DIAGRAM_MARKDOWN);
+      continue;
+    }
+    if (/^\s*<WorkTags\s[^>]*\/>\s*$/.test(line)) {
+      for (const [, name, tags] of line.matchAll(/\b(skills|tools)="([^"]*)"/g)) {
+        out.push(`- **${name[0].toUpperCase()}${name.slice(1)}:** ${tags}`);
+      }
+      const docs = line.match(/\bdocs="([^"]*)"/);
+      if (docs) out.push(`- **Docs:** [Read the documentation](${docs[1]})`);
       continue;
     }
     const grid = line.match(/^\s*<SampleGrid\s+items=\{(\w+)\}\s*\/>\s*$/);

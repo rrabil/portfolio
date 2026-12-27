@@ -1,0 +1,15 @@
+.title,
+.button {
+  font-family: var(--font-body);
+  font-weight: 700;
+}
+
+.title {
+  fill: var(--text);
+  font-size: 32px;
+}
+
+.button {
+  fill: var(--accent-contrast);
+  font-size: 23px;
+}
