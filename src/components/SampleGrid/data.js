@@ -3,9 +3,9 @@ export const technicalWriting = [
     meta: 'Overview and Admin Guide',
     title: 'Intelligent Customer Assistant',
     blurb: "Docs for an AI assistant that explains a customer's utility bill from their own cost and usage data. Written in Markdown, tested by agents against the product, and published with Markdown copies for AI agents.",
-    href: 'https://docs.oracle.com/en/industries/utilities/intelligent-customer-assistant/intelligent-customer-assistant-overview/index.html',
-    readLabel: 'Read the documentation',
+    href: '/docs/portfolio/projects/intelligent-customer-assistant-docs/',
     thumb: '/img/samples/ica-admin-guide.webp',
+    page: true,
   },
   {
     meta: 'Overview Guide',
@@ -135,6 +135,33 @@ export const iaKm = [
 
 export const aiKnowledge = [
   {
+    meta: 'Migration Project',
+    title: 'Migration from DITA to Markdown and Docs-as-Code',
+    blurb: 'How I designed the repositories and built the AI skills and test harness for moving Oracle Industries docs to Markdown in Git. 1,000+ publications migrated so far.',
+    href: '/docs/portfolio/projects/dita-to-markdown-migration/',
+    thumb: '/img/samples/dita-to-markdown-migration.webp',
+    page: true,
+  },
+  {
+    meta: 'Agent-Ready Docs Project',
+    title: 'Building an Agent-Ready Docs Framework',
+    blurb: 'How I built and piloted a framework that gives every page a clean copy for AI agents and a "Use with AI" button for people. The agent-friendly score went from 49 to 91.',
+    href: '/docs/portfolio/projects/agent-ready-docs-framework/',
+    thumb: '/img/samples/agent-ready-docs-framework.webp',
+    page: true,
+  },
+];
+
+export const careerCraft = [
+  {
+    meta: 'Podcast · Document360',
+    title: 'Why Aesthetics Matter in Technical Docs, with Richard Rabil (Oracle)',
+    blurb: 'A conversation on how visual design and usability shape whether documentation actually gets read.',
+    href: 'https://document360.com/blog/why-aesthetics-matter-in-technical-docs-with-richard-oracle/',
+    readLabel: 'Listen to the episode',
+    thumb: '/img/samples/podcast-document360.webp',
+  },
+  {
     meta: 'Article',
     title: 'On Delegating Tech Writing to AI: What We Gain and What We Lose',
     blurb: 'What actually transfers well to AI-delegated technical writing, and where there are risks to address.',
@@ -157,17 +184,6 @@ export const aiKnowledge = [
     href: 'https://richardrabil.com/2025/09/04/experiments-with-generative-ai-simple-use-cases-for-technical-writing-and-reflections-on-writer-responsibility/',
     readLabel: 'Read the piece',
     thumb: '/img/samples/genai-experiments.webp',
-  },
-];
-
-export const careerCraft = [
-  {
-    meta: 'Podcast · Document360',
-    title: 'Why Aesthetics Matter in Technical Docs, with Richard Rabil (Oracle)',
-    blurb: 'A conversation on how visual design and usability shape whether documentation actually gets read.',
-    href: 'https://document360.com/blog/why-aesthetics-matter-in-technical-docs-with-richard-oracle/',
-    readLabel: 'Listen to the episode',
-    thumb: '/img/samples/podcast-document360.webp',
   },
   {
     meta: 'Article',
