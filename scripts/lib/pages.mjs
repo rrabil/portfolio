@@ -29,6 +29,14 @@ export const PAGE_SOURCE_ROOTS = [
   {dir: path.join(ROOT, 'docs'), routePrefix: 'work'},
 ];
 
+/** `top_pages` from sample.meta.yml as routes, in order: ['/', '/work', …]. */
+export function topRoutes() {
+  const meta = readFileSync(path.join(ROOT, 'sample.meta.yml'), 'utf8');
+  const list = meta.match(/^top_pages:\r?\n((?:\s+-\s+\S+\r?\n?)+)/m);
+  if (!list) throw new Error('No top_pages list in sample.meta.yml.');
+  return [...list[1].matchAll(/-\s+(\S+)/g)].map(([, p]) => p.replace(/(.)\/$/, '$1'));
+}
+
 export const HOME_SOURCE = path.join(ROOT, 'src', 'pages', 'home.md');
 export const HOME_ROUTE = '/';
 
@@ -137,15 +145,15 @@ export function addTwinDirective(raw) {
 }
 
 /**
- * Rewrite root-relative Markdown links to page routes into absolute URLs
- * with a trailing slash: `](/about)` -> `](https://…/about/)`, and
- * `](/x#y)` -> `](https://…/x/#y)`. GitHub Pages redirects `/about` to
- * `/about/`, and a root-relative link means nothing once an agent has
- * copied the Markdown somewhere else.
+ * Rewrite root-relative Markdown links into absolute URLs, because a
+ * root-relative link means nothing once an agent has copied the Markdown
+ * somewhere else. A link to a page goes to that page's Markdown twin, so an
+ * agent can keep reading Markdown: `](/about)` -> `](https://…/about/index.md)`,
+ * and `](/x#y)` -> `](https://…/x/index.md#y)`. A link to a file (an image or
+ * a PDF) keeps its path: `](/img/a.png)` -> `](https://…/img/a.png)`.
  *
- * Left alone: external links, `#anchor` links, file paths with an
- * extension (images, PDFs), and anything inside fenced code blocks or
- * inline code.
+ * Left alone: external links, `#anchor` links, and anything inside fenced
+ * code blocks or inline code.
  */
 export function rewriteInternalLinks(raw) {
   const rewriteLine = (line) =>
@@ -157,9 +165,9 @@ export function rewriteInternalLinks(raw) {
           : part.replace(/\]\((\/[^)\s#?]*)([?#][^)\s]*)?\)/g, (whole, p, suffix = '') => {
               if (p.startsWith('//')) return whole; // protocol-relative: external
               const last = p.split('/').pop();
-              if (/\.[a-z0-9]+$/i.test(last)) return whole; // a file, not a page
+              if (/\.[a-z0-9]+$/i.test(last)) return `](${SITE_URL}${p}${suffix})`; // a file, not a page
               const withSlash = p.endsWith('/') ? p : `${p}/`;
-              return `](${SITE_URL}${withSlash}${suffix})`;
+              return `](${SITE_URL}${withSlash}index.md${suffix})`;
             })
       )
       .join('');
@@ -182,10 +190,10 @@ export function rewriteInternalLinks(raw) {
 export {mkdirSync, existsSync};
 
 // Plain-Markdown version of src/components/PipelineDiagram. Keep the two in
-// sync: same steps, same tools, same Link Check exception.
+// sync: same steps, same tools, same two steps that only report.
 export const PIPELINE_DIAGRAM_MARKDOWN = [
   '1. **Source:** Markdown in Git. Plain text. Every change is a commit.',
-  '2. **Gated pipeline:** Lint (Vale), Link Check (Lychee), Build (Docusaurus), Content Checks (custom scripts), Deploy (GitHub Pages). Each step must pass before the next one runs. Link Check is the exception: it reports broken links but doesn\'t stop the deploy.',
+  '2. **Gated pipeline:** Lint (Vale), Link Check (Lychee), Build (Docusaurus), Content Checks (custom scripts), Agent Score (AFDocs), Deploy (GitHub Pages). Lint, Build, and Content Checks must pass before the deploy. Link Check and Agent Score report problems but don\'t stop it.',
   '3. **Two outputs:**',
   '   - For people: a web page, designed for reading in a browser.',
   '   - For agents: a Markdown twin and an `llms.txt` entry, clean source that an AI agent reads without scraping.',
@@ -312,8 +320,8 @@ export function stripMdxForTwin(raw, sampleData = {}) {
         throw new Error(`No sample data named "${grid[1]}" for <SampleGrid> in a Markdown twin.`);
       }
       for (const item of items) {
-        const href = item.href.startsWith('/') ? `${SITE_URL}${item.href}` : item.href;
-        out.push(`- **[${item.title}](${href})** (${item.meta}): ${item.blurb}`);
+        // rewriteInternalLinks makes root-relative links absolute afterward.
+        out.push(`- **[${item.title}](${item.href})** (${item.meta}): ${item.blurb}`);
       }
       continue;
     }

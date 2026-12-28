@@ -7,12 +7,14 @@
       "watch": [
         "menu",
         "template",
-        "checks/agent-readiness",
+        "checks",
         "docs/standard.md",
         "docs/changelog-standard.md",
         "docs/release-notes-how-it-works.md",
         "release-notes",
         "changelog",
+        ".github/workflows/build-and-check.yml",
+        ".github/workflows/agent-readiness.yml",
         ".github/workflows/release-notes-weekly.yml"
       ],
       "copies": [

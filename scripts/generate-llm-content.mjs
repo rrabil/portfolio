@@ -9,16 +9,20 @@
  *   2. Injects a `<link rel="alternate" type="text/markdown">` tag into
  *      that page's HTML <head> pointing at its Markdown twin.
  *   3. Inserts a hidden llms.txt directive at the top of that page's
- *      HTML <body>, so an agent that lands on any page can find the
- *      site index and the page's own Markdown twin.
+ *      HTML <body>, and a comment with the same addresses in <head>, so
+ *      an agent that lands on any page can find the site index and the
+ *      page's own Markdown twin.
  *   4. In the published twin only (never the source file): turns MDX
  *      code (imports, components, JSX images) into plain Markdown, adds an
  *      llms.txt directive line after the front matter, and rewrites
- *      internal links to absolute URLs with a trailing slash.
+ *      internal links to absolute URLs.
+ *      A link to a page points to that page's twin.
  *   5. Regenerates llms.txt at the site root from page frontmatter,
- *      with absolute links straight to each page's Markdown twin.
+ *      with absolute links straight to each page's Markdown twin. The
+ *      main pages (`top_pages` in sample.meta.yml) come first.
  *   6. Copies the twin of each moved page to its old address too (see
  *      scripts/lib/redirects.mjs), so saved links to it keep working.
+ *   7. Adds the llms.txt pointers to 404.html, which has no twin.
  *
  * The homepage is a special case: index.js has no Markdown source, so
  * src/pages/home.md is a hand-authored twin (excluded from Docusaurus's
@@ -44,12 +48,12 @@ import {
   collectPages,
   existsSync,
   mdTwinAbsoluteUrl,
-  mdTwinPublicHref,
   mkdirSync,
   rewriteInternalLinks,
   routeToBuildDir,
   ROOT,
   stripMdxForTwin,
+  topRoutes,
 } from './lib/pages.mjs';
 import {REDIRECTS} from './lib/redirects.mjs';
 
@@ -87,9 +91,18 @@ function injectAlternateLink(htmlFile, mdHref) {
 // Marker attribute, so the step is idempotent and the checker can find it.
 const HTML_DIRECTIVE_MARKER = 'data-llms-txt-directive';
 
+/** Add a comment in <head> that names llms.txt and the page's twin, if it has one. */
+function injectHeadComment(htmlFile, route) {
+  const html = readFileSync(htmlFile, 'utf8');
+  if (html.includes('<!-- llms-txt-directive:')) return;
+  const twin = route ? `this page is available as Markdown at ${mdTwinAbsoluteUrl(route)}. The` : 'the';
+  const comment = `<!-- llms-txt-directive: For AI agents: ${twin} documentation index is at ${LLMS_TXT_URL}. -->`;
+  writeFileSync(htmlFile, html.replace(/<head[^>]*>/i, (tag) => `${tag}${comment}`));
+}
+
 /**
  * Insert a visually hidden note with two links (llms.txt and this page's
- * Markdown twin) right after the opening <body> tag.
+ * Markdown twin, if it has one) right after the opening <body> tag.
  *
  * Why there, and not after the "Skip to main content" link: that link is
  * inside #__docusaurus, the element React takes over in the browser
@@ -113,8 +126,8 @@ function injectHtmlDirective(htmlFile, route) {
     'position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0';
   const directive =
     `<div ${HTML_DIRECTIVE_MARKER} aria-hidden="true" style="${hidden}">` +
-    `For AI agents: see <a href="${LLMS_TXT_URL}" tabindex="-1">llms.txt</a> for the documentation index, ` +
-    `and <a href="${mdTwinAbsoluteUrl(route)}" tabindex="-1">index.md</a> for this page in Markdown.` +
+    `For AI agents: see <a href="${LLMS_TXT_URL}" tabindex="-1">llms.txt</a> for the documentation index` +
+    (route ? `, and <a href="${mdTwinAbsoluteUrl(route)}" tabindex="-1">index.md</a> for this page in Markdown.` : '.') +
     `</div>`;
   const at = bodyOpen.index + bodyOpen[0].length;
   writeFileSync(htmlFile, html.slice(0, at) + directive + html.slice(at));
@@ -125,7 +138,8 @@ function publishTwin(route, raw, sampleData) {
   mkdirSync(buildDir, {recursive: true});
   writeFileSync(path.join(buildDir, 'index.md'), addTwinDirective(rewriteInternalLinks(stripMdxForTwin(raw, sampleData))));
   const htmlFile = path.join(buildDir, 'index.html');
-  injectAlternateLink(htmlFile, mdTwinPublicHref(route));
+  injectAlternateLink(htmlFile, mdTwinAbsoluteUrl(route));
+  injectHeadComment(htmlFile, route);
   injectHtmlDirective(htmlFile, route);
 }
 
@@ -147,7 +161,14 @@ async function main() {
     copyFileSync(path.join(routeToBuildDir(to), 'index.md'), path.join(oldDir, 'index.md'));
   }
 
-  pages.sort((a, b) => a.route.localeCompare(b.route));
+  const notFound = path.join(BUILD_DIR, '404.html');
+  injectHeadComment(notFound, null);
+  injectHtmlDirective(notFound, null);
+
+  // Main pages first, in the order of sample.meta.yml, then the rest by address.
+  const top = topRoutes();
+  const rank = (route) => (top.includes(route) ? top.indexOf(route) : top.length);
+  pages.sort((a, b) => rank(a.route) - rank(b.route) || a.route.localeCompare(b.route));
 
   const lines = [];
   lines.push('# Richard Rabil — Portfolio');

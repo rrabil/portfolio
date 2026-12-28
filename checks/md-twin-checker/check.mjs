@@ -40,7 +40,7 @@ import {
   findMdxLeftovers,
   rewriteInternalLinks,
   existsSync,
-  mdTwinPublicHref,
+  mdTwinAbsoluteUrl,
   routeToBuildDir,
 } from '../../scripts/lib/pages.mjs';
 import {REDIRECTS} from '../../scripts/lib/redirects.mjs';
@@ -59,7 +59,7 @@ function checkRoute(route, label, failures) {
     return;
   }
   const html = readFileSync(htmlFile, 'utf8');
-  const expectedTag = `<link rel="alternate" type="text/markdown" href="${mdTwinPublicHref(route)}">`;
+  const expectedTag = `<link rel="alternate" type="text/markdown" href="${mdTwinAbsoluteUrl(route)}">`;
   if (!html.includes(expectedTag)) {
     failures.push(`${label}: ${path.relative(BUILD_DIR, htmlFile)} is missing the tag ${expectedTag}`);
   }

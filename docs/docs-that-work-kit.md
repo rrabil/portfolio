@@ -48,7 +48,7 @@ I considered adding reusable skills to the kit, but after some research decided 
 
 Here’s where the kit is in use as of December 2026:
 
-- My game design site was the first to run the kit’s full pipeline.
+- My game design site was the first to run the kit’s full pipeline. This portfolio was the second.
 - My portfolio and my interactive storytelling report use its “Use with AI” menu.
 - Four repos (the kit itself, the portfolio, the storytelling report, and the game design site) get their changelog from its weekly job. All but the portfolio get release notes too.
 

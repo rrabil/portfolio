@@ -1,7 +1,8 @@
 # Link Checker
 
 Currently runs via [Lychee](https://lychee.cli.rs/) as the proven baseline
-(wired into `.github/workflows/pages.yml`), per AGENTS.md's note that
+(run by the Docs That Work kit's shared pipeline, which
+`.github/workflows/pages.yml` calls), per AGENTS.md's note that
 Lychee can serve as a baseline to extend rather than starting from a
 hand-written checker.
 
