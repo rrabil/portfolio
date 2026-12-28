@@ -1,0 +1,10 @@
+/* The navigation and the filter scroll together on a short screen. */
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.scroll > nav {
+  overflow: visible;
+}

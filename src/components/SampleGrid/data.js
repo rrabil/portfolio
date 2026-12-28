@@ -1,4 +1,4 @@
-export const technicalWriting = [
+export const productDocs = [
   {
     meta: 'Overview and Admin Guide',
     title: 'Intelligent Customer Assistant',
@@ -24,28 +24,12 @@ export const technicalWriting = [
     thumb: '/img/samples/av-user-guide.webp',
   },
   {
-    meta: 'Integration Guide',
-    title: 'Embeddable Widgets Integration',
-    blurb: 'A developer guide to embedding energy management widgets in single-page and multi-utility portals.',
-    href: 'https://docs.oracle.com/en/industries/utilities/digital-self-service/energy-management-widget-integration-guide/improving_user_experience_scenarios_with_custom_events.html',
-    readLabel: 'Read the documentation',
-    thumb: '/img/samples/widget-integration-guide.webp',
-  },
-  {
     meta: 'Admin Guide',
     title: 'Data Intelligence',
     blurb: 'The full administration guide for a suite of analytics applications, covering setup, data connectors, and the procedures that keep the data current.',
     href: 'https://docs.oracle.com/en/industries/utilities/data-intelligence/266/data-intelligence-admin-guide/about-oracle-utilities-data-intelligence.html',
     readLabel: 'Read the documentation',
     thumb: '/img/samples/admin-guide-object-storage.webp',
-  },
-  {
-    meta: 'Technical Specification',
-    title: 'Data Transfer Specifications',
-    blurb: 'Documentation on transferring energy use data securely from utilities to Oracle in the right structure and format.',
-    href: 'https://docs.oracle.com/en/industries/utilities/opower-platform/data-transfer/rates-data-file-specifications.html#GUID-0973077D-0779-414D-97AD-F687C19345DB',
-    readLabel: 'Read the documentation',
-    thumb: '/img/samples/data-transfer-spec.webp',
   },
   {
     meta: 'Overview Guide',
@@ -55,6 +39,28 @@ export const technicalWriting = [
     readLabel: 'Read the documentation',
     thumb: '/img/samples/bce-power-view.webp',
   },
+];
+
+export const developerDocs = [
+  {
+    meta: 'Integration Guide',
+    title: 'Embeddable Widgets Integration',
+    blurb: 'A developer guide to embedding energy management widgets in single-page and multi-utility portals.',
+    href: 'https://docs.oracle.com/en/industries/utilities/digital-self-service/energy-management-widget-integration-guide/improving_user_experience_scenarios_with_custom_events.html',
+    readLabel: 'Read the documentation',
+    thumb: '/img/samples/widget-integration-guide.webp',
+  },
+  {
+    meta: 'Technical Specification',
+    title: 'Data Transfer Specifications',
+    blurb: 'Documentation on transferring energy use data securely from utilities to Oracle in the right structure and format.',
+    href: 'https://docs.oracle.com/en/industries/utilities/opower-platform/data-transfer/rates-data-file-specifications.html#GUID-0973077D-0779-414D-97AD-F687C19345DB',
+    readLabel: 'Read the documentation',
+    thumb: '/img/samples/data-transfer-spec.webp',
+  },
+];
+
+export const reportsAndTraining = [
   {
     meta: 'Interactive Technical Report',
     title: 'Evaluation of Software Tools for Interactive Storytelling',
@@ -70,15 +76,6 @@ export const technicalWriting = [
     href: 'https://www.youtube.com/watch?v=fbQ2ypdel0I',
     readLabel: 'Watch the video',
     thumb: '/img/samples/robohelp-video.webp',
-  },
-  {
-    meta: 'Writing Workshop',
-    title: 'Best Practices for Writing Procedures',
-    blurb: 'A genericized internal training deck on procedure-writing standards and structure.',
-    href: '/files/Procedure-Writing-Workshop.pdf',
-    readLabel: 'View deck',
-    thumb: '/img/samples/procedure-writing-workshop.webp',
-    internal: true,
   },
   {
     meta: 'Game Design Document',

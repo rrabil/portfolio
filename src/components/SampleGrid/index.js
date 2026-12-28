@@ -46,7 +46,10 @@ function CardLink({item, children}) {
   );
 }
 
-export default function SampleGrid({items}) {
+// `headingLevel` is the level of the card titles. Use 4 when the grid sits
+// under a subheading (###), so the page outline stays in order.
+export default function SampleGrid({items, headingLevel = 3}) {
+  const CardTitle = `h${headingLevel}`;
   const {withBaseUrl} = useBaseUrlUtils();
   return (
     <div className={styles.cardRow}>
@@ -65,7 +68,7 @@ export default function SampleGrid({items}) {
           )}
           <div className={styles.cardBody}>
             <span className={styles.cardMeta}>{item.meta}</span>
-            <h3>{keepHyphenatedWords(item.title)}</h3>
+            <CardTitle>{keepHyphenatedWords(item.title)}</CardTitle>
             {item.blurb && <p>{item.blurb}</p>}
             <span className={styles.cardRead}>
               {item.page ? 'Read more' : item.readLabel}

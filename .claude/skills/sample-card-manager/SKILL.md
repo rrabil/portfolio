@@ -10,7 +10,7 @@ The home page ("Selected Work," 6 cards) and the Work/samples page (`docs/portfo
 ## Where things live
 
 - Home page cards: `src/pages/index.js`, the `samples` array.
-- Samples page cards: `src/components/SampleGrid/data.js`, exported as `technicalWriting`, `iaKm`, `aiKnowledge`, `careerCraft` (one array per category on the page). The component that renders them is `src/components/SampleGrid/index.js` — don't touch it for a normal card change, it's just a renderer.
+- Samples page cards: `src/components/SampleGrid/data.js`, exported as `productDocs`, `developerDocs`, `reportsAndTraining` (the three groups under Technical Communication), `iaKm`, `aiKnowledge`, `careerCraft` (one array per grid on the page). The component that renders them is `src/components/SampleGrid/index.js` — don't touch it for a normal card change, it's just a renderer.
 - Story pages: `docs/portfolio/projects/*.md`, listed by hand in `sidebars.js`. The labels under the title come from `src/components/WorkTags`.
 - Thumbnails: `static/img/samples/*.webp`, referenced as `/img/samples/<name>.webp` in the data.
 - A card object has `meta`, `title`, `blurb`, `href`, `readLabel`, and usually `thumb`. A card for a story page has `page: true` instead of `readLabel`: the component writes "Read more" and opens it in the same tab. Links to files (`/files/...` PDFs on this site) need `internal: true` so the href gets run through `withBaseUrl`.
