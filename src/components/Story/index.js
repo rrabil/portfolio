@@ -65,7 +65,7 @@ export default function Story({story: {card, practice, next}, children}) {
               <PageTitle>{metadata.title}</PageTitle>
               <p>{metadata.description}</p>
             </div>
-            <Picture className={styles.heroPicture} src={card.thumb} loading="eager" />
+            <Picture className={styles.heroPicture} src={card.thumb} />
           </div>
         </header>
         <div className={styles.columns}>

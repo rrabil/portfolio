@@ -105,6 +105,10 @@
   font-weight: 400;
 }
 
+.vennSection {
+  display: none;
+}
+
 .section {
   padding: 0 var(--gutter) 112px;
 }
@@ -240,11 +244,17 @@
 @media (max-width: 996px) {
   .hero {
     grid-template-columns: minmax(0, 1fr);
-    gap: 44px;
+    padding-bottom: 72px;
   }
 
-  .venn {
+  .vennHero {
+    display: none;
+  }
+
+  .vennSection {
+    display: block;
     max-width: 460px;
+    margin: 0 auto 34px;
   }
 
   .practices {
@@ -254,7 +264,11 @@
 
 @media (max-width: 700px) {
   .hero {
-    padding-block: 36px 64px;
+    padding-block: 36px 56px;
+  }
+
+  .heroResume {
+    display: none;
   }
 
   .section {

@@ -14,7 +14,7 @@ import {productDocs, developerDocs, reportsAndTraining, iaKm, aiKnowledge, caree
 
 # Work
 
-My work falls into three practices that build on each other: **technical communication** (the docs people read), **knowledge architecture** (the structure under the docs), and **content engineering** (the systems that run them). In some cases the original venue is paywalled, and I've linked to an archived copy on my blog instead.
+My work falls into three interconnected practices: **technical communication** (the docs people read), **knowledge architecture** (the structure under the docs), and **content engineering** (the systems that run them). In some cases the original venue is paywalled, and I've linked to an archived copy on my blog instead.
 
 </PageIntro>
 
