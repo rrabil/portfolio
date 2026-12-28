@@ -27,6 +27,7 @@ config
 typo'd
 iaKm
 aiKnowledge
+developerDocs
 permalinking
 [Ss]creenshotting
 dev
