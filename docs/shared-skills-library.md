@@ -52,4 +52,4 @@ For the initial version of the library, I added 8 reusable skills that serve 4 r
 ## See the Work
 
 - [Shared Skills Library on GitHub](https://github.com/rrabil/skills)
-- [Docs That Work Kit](/work/docs-that-work-kit/) (my docs built repo)
+- [Docs That Work Kit](/work/docs-that-work-kit/) (my docs kit repo)
