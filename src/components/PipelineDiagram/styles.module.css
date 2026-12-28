@@ -162,3 +162,9 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* On a page with a section color (How I Built This is amber), the diagram
+   takes that color. On the home page it stays teal. */
+:global(.band-ce) .frame {
+  --accent: var(--p-ink);
+}
