@@ -40,7 +40,7 @@ Technical writing and documentation for SaaS and enterprise products: user, admi
 
 ### Developer Docs
 
-<SampleGrid items={developerDocs} layout="wide" headingLevel={4} />
+<SampleGrid items={developerDocs} layout="lead" headingLevel={4} />
 
 </FilterSection>
 

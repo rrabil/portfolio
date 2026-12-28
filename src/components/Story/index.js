@@ -47,7 +47,7 @@ function NextStory({card, practice}) {
         <span className={styles.nextTitle}>{keepHyphenatedWords(card.title)}</span>
         <span className={styles.nextMore}>Read more <Arrow /></span>
       </span>
-      <Picture src={card.thumb} />
+      <Picture src={card.thumb} fullColor={card.fullColor} />
     </Link>
   );
 }
@@ -65,7 +65,7 @@ export default function Story({story: {card, practice, next}, children}) {
               <PageTitle>{metadata.title}</PageTitle>
               <p>{metadata.description}</p>
             </div>
-            <Picture className={styles.heroPicture} src={card.thumb} />
+            <Picture className={styles.heroPicture} src={card.thumb} fullColor={card.fullColor} />
           </div>
         </header>
         <div className={styles.columns}>

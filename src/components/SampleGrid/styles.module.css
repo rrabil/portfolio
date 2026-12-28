@@ -14,6 +14,24 @@
   transition: transform 0.35s ease;
 }
 
+/* A picture in its own colors. The thin edge keeps a white picture visible on a white page. */
+.fullColor {
+  position: relative;
+}
+
+.fullColor::after {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--rule);
+  border-radius: inherit;
+  content: "";
+}
+
+.fullColor .image {
+  background-color: #fff;
+  background-blend-mode: normal;
+}
+
 .card:hover .image {
   transform: scale(1.035);
 }
@@ -98,12 +116,38 @@
   background: var(--p-tile);
 }
 
+.tile .fullColor {
+  border-radius: 14px 14px 0 0;
+}
+
 .tile .text {
   padding: 16px 18px 18px;
 }
 
 .wide {
   grid-column: span 2;
+}
+
+/* Below this width, these are ordinary cards. */
+@media (min-width: 1181px) {
+  .side {
+    flex-direction: row;
+    grid-column: span 2;
+  }
+
+  .side .picture {
+    flex: none;
+    width: 42%;
+    aspect-ratio: auto;
+  }
+
+  .side .text {
+    justify-content: center;
+  }
+
+  .side .more {
+    margin-top: 0;
+  }
 }
 
 .big {
@@ -221,6 +265,20 @@
     width: 98px;
     aspect-ratio: 4 / 3;
     border-radius: 9px;
+  }
+
+  /* The small picture gets the tint like the others, so the rows match. */
+  .tile .fullColor {
+    border-radius: 9px;
+  }
+
+  .tile .fullColor::after {
+    content: none;
+  }
+
+  .tile .fullColor .image {
+    background-color: var(--p-wash);
+    background-blend-mode: multiply;
   }
 
   .tile .text {
