@@ -78,15 +78,6 @@ export const reportsAndTraining = [
     thumb: '/img/samples/robohelp-video.webp',
   },
   {
-    meta: 'Writing Workshop',
-    title: 'Best Practices for Writing Procedures',
-    blurb: 'A genericized internal training deck on procedure-writing standards and structure.',
-    href: '/files/Procedure-Writing-Workshop.pdf',
-    readLabel: 'View deck',
-    thumb: '/img/samples/procedure-writing-workshop.webp',
-    internal: true,
-  },
-  {
     meta: 'Game Design Document',
     title: 'Calydon: High-Level Game Design Document',
     blurb: 'A 2011 design document for an action-adventure RPG, rebuilt in 2026 as a docs-as-code website. It covers the world, characters, story, interface, levels, gameplay, art, and audio.',
