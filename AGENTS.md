@@ -88,13 +88,13 @@ static/                    → images, favicon, .nojekyll
 The steps live in the [Docs That Work kit](https://github.com/rrabil/docs-that-work-kit), in its shared workflow `build-and-check.yml`. `pages.yml` here is a short file that calls it, so a fix in the kit reaches this site without a copy. To change a step, change the kit. To change what the steps check on this site, change the settings in `pages.yml`:
 
 1. **Lint** runs Vale on `docs/` and `src/pages/` (`vale-paths`). Vale is installed directly, not through a third-party Action. Errors block the deploy.
-2. **Links** runs Lychee on `docs/**/*.md`, `src/**/*.md`, `src/**/*.js`, and root `*.md` (`link-paths`). The JavaScript files are there because the home and Work card links live in `src/pages/index.js` and `src/components/SampleGrid/data.js`; two broken card links once shipped because Lychee did not read them. It reports broken links but does **not** block, so a page that another site moved can't stop a deploy. The kit adds its own excluded domains to the ones in `lychee.toml`.
+2. **Links** runs Lychee on `docs/**/*.md`, `src/**/*.md`, `src/**/*.js`, and root `*.md` (`link-paths`). The JavaScript files are there because the home and Work card links live in `src/pages/index.js` and `src/components/SampleGrid/data.js`; two broken card links once shipped because Lychee did not read them. It reports broken links but does **not** block, so a page that another site moved can't stop a deploy. A link between two pages of this site is checked against the build. The kit adds its own excluded domains to the ones in `lychee.toml`.
 3. **Build** runs `npm ci` and `npm run build`, which also runs `scripts/generate-llm-content.mjs` as `postbuild` (see "Machine-readable content layer").
 4. **Kit checks** runs the kit's checks on the build, then this site's own checks with `npm run check:site` (`site-checks`): `checks/md-twin-checker` and `checks/llms-txt-checker`. Both block the deploy.
 5. **afdocs score** scores how well AI agents can read the build. It never blocks.
 6. **Deploy** publishes to GitHub Pages. It runs only on a push to `main`, after Lint, Build, and Kit checks pass.
 
-Lint, Links, and Build run at the same time. `sample.meta.yml` tells the kit the site's address, generator, and main pages. The pipeline runs on a push or pull request to `main` and by hand.
+Lint and Build run at the same time. Links, Kit checks, and the afdocs score start after Build. Links needs the build so that it can follow a link such as `/work` to the built page. `sample.meta.yml` tells the kit the site's address, generator, and main pages. The pipeline runs on a push or pull request to `main` and by hand.
 
 On Mondays, `pages.yml` also calls the kit's `agent-readiness.yml`, which checks the live site the way an AI agent reads it. It never blocks. A problem opens one self-closing issue with the label `agent-readiness`. Its page list is in `agent-docs.config.yml`; keep it in step with `top_pages` in `sample.meta.yml`.
 

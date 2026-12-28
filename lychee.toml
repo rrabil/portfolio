@@ -6,8 +6,15 @@
 #   user agent/request reputation; excluded preemptively to avoid CI
 #   flakiness even though it isn't a hard block like researchgate.net.
 # - linkedin.com: returns a non-standard 999 status to automated clients.
+# - claude.ai: returns a 403 to automated clients. The link is in the kit's
+#   "Use with AI" menu code, not on a page.
+#
+# The last entry is code, not a link: an image in a page source written as
+# src={require(...)}. The build fails if that image is missing.
 exclude = [
     "https://document360.com",
     "https://www.researchgate.net",
     "https://www.linkedin.com",
+    "^https://claude\\.ai/new",
+    "/%7Brequire\\(",
 ]
