@@ -1,15 +1,24 @@
 ---
 title: Resume
 description: Principal Technical Writer specializing in product and engineering docs, docs-as-code, and AI content engineering—work experience, tools, and publications.
+wrapperClassName: page-resume
 ---
+
+import {PageIntro, PageBody} from '@site/src/components/PageLayout';
+
+<PageIntro>
 
 # Richard Rabil, Jr.
 
-**Principal Technical Writer | Knowledge Architecture | Content Engineering & Docs-as-Code**
+**Principal Technical Writer | Knowledge Architecture | Content Engineering | Docs-as-Code**
 
 I create documentation and knowledge systems that people and AI agents can trust. For 20+ years, I've documented SaaS and enterprise products in corporate, startup, and regulated environments, from user and developer guides to data specifications and the knowledge bases teams rely on. Today, in addition to my docs and knowledge management work, I lead my team's transformation to docs-as-code: moving content into Git and building the AI workflows, standards, and governance writers need to work there.
 
-[LinkedIn](https://www.linkedin.com/in/rrabil) · [Samples](/work) · [Blog](https://richardrabil.com/)
+[Samples](/work) · [Blog](https://richardrabil.com/) · [LinkedIn](https://www.linkedin.com/in/rrabil)
+
+</PageIntro>
+
+<PageBody>
 
 ## Work Experience
 
@@ -120,3 +129,5 @@ See the full list on [Work Samples](/work).
 ## Awards
 
 Award of Excellence from STC Washington, DC–Baltimore Chapter's 2013–2014 Summit Technical Writing Competition.
+
+</PageBody>

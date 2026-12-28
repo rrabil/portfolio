@@ -1,8 +1,12 @@
 ---
-sidebar_position: 2
 sidebar_label: Agent-Ready Docs Framework
 title: Building an Agent-Ready Docs Framework
 description: How I built and piloted a framework that gives every page a clean copy for AI agents and a "Use with AI" button for people.
+facts:
+  - value: "49 to 91"
+    label: "agent-friendly score, out of 100, for both guides"
+  - value: "2"
+    label: "guides live on Oracle's docs site"
 ---
 
 import AgentReadyDiagram from '@site/src/components/AgentReadyDiagram';

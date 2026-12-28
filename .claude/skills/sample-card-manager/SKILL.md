@@ -1,17 +1,17 @@
 ---
 name: sample-card-manager
-description: Add, update, reorder, or re-image the sample/work cards on the portfolio site, and write or update the project story pages they open — the "Selected Work" cards on the home page and the category grids on the Work/samples page. Use this whenever Richard wants to add a new sample, swap or fix a thumbnail image, change a card's title/blurb/link/order, or asks things like "add a card for X," "the image for Y looks bad," "use this local file for the Z card," "update the samples page," or "write a story page for X." Covers the standard card and story page design, image sourcing (local file > blog featured image > PDF page render > live screenshot), the site's duotone thumbnail treatment, and card copy conventions — don't hand-roll any of this from scratch, it's already been worked out.
+description: Add, update, reorder, or re-image the sample/work cards on the portfolio site, and write or update the project story pages they open — the "A sampling of things I've shipped" cards on the home page and the category grids on the Work/samples page. Use this whenever Richard wants to add a new sample, swap or fix a thumbnail image, change a card's title/blurb/link/order, or asks things like "add a card for X," "the image for Y looks bad," "use this local file for the Z card," "update the samples page," or "write a story page for X." Covers the standard card and story page design, image sourcing (local file > blog featured image > PDF page render > live screenshot), the site's duotone thumbnail treatment, and card copy conventions — don't hand-roll any of this from scratch, it's already been worked out.
 ---
 
 # Sample card manager
 
-The home page ("Selected Work," 6 cards) and the Work/samples page (`docs/index.md`, ~25 cards across 4 categories) both use the same card design: an image-top tile on desktop that reflows to an image-left "shelf" row on mobile. That responsive CSS already exists and works — never re-derive it. For a card, this skill is about the two things that actually change: **the thumbnail image** and **the data entry**. Some cards open a story page on this site, and that page has its own standard design. See "Story pages" below.
+The Work/samples page (`docs/index.md`, ~25 cards across 4 categories) and the home page ("A sampling of things I've shipped," 10 cards) share one card design: a tinted tile or an image-left row on desktop, and always a row on mobile. The color comes from the card's section. That CSS already exists and works — never re-derive it. For a card, this skill is about the two things that actually change: **the thumbnail image** and **the data entry**. Some cards open a story page on this site, and that page has its own standard design. See "Story pages" below.
 
 ## Where things live
 
-- Home page cards: `src/pages/index.js`, the `samples` array.
+- Home page cards: `src/pages/index.js`, the `selected` list. It picks cards from `data.js` by position, so check the home page after you reorder a list there, and update `src/pages/home.md` to match.
 - Samples page cards: `src/components/SampleGrid/data.js`, exported as `productDocs`, `developerDocs`, `reportsAndTraining` (the three groups under Technical Communication), `iaKm`, `aiKnowledge`, `careerCraft` (one array per grid on the page). The component that renders them is `src/components/SampleGrid/index.js` — don't touch it for a normal card change, it's just a renderer.
-- Story pages: every other `.md` file in `docs/`, listed by hand in `sidebars.js`. The labels under the title come from `src/components/WorkTags`.
+- Story pages: every other `.md` file in `docs/`. The layout around the text comes from `src/components/Story`. The labels beside the text come from `src/components/WorkTags`.
 - Thumbnails: `static/img/samples/*.webp`, referenced as `/img/samples/<name>.webp` in the data.
 - A card object has `meta`, `title`, `blurb`, `href`, `readLabel`, and usually `thumb`. A card for a story page has `page: true` instead of `readLabel`: the component writes "Read more" and opens it in the same tab. Links to files (`/files/...` PDFs on this site) need `internal: true` so the href gets run through `withBaseUrl`.
 
@@ -55,7 +55,8 @@ A story page tells what Richard did on a project and why it mattered. Use one wh
 | Part | What goes there |
 |---|---|
 | Title | What Richard did, e.g. "Building an Agent-Ready Docs Framework" |
-| Skills and Tools | Label rows under the title, from `<WorkTags skills="…" tools="…" />`. Use three to five skills. |
+| Key numbers | Two or three figures above the text, from `facts` in the front matter (each has a `value` and a `label`). Take them from the story's own text. |
+| Skills and Tools | Labels beside the text, from `<WorkTags skills="…" tools="…" />`. Use three to five skills. |
 | Docs | A "Read the documentation" link, from `docs="https://…"` on `WorkTags`. Only for stories about docs that anyone can open. |
 | `## Problem` | What was hard or missing, and for whom |
 | `## Solution` | The decisions and the work, with one picture |
@@ -70,10 +71,9 @@ A story page tells what Richard did on a project and why it mattered. Use one wh
 
 **Hook it up.** A new story needs all of these:
 
-1. The page in `docs/`, with a short file name (it becomes the web address, such as `/work/dita-to-markdown`), and `title`, `description`, and `sidebar_label` in the front matter. Write `sidebar_label` in title case.
-2. The page's ID in `sidebars.js`, in the same section as its card. That list is kept by hand. For a section's first story, change its `workLink()` to a `workSection()`.
-3. The card in `data.js`, with `page: true`.
-4. For a new diagram component, a plain-text version in `scripts/lib/pages.mjs` (see `stripMdxForTwin`). Without it, `check:md-twins` fails.
+1. The page in `docs/`, with a short file name (it becomes the web address, such as `/work/dita-to-markdown`), and `title`, `description`, `sidebar_label`, and `facts` in the front matter. `sidebar_label` is the short name in the path at the top of the page. Write it in title case.
+2. The card in `data.js`, with `page: true`. The page takes its color, its picture, and its "Next story" link from the card.
+3. For a new diagram component, a plain-text version in `scripts/lib/pages.mjs` (see `stripMdxForTwin`). Without it, `check:md-twins` fails.
 
 ## Card copy
 

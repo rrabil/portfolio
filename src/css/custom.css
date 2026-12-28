@@ -1,94 +1,273 @@
 /**
- * Visual system approved 2026-08-14: cool ink grounds, petrol-teal accent
- * (primary/"verified" meaning), amber reserved for rare override/annotation
- * callouts. Serif display type carries the "writer" identity; Segoe UI body
- * and Cascadia Code mono carry the "architect" identity.
+ * The Gallery design, approved 2026-12-28: a white page, large serif titles,
+ * and one color for each section of the Work page (teal, blue, amber, wine).
+ *
+ * This file holds the shared pieces: colors, type, the top menu, the footer,
+ * and the layout of the About Me, Resume, and How I Built This pages. Each
+ * component keeps its own styles beside it.
  */
 
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource-variable/source-serif-4/opsz.css';
+@import '@fontsource-variable/source-serif-4/opsz-italic.css';
+
 :root {
-  --bg: #f4f6f5;
-  --bg-surface: #eaefed;
-  --bg-surface-hover: #e0e7e4;
+  --bg: #ffffff;
+  --bg-raised: #ffffff;
+  --bg-surface: #eef3f1;
+  --bg-surface-hover: #e3ebe8;
   --text: #12181a;
-  --text-muted: #4b5559;
-  --rule: #d2dad7;
-  --accent: #0b6e63;
-  --accent-strong: #085951;
-  --accent-contrast: #f4fbfa;
-  --override: #a9631e;
-  --override-bg: #f3e3d0;
+  --text-muted: #3f4c50;
+  --rule: #dbe2e0;
+  --rule-strong: #b9c5c1;
+  --accent: #0b5e55;
+  --accent-strong: #084840;
+  --accent-contrast: #ffffff;
+  --shadow-float: 0 1px 2px rgba(13, 16, 19, 0.12), 0 14px 36px -10px rgba(13, 16, 19, 0.28);
 
-  --font-display: 'Iowan Old Style', 'Hoefler Text', 'Palatino Linotype', Palatino, Georgia, serif;
-  --font-body: 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  --font-mono: 'Cascadia Code', 'Cascadia Mono', Consolas, ui-monospace, monospace;
+  --font-display: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, serif;
+  --font-body: 'Inter Variable', Inter, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
 
-  --ifm-color-primary: #0b6e63;
-  --ifm-color-primary-dark: #0a6259;
-  --ifm-color-primary-darker: #095c53;
-  --ifm-color-primary-darkest: #084c45;
-  --ifm-color-primary-light: #0c7a6d;
-  --ifm-color-primary-lighter: #0d8074;
-  --ifm-color-primary-lightest: #0f9686;
+  /* The space at the sides of a page. On a very wide screen it grows, so the
+     content stays at most 1440px wide. */
+  --gutter: max(48px, calc((100% - 1440px) / 2 + 48px));
+
+  --ifm-color-primary: #0b5e55;
+  --ifm-color-primary-dark: #0a554d;
+  --ifm-color-primary-darker: #095048;
+  --ifm-color-primary-darkest: #08423c;
+  --ifm-color-primary-light: #0c675e;
+  --ifm-color-primary-lighter: #0d6c62;
+  --ifm-color-primary-lightest: #0e7a6f;
 
   --ifm-background-color: var(--bg);
-  --ifm-background-surface-color: var(--bg-surface);
+  --ifm-background-surface-color: var(--bg-raised);
   --ifm-font-color-base: var(--text);
   --ifm-font-family-base: var(--font-body);
   --ifm-heading-font-family: var(--font-display);
+  --ifm-heading-font-weight: 400;
   --ifm-code-font-family: var(--font-mono);
-  --ifm-navbar-background-color: var(--bg);
+  --ifm-code-font-size: 88%;
   --ifm-hr-border-color: var(--rule);
-  --ifm-toc-border-color: var(--rule);
-  --ifm-code-font-size: 90%;
-  --docusaurus-highlighted-code-line-bg: rgba(11, 110, 99, 0.1);
+  --ifm-navbar-shadow: none;
+  --docusaurus-highlighted-code-line-bg: rgba(11, 94, 85, 0.1);
 }
 
 [data-theme='dark'] {
   --bg: #0d1013;
-  --bg-surface: #161b1e;
-  --bg-surface-hover: #1d2327;
-  --text: #e7ecea;
-  --text-muted: #93a19d;
+  --bg-raised: #1a2023;
+  --bg-surface: #171d20;
+  --bg-surface-hover: #232b2f;
+  --text: #e9eeec;
+  --text-muted: #aab6b3;
   --rule: #2a3236;
-  --accent: #2fc4b2;
-  --accent-strong: #5cd6c6;
+  --rule-strong: #4b575c;
+  --accent: #5fcbbc;
+  --accent-strong: #86dccf;
   --accent-contrast: #06211d;
-  --override: #e0a257;
-  --override-bg: #2b2013;
+  --shadow-float: 0 0 0 1px #2a3236, 0 14px 36px -10px rgba(0, 0, 0, 0.7);
 
-  --ifm-color-primary: #2fc4b2;
-  --ifm-color-primary-dark: #2ab1a0;
-  --ifm-color-primary-darker: #27a797;
-  --ifm-color-primary-darkest: #20897d;
-  --ifm-color-primary-light: #45cdbc;
-  --ifm-color-primary-lighter: #52d1c1;
-  --ifm-color-primary-lightest: #77dbce;
+  --ifm-color-primary: #5fcbbc;
+  --ifm-color-primary-dark: #45c3b1;
+  --ifm-color-primary-darker: #3dbaa8;
+  --ifm-color-primary-darkest: #32998b;
+  --ifm-color-primary-light: #79d3c7;
+  --ifm-color-primary-lighter: #86d8cc;
+  --ifm-color-primary-lightest: #ade5dd;
 
   --ifm-background-color: var(--bg);
-  --ifm-background-surface-color: var(--bg-surface);
-  --ifm-navbar-background-color: var(--bg);
-  --docusaurus-highlighted-code-line-bg: rgba(47, 196, 178, 0.15);
+  --ifm-background-surface-color: var(--bg-raised);
+  --docusaurus-highlighted-code-line-bg: rgba(95, 203, 188, 0.15);
+}
+
+/*
+ * The color of a Work section. Put `data-practice` on an element, and use
+ * these inside it. The values without the attribute are the teal ones.
+ *   --p-fill  the strong color, for large areas; the same in dark mode
+ *   --p-on    text on --p-fill
+ *   --p-wash  the pale color behind a picture; the same in dark mode
+ *   --p-tile  the background of a card
+ *   --p-ink   text and lines in the section's color, on the page or on a card
+ *   --p-dot   the small dot beside the section's name in a menu
+ */
+:root,
+[data-practice='tc'] {
+  --p-fill: #0b5e55;
+  --p-on: #ffffff;
+  --p-wash: #cde4df;
+  --p-tile: #cde4df;
+  --p-ink: #0b5e55;
+}
+
+[data-practice='ka'] {
+  --p-fill: #2b4273;
+  --p-on: #ffffff;
+  --p-wash: #d3dcee;
+  --p-tile: #d3dcee;
+  --p-ink: #2b4273;
+}
+
+[data-practice='ce'] {
+  --p-fill: #e2a23f;
+  --p-on: #2a1a05;
+  --p-wash: #f6e1bb;
+  --p-tile: #f6e1bb;
+  --p-ink: #7a4a08;
+}
+
+[data-practice='cc'] {
+  --p-fill: #7d3347;
+  --p-on: #ffffff;
+  --p-wash: #efd6dc;
+  --p-tile: #efd6dc;
+  --p-ink: #7d3347;
+}
+
+:root,
+[data-practice] {
+  --p-dot: var(--p-fill);
+}
+
+[data-theme='dark'],
+[data-theme='dark'] [data-practice] {
+  --p-dot: var(--p-ink);
+}
+
+[data-theme='dark'],
+[data-theme='dark'] [data-practice='tc'] {
+  --p-tile: #12302c;
+  --p-ink: #74d3c6;
+}
+
+[data-theme='dark'] [data-practice='ka'] {
+  --p-tile: #1c2740;
+  --p-ink: #abc0ea;
+}
+
+[data-theme='dark'] [data-practice='ce'] {
+  --p-tile: #35280f;
+  --p-ink: #f0bf6e;
+}
+
+[data-theme='dark'] [data-practice='cc'] {
+  --p-tile: #3a1b24;
+  --p-ink: #eba9b9;
 }
 
 h1, h2, h3, h4, h5, h6 {
   text-wrap: balance;
-  font-weight: 400;
 }
 
+h1 {
+  line-height: 1;
+  letter-spacing: -0.028em;
+}
+
+:focus-visible {
+  outline: 3px solid #e2a23f;
+  outline-offset: 3px;
+}
+
+/*
+ * The top menu. On a page with a color band, it takes the color of the band.
+ * The band classes are `band-tc` and `band-ce`: story pages get one from
+ * their section, and other pages set one in their front matter.
+ */
 .navbar {
-  border-bottom: 1px solid var(--rule);
-  box-shadow: none;
+  --ifm-navbar-background-color: var(--band-fill, var(--bg));
+  --ifm-navbar-link-color: var(--band-on, var(--text));
+  --ifm-navbar-link-hover-color: var(--band-on, var(--text));
+  position: relative;
+  height: auto;
+  padding: 14px var(--gutter);
+  border-bottom: 1px solid var(--band-rule, var(--rule));
+  color: var(--ifm-navbar-link-color);
 }
 
-.footer--dark {
+.band-tc {
+  --band-fill: #0b5e55;
+  --band-on: #ffffff;
+  --band-rule: rgba(255, 255, 255, 0.28);
+}
+
+.band-ka {
+  --band-fill: #2b4273;
+  --band-on: #ffffff;
+  --band-rule: rgba(255, 255, 255, 0.28);
+}
+
+.band-ce {
+  --band-fill: #e2a23f;
+  --band-on: #2a1a05;
+  --band-rule: rgba(42, 26, 5, 0.28);
+}
+
+.band-cc {
+  --band-fill: #7d3347;
+  --band-on: #ffffff;
+  --band-rule: rgba(255, 255, 255, 0.28);
+}
+
+/* The menu that slides in on a phone keeps the page's own colors. */
+.navbar-sidebar {
+  --ifm-navbar-background-color: var(--bg);
+  --ifm-navbar-link-color: var(--text);
+  color: var(--text);
+}
+
+.navbar__title {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.navbar__link {
+  font-size: 0.94rem;
+}
+
+.navbar__link--active,
+.navbar__link:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}
+
+.navbar__link--active {
+  font-weight: 600;
+}
+
+.external-link-icon {
+  display: inline-flex;
+  margin-left: 4px;
+  vertical-align: -1px;
+}
+
+.footer.footer--dark {
   --ifm-footer-background-color: #0d1013;
-  --ifm-footer-color: #b7c1bf;
-  --ifm-footer-link-color: #e7ecea;
-  --ifm-footer-title-color: #f4f6f5;
+  --ifm-footer-color: #c9d2cf;
+  --ifm-footer-link-color: #c9d2cf;
+  --ifm-footer-link-hover-color: #ffffff;
+  padding: 36px var(--gutter);
+  border-top: 1px solid var(--rule);
+  font-size: 0.94rem;
 }
 
-.footer__link-item:hover {
-  color: var(--accent-strong);
+.footer > .container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  justify-content: space-between;
+  max-width: none;
+  padding: 0;
+}
+
+.footer .footer__links {
+  order: 1;
+  margin: 0;
+}
+
+.footer__link-separator {
+  margin: 0 10px;
 }
 
 /*
@@ -109,51 +288,445 @@ main p a:not([class]):hover {
   text-decoration-thickness: 2px;
 }
 
+
+.prose :is(p, li, td) a:not(.hash-link) {
+  color: inherit;
+  text-decoration-color: var(--p-ink);
+}
+
+/* The text of a page */
+.prose {
+  color: var(--text);
+  font-size: 1.09rem;
+  line-height: 1.65;
+}
+
+.prose :is(p, ul, ol) {
+  max-width: 70ch;
+  margin-bottom: 18px;
+}
+
+.prose h2 {
+  margin: 64px 0 20px;
+  color: var(--p-ink);
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.prose h2:first-child {
+  margin-top: 0;
+}
+
+.prose h3 {
+  margin: 38px 0 12px;
+  font-size: 1.56rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.prose h4 {
+  margin: 28px 0 10px;
+  font: 600 1.03rem/1.35 var(--font-body);
+}
+
+/* The top menu does not follow the reader, so a heading can stop near the top. */
+.prose :is(h2, h3, h4)[id] {
+  scroll-margin-top: 28px;
+}
+
+.prose li {
+  margin-bottom: 10px;
+}
+
+.prose li::marker {
+  color: var(--p-ink);
+}
+
+.prose img {
+  border-radius: 14px;
+}
+
+.prose table {
+  display: table;
+  width: 100%;
+  font-size: 0.97rem;
+  line-height: 1.5;
+}
+
+.prose table :is(tr, th, td) {
+  border: 0;
+  background: none;
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose table tr {
+  border-bottom: 1px solid var(--rule);
+}
+
+.prose table :is(th, td) {
+  padding: 12px 20px 12px 0;
+}
+
+.prose table td:first-child {
+  min-width: 110px;
+  font-weight: 600;
+}
+
+/* Docusaurus gives docs pages an "Edit this page" row at the end. */
+.theme-doc-footer {
+  font-size: 0.9rem;
+}
+
 /*
- * Page title row: the page title (h1) and the "Use with AI" menu side by
- * side (src/theme/MDXComponents.js). On narrow screens the menu wraps
- * under the title.
+ * The page title and the "Use with AI" menu. Each page places the two for
+ * itself. The menu's own file is a copy from the kit, so its look is set here.
  */
-.page-title-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  column-gap: 1.5rem;
-  row-gap: 0.25rem;
-  margin-bottom: var(--ifm-leading);
-}
-
 .page-title-row > h1 {
-  flex: 1 1 16rem;
-  margin-bottom: 0;
+  margin: 0;
 }
 
-/* Line the menu up with the first line of the page title. */
-.page-title-row > .uwa {
-  flex: none;
-  margin-top: 0.85rem;
+/* Docusaurus wraps the title in a <header>. Lay out the title row itself. */
+.page header:not(.page-intro) {
+  display: contents;
 }
 
-/* The "Use with AI" menu takes the site's colors (light and dark). */
 :root {
+  --uwa-font: var(--font-body);
   --uwa-text: var(--text);
   --uwa-muted: var(--text-muted);
-  --uwa-bg: var(--bg);
+  --uwa-bg: var(--bg-raised);
   --uwa-border: var(--rule);
-  --uwa-hover: var(--bg-surface-hover);
-  --uwa-focus: var(--accent);
+  --uwa-hover: var(--bg-surface);
+  --uwa-shadow: var(--shadow-float);
+  --uwa-focus: #e2a23f;
 }
 
-@media (max-width: 576px) {
-  .page-title-row > .uwa {
-    margin-top: 0;
-  }
-  .page-title-row {
+.uwa.uwa-docusaurus {
+  z-index: 20;
+  font-size: 0.94rem;
+}
+
+.uwa.uwa-docusaurus .uwa-trigger {
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 17px;
+  border: 1.5px solid currentColor;
+  border-radius: 99px;
+  background: transparent;
+  color: var(--title-on, var(--text));
+  font-weight: 600;
+}
+
+.uwa.uwa-docusaurus .uwa-trigger:hover,
+.uwa.uwa-docusaurus.uwa-open .uwa-trigger {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  color: var(--title-on, var(--text));
+}
+
+.uwa.uwa-docusaurus .uwa-menu {
+  padding: 8px;
+  border-radius: 16px;
+}
+
+.uwa.uwa-docusaurus .uwa-item {
+  min-height: 56px;
+}
+
+.uwa.uwa-docusaurus .uwa-icon {
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--p-tile);
+  color: var(--p-ink);
+}
+
+/* On a color band, the button takes the color of the text on the band. */
+[class*='band-'] {
+  --title-on: var(--band-on);
+}
+
+/* Work (docs/index.md) */
+.docs-doc-id-index .page {
+  padding: 52px var(--gutter) 110px;
+}
+
+.docs-doc-id-index .page-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 640px);
+  gap: 18px 72px;
+  margin-bottom: 44px;
+}
+
+.docs-doc-id-index .page-title-row {
+  display: contents;
+}
+
+.docs-doc-id-index h1 {
+  grid-row: 1 / 3;
+  align-self: end;
+  font-size: clamp(4.75rem, 10vw, 9.4rem);
+  line-height: 0.86;
+  letter-spacing: -0.035em;
+}
+
+.docs-doc-id-index .page-intro p {
+  grid-area: 1 / 2;
+  max-width: none;
+  margin: 0;
+}
+
+.docs-doc-id-index .page-intro strong {
+  font-weight: 600;
+}
+
+.docs-doc-id-index .page-intro .uwa-docusaurus {
+  grid-area: 2 / 2;
+  justify-self: start;
+}
+
+/* Resume and About Me: the title on the left, the menu on the right. */
+:is(.page-resume, .page-about) .page-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 40px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 40px;
+}
+
+:is(.page-resume, .page-about) h1 {
+  font-size: clamp(2.65rem, 7vw, 6.5rem);
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+/* About Me: the title row of the Resume, then the opening text with the photo
+   on its right. The styles of the photo are in src/pages/about.module.css. */
+.page-about .page {
+  padding: 48px var(--gutter) 110px;
+}
+
+.page-about .page > [class*='photo'] + p {
+  max-width: 62rem;
+  margin-bottom: 40px;
+  font-family: var(--font-display);
+  font-size: clamp(1.34rem, 2.1vw, 1.8rem);
+  line-height: 1.45;
+}
+
+.page-about .page h2:nth-of-type(2) {
+  color: var(--ink-ka);
+}
+
+.page-about .page h2:nth-of-type(3) {
+  color: var(--ink-ce);
+}
+
+:root {
+  --ink-ka: #2b4273;
+  --ink-ce: #7a4a08;
+}
+
+[data-theme='dark'] {
+  --ink-ka: #abc0ea;
+  --ink-ce: #f0bf6e;
+}
+
+/* Resume and How I Built This: a menu on the left, the text on the right. */
+.page-text {
+  min-width: 0;
+}
+
+.page-resume .page {
+  display: grid;
+  grid-template-columns: 262px minmax(0, 1fr);
+  column-gap: 48px;
+  padding: 48px var(--gutter) 110px;
+}
+
+.page-resume :is(.page-intro, .page-body) {
+  display: contents;
+}
+
+.page-resume .page-title-row {
+  grid-column: 1 / -1;
+}
+
+.page-resume .page-intro > p {
+  grid-column: 2;
+}
+
+.page-resume .page-intro > p:nth-of-type(1) {
+  max-width: none;
+  font-size: 1.125rem;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.page-resume .page-intro > p:last-child {
+  margin-bottom: 60px;
+}
+
+.page-resume .page-body > nav {
+  grid-row: 2 / span 4;
+  grid-column: 1;
+}
+
+.page-resume .page-text {
+  grid-column: 2;
+}
+
+.page-resume .page-text h3 {
+  margin-top: 44px;
+}
+
+.page-resume .page-text h3 + p {
+  margin-bottom: 20px;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+.page-resume .page-text h3 + p em {
+  font-style: normal;
+}
+
+/* The links that open another site get the same arrow as the top menu. */
+.page-resume .page-intro > p a[target='_blank']::after {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-left: 4px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M17 7H9M17 7V15'/%3E%3C/svg%3E") center / contain no-repeat;
+  content: '';
+}
+
+.page-built {
+  --p-ink: var(--ink-ce);
+  --p-tile: #f6e1bb;
+}
+
+[data-theme='dark'].page-built {
+  --p-tile: #35280f;
+}
+
+.page-built .page-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 20px 64px;
+  padding: 60px var(--gutter) 64px;
+  background: var(--band-fill);
+  color: var(--band-on);
+}
+
+.page-built .page-title-row {
+  display: contents;
+}
+
+.page-built h1 {
+  grid-row: 1 / 3;
+  align-self: end;
+  font-size: clamp(3.1rem, 7.4vw, 7rem);
+  line-height: 0.94;
+}
+
+.page-built .page-intro p {
+  grid-area: 1 / 2;
+  margin: 0;
+}
+
+.page-built .uwa-docusaurus {
+  grid-area: 2 / 2;
+  justify-self: start;
+}
+
+.page-built .page-body {
+  display: flex;
+  gap: 48px;
+  padding: 64px var(--gutter) 110px;
+}
+
+.page-built .page-text {
+  flex: 1;
+}
+
+@media (max-width: 996px) {
+  .docs-doc-id-index .page-intro,
+  .page-built .page-intro {
+    display: flex;
     flex-direction: column;
-    row-gap: 0.75rem;
+    align-items: flex-start;
   }
-  .page-title-row > h1 {
-    flex: none;
+
+  /* The title, then the text, then the menu. */
+  :is(.docs-doc-id-index, .page-built) .page-title-row > .uwa-docusaurus {
+    order: 1;
+  }
+
+  :is(.docs-doc-id-index, .page-built) h1 {
+    align-self: flex-start;
+  }
+
+  .page-resume .page {
+    display: block;
+    padding-block: 30px 72px;
+  }
+
+  .page-about .page {
+    padding-block: 30px 72px;
+  }
+
+  :is(.page-resume, .page-about) .page-title-row {
+    margin-bottom: 26px;
+  }
+
+  .page-resume .page-intro > p:last-child {
+    margin-bottom: 30px;
+  }
+
+  .page-resume .page-body > nav {
+    margin-bottom: 40px;
+  }
+
+  .page-built .page-intro {
+    padding-block: 32px 38px;
+  }
+
+  .page-built .page-body {
+    flex-direction: column;
+    gap: 40px;
+    padding-block: 32px 72px;
+  }
+}
+
+@media (max-width: 700px) {
+  :root {
+    --gutter: 20px;
+  }
+
+  .prose {
+    font-size: 1.06rem;
+  }
+
+  .prose h2 {
+    margin-top: 48px;
+  }
+
+  .docs-doc-id-index .page {
+    padding-block: 32px 72px;
+  }
+
+  .docs-doc-id-index .page-intro {
+    margin-bottom: 30px;
+  }
+}
+
+@media print {
+  .page-resume .page {
+    display: block;
+    padding: 0;
   }
 }

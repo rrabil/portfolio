@@ -68,7 +68,7 @@ Run this search after any rename, even when there's no draft to review. Check:
 - **Frontmatter and config vs. visible copy.** Descriptions and taglines lag behind page edits because nobody sees them.
 - **External citations.** The same resource cited with the same URL on every page. One skill was once cited with two URLs that pointed at two different projects by different authors.
 - **Link text vs. destination title.** Same check as Pass 1, applied site-wide.
-- **Story page and card design.** Each story page and its card must match the standard in the sample-card-manager skill ("Story pages" and "Card copy"): the four sections, the label names, one link per card, and an entry in `sidebars.js`.
+- **Story page and card design.** Each story page and its card must match the standard in the sample-card-manager skill ("Story pages" and "Card copy"): the four sections, the label names, one link per card, and `facts` that match the text.
 
 Report findings as a table: the term or claim, each variant with its location, and the variant to standardize on. If the right variant isn't obvious, ask.
 

@@ -60,3 +60,4 @@ AFDocs
 repos?
 Dachary
 architecting
+Embeddable

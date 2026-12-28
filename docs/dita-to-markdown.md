@@ -1,8 +1,14 @@
 ---
-sidebar_position: 1
 sidebar_label: DITA to Markdown Migration
 title: Migration from DITA to Markdown and Docs-as-Code
 description: How I designed the repository architecture and built the AI skills and test harness for migrating Oracle Industries documentation from DITA to Markdown in Git.
+facts:
+  - value: "1,000+"
+    label: "publications converted and placed"
+  - value: "115"
+    label: "repositories on one standard"
+  - value: "< 30"
+    label: "hours of automated run time"
 ---
 
 import MigrationDiagram from '@site/src/components/MigrationDiagram';
