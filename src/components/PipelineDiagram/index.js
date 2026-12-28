@@ -1,13 +1,15 @@
 import React from "react";
 import styles from "./styles.module.css";
 
-// The five CI stages in .github/workflows/pages.yml. Link Check runs with
-// fail: false, so it reports broken links but does not block a deploy.
+// The six steps of the Docs That Work kit's shared pipeline, which
+// .github/workflows/pages.yml calls. A step with gate: false reports problems
+// but does not block a deploy.
 const pipelineStages = [
   { name: "Lint", tool: "Vale", gate: true },
   { name: "Link Check", tool: "Lychee", gate: false },
   { name: "Build", tool: "Docusaurus", gate: true },
   { name: "Content Checks", tool: "Custom scripts", gate: true },
+  { name: "Agent Score", tool: "AFDocs", gate: false },
   { name: "Deploy", tool: "GitHub Pages", gate: true },
 ];
 
@@ -90,8 +92,8 @@ export default function PipelineDiagram() {
             ))}
           </ol>
           <p className={styles.flowNote}>
-            Each step must pass before the next one runs. Link Check is the
-            exception: it reports broken links but doesn&apos;t stop the deploy.
+            Lint, Build, and Content Checks must pass before the deploy. Link
+            Check and Agent Score report problems but don&apos;t stop it.
           </p>
         </div>
 

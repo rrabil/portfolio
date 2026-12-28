@@ -4,7 +4,7 @@
  *
  *   <WorkTags skills="Content engineering, Agent-ready docs" tools="Markdown" />
  *
- * If the documentation is public, add its address as docs="https://…". That
+ * If the documentation is public, add its address as docs="https://example.com". That
  * adds a third group with a "Read the documentation" link.
  *
  * The chips are plain labels, not links. The Markdown twin gets the same

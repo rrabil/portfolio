@@ -24,9 +24,9 @@ Style/spelling checks run via [Vale](https://vale.sh/), configured in `.vale.ini
 
 ```bash
 vale sync
-vale docs
+vale docs/ src/pages/
 ```
 
 ## Deploy
 
-Deploys to GitHub Pages via the workflow in `.github/workflows/`, gated on lint, link-check, and build passing.
+Deploys to GitHub Pages through the shared pipeline in the [Docs That Work kit](https://github.com/rrabil/docs-that-work-kit), which `.github/workflows/pages.yml` calls. The lint, the build, and the checks must pass first.

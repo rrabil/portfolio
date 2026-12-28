@@ -45,7 +45,7 @@ I maintain source Markdown files that go through a gated pipeline. The end resul
 [See how I built this](/how-i-built-this)
 
 1. **Source:** Markdown in Git. Plain text. Every change is a commit.
-2. **Gated pipeline:** Lint (Vale), Link Check (Lychee), Build (Docusaurus), Content Checks (custom scripts), Deploy (GitHub Pages). Each step must pass before the next one runs. Link Check is the exception: it reports broken links but doesn't stop the deploy.
+2. **Gated pipeline:** Lint (Vale), Link Check (Lychee), Build (Docusaurus), Content Checks (custom scripts), Agent Score (AFDocs), Deploy (GitHub Pages). Lint, Build, and Content Checks must pass before the deploy. Link Check and Agent Score report problems but don't stop it.
 3. **Two outputs:**
    - For people: a web page, designed for reading in a browser.
    - For agents: a Markdown twin and an `llms.txt` entry, clean source that an AI agent reads without scraping.

@@ -1,3 +1,7 @@
+# Thin caller: the checks and the deploy live in the Docs That Work kit's
+# shared workflows, so a fix in the kit reaches this site without a copy.
+# Keep the kit ref in `uses:` and `kit-ref:` the same. The daily checks of
+# the live site are in site-health.yml and sample-links.yml.
 name: Lint, check, build, and deploy
 
 on:
@@ -5,110 +9,37 @@ on:
     branches: ["main"]
   pull_request:
     branches: ["main"]
+  schedule:
+    - cron: "0 12 * * 1" # Mondays: how well AI agents can read the live site
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
 concurrency:
-  group: "pages"
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  lint:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      # Both downloads retry, because a stalled GitHub download once failed
-      # this job before Vale ever ran (run 49880892762, 2026-12-16).
-      - name: Install Vale
-        run: |
-          curl -fsSL --retry 3 --retry-delay 10 --retry-all-errors --connect-timeout 20 --max-time 60 \
-            -o vale.tar.gz https://github.com/vale-cli/vale/releases/download/v3.17.1/vale_3.17.1_Linux_64-bit.tar.gz
-          tar -xzf vale.tar.gz -C /usr/local/bin vale
-          rm vale.tar.gz
-      - name: Sync Vale styles
-        run: |
-          for attempt in 1 2 3; do
-            vale sync && exit 0
-            echo "vale sync failed (attempt $attempt of 3); retrying in 10 seconds"
-            sleep 10
-          done
-          exit 1
-      - name: Run Vale
-        run: vale docs/ src/pages/
+  build-and-check:
+    if: github.event_name != 'schedule'
+    uses: rrabil/docs-that-work-kit/.github/workflows/build-and-check.yml@main
+    with:
+      kit-repo: rrabil/docs-that-work-kit
+      kit-ref: main
+      # Page text is in src/pages/ as well as docs/, and the card links are
+      # in JavaScript files.
+      vale-paths: docs/ src/pages/
+      link-paths: "'docs/**/*.md' 'src/**/*.md' 'src/**/*.js' '*.md'"
+      site-checks: npm run check:site
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
 
-  link-check:
-    needs: lint
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Lychee
-        uses: lycheeverse/lychee-action@v2
-        with:
-          args: --no-progress --config lychee.toml 'docs/**/*.md' 'src/**/*.md' 'src/**/*.js' '*.md'
-          fail: false
-
-  build:
-    needs: link-check
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
-      - name: Install dependencies
-        run: npm ci
-      - name: Build
-        run: npm run build
-      - name: Upload build output
-        uses: actions/upload-artifact@v4
-        with:
-          name: site-build
-          path: build/
-
-  machine-readable-checks:
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Download build output
-        uses: actions/download-artifact@v4
-        with:
-          name: site-build
-          path: build/
-      - name: Check Markdown twins
-        run: node checks/md-twin-checker/check.mjs
-      - name: Check llms.txt
-        run: node checks/llms-txt-checker/check.mjs
-
-  deploy:
-    needs: [build, machine-readable-checks]
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Download build output
-        uses: actions/download-artifact@v4
-        with:
-          name: site-build
-          path: build/
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: build/
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+  agent-readiness:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    uses: rrabil/docs-that-work-kit/.github/workflows/agent-readiness.yml@main
+    with:
+      kit-repo: rrabil/docs-that-work-kit
+      kit-ref: main
+    permissions:
+      contents: read
+      issues: write

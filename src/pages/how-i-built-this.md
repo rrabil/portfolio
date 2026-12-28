@@ -19,11 +19,11 @@ My goal in this portfolio is to demonstrate my deep experience in technical writ
 
 ## System Overview
 
-This site is a [Docusaurus](https://docusaurus.io/) (Markdown/MDX) static site, hosted on [GitHub Pages](https://docs.github.com/en/pages) and deployed through a single GitHub Actions workflow. Every push runs the same lint, link-check, and build jobs, and a pull request (PR) shows whether it's safe to merge the changes. Only pushes to main trigger deployments. I review all PRs before merging them.
+This site is a [Docusaurus](https://docusaurus.io/) (Markdown/MDX) static site, hosted on [GitHub Pages](https://docs.github.com/en/pages) and deployed through the shared pipeline in my [Docs That Work Kit](/work/docs-that-work-kit). Every push runs the same lint, link-check, and build jobs, and a pull request (PR) shows whether it's safe to merge the changes. Only pushes to main trigger deployments. I review all PRs before merging them.
 
 ## Content Pipeline
 
-Every change to this site takes the same path: from one Markdown source, through five pipeline steps, to two outputs.
+Every change to this site takes the same path: from one Markdown source, through six pipeline steps, to two outputs.
 
 <PipelineDiagram />
 
@@ -38,6 +38,8 @@ Every change to this site takes the same path: from one Markdown source, through
 The exception to this is the homepage, which is an index.js file with React components. Because there is no Markdown source for it, the home.md file is a hand-authored twin, excluded from Docusaurus's own routing so it doesn't also render as a real page, with its llms.txt entry hardcoded in the generator rather than read from frontmatter.
 
 The llms-txt-checker verifies that the generated llms.txt file actually matches the site's real pages. It fails if either side has an entry the other doesn't, similar to how the md-twin-checker looks for page twins.
+
+**AFDocs:** [AFDocs](https://afdocs.dev) scores how well AI agents can read the site. I treat the score as a trend to watch, so a low score doesn't block a deploy.
 
 ## Doc Detective Checks
 

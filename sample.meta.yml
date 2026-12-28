@@ -1,0 +1,39 @@
+# Facts about this site, for the Docs That Work kit's checks. The kit reads
+# the site's address, its generator, and its main pages from this file. The
+# kit's schema check validates it. Nothing here shows on the site.
+schema_version: 1
+
+id: portfolio
+title: "Richard Rabil: Portfolio"
+description: "Portfolio of Richard Rabil, Principal Technical Writer, with practices in knowledge architecture and content engineering."
+
+practice: Content Engineering
+type: Portfolio site
+years: "2026"
+role: Writer and site builder
+audience: Recruiters, hiring managers, and peers
+tags:
+  - docusaurus
+  - github-pages
+  - docs-as-code
+  - ai-ready-docs
+
+links:
+  live: https://portfolio.richardrabil.com
+  repo: https://github.com/rrabil/portfolio
+
+generator: docusaurus
+origin: portfolio
+status: published
+updated: 2026-12-28
+
+llms_txt_url: https://portfolio.richardrabil.com/llms.txt
+twin_url_pattern: "{page}index.md"
+# Main pages, in order. They come first in llms.txt. If you change this list,
+# change agent-docs.config.yml and src/theme/NotFound/Content/index.js too.
+top_pages:
+  - /
+  - /work/
+  - /about/
+  - /resume/
+  - /how-i-built-this/
