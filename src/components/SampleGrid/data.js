@@ -147,6 +147,22 @@ export const aiKnowledge = [
     thumb: '/img/samples/agent-ready-docs-framework.webp',
     page: true,
   },
+  {
+    meta: 'Docs Template Project',
+    title: 'Docs That Work Kit: A Blueprint for My Docs Sites',
+    blurb: 'How I built one starter kit that gives my docs sites the same checks, publishing pipeline, and AI-ready features.',
+    href: '/work/docs-that-work-kit/',
+    thumb: '/img/samples/docs-that-work-kit.webp',
+    page: true,
+  },
+  {
+    meta: 'AI Skills Project',
+    title: 'Shared AI Skills Library and Plugin',
+    blurb: 'How I built a central, versioned library of AI skills that all my projects install.',
+    href: '/work/shared-skills-library/',
+    thumb: '/img/samples/shared-skills-library.webp',
+    page: true,
+  },
 ];
 
 export const careerCraft = [
