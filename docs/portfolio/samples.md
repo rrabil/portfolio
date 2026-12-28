@@ -6,7 +6,7 @@ description: Published, production work in three practices—technical communica
 ---
 
 import SampleGrid from '@site/src/components/SampleGrid';
-import {technicalWriting, iaKm, aiKnowledge, careerCraft} from '@site/src/components/SampleGrid/data';
+import {productDocs, developerDocs, reportsAndTraining, iaKm, aiKnowledge, careerCraft} from '@site/src/components/SampleGrid/data';
 
 # Work
 
@@ -16,7 +16,17 @@ My work falls into three practices that build on each other: technical communica
 
 Technical writing and documentation for SaaS and enterprise products: user, admin, configuration, implementation, and engineering docs (such as SDK and API content).
 
-<SampleGrid items={technicalWriting} />
+### Product Docs
+
+<SampleGrid items={productDocs} headingLevel={4} />
+
+### Developer Docs
+
+<SampleGrid items={developerDocs} headingLevel={4} />
+
+### Reports, Design Docs, and Training
+
+<SampleGrid items={reportsAndTraining} headingLevel={4} />
 
 ## Knowledge Architecture
 

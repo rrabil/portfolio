@@ -277,7 +277,7 @@ export function stripMdxForTwin(raw, sampleData = {}) {
       if (docs) out.push(`- **Docs:** [Read the documentation](${docs[1]})`);
       continue;
     }
-    const grid = line.match(/^\s*<SampleGrid\s+items=\{(\w+)\}\s*\/>\s*$/);
+    const grid = line.match(/^\s*<SampleGrid\s+items=\{(\w+)\}(?:\s+headingLevel=\{\d\})?\s*\/>\s*$/);
     if (grid) {
       const items = sampleData[grid[1]];
       if (!Array.isArray(items)) {
