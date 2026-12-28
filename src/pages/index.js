@@ -153,9 +153,12 @@ export default function Home() {
         </section>
 
         <section className={styles.section}>
-          <div className={styles.sectionHead}>
+          <div className={styles.practicesHead}>
             <h2>What I do.</h2>
-            <MoreLink to="/about">More about me</MoreLink>
+            <p>
+              My work falls into three interconnected practices: technical communication, knowledge
+              architecture, and content engineering. <MoreLink to="/about">More about me</MoreLink>
+            </p>
           </div>
           <Venn className={styles.vennSection} />
           <div className={styles.practices}>
@@ -177,7 +180,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className={styles.built}>
+        <section className={styles.built} data-practice="ce">
           <div className={styles.sectionHead}>
             <h2>How I built this site.</h2>
             <div className={styles.builtText}>

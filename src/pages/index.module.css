@@ -131,6 +131,21 @@
   margin-bottom: 34px;
 }
 
+.practicesHead {
+  margin-bottom: 34px;
+}
+
+.practicesHead p {
+  max-width: 62ch;
+  margin: 18px 0 0;
+  font-size: 1.19rem;
+}
+
+.practicesHead .more {
+  min-height: 0;
+  white-space: nowrap;
+}
+
 .more {
   display: inline-flex;
   gap: 8px;
@@ -207,7 +222,13 @@
 
 .built {
   padding: 96px var(--gutter);
-  background: var(--bg-surface);
+  background: var(--p-fill);
+  color: var(--p-on);
+}
+
+.built .more,
+.built .more:hover {
+  color: inherit;
 }
 
 .builtText {
@@ -223,6 +244,7 @@
   padding: 36px;
   border-radius: 18px;
   background: var(--bg);
+  color: var(--text);
 }
 
 .contact {
@@ -275,7 +297,8 @@
     padding-bottom: 72px;
   }
 
-  .sectionHead {
+  .sectionHead,
+  .practicesHead {
     margin-bottom: 24px;
   }
 
