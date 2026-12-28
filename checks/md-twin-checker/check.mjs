@@ -12,6 +12,9 @@
  * and that no twin still has MDX/JSX site code (imports, components,
  * className, require()) outside code, so copied Markdown is plain.
  *
+ * Moved pages: each old address in scripts/lib/redirects.mjs must have both
+ * its forwarding page and a copy of the new page's twin.
+ *
  * Run against a completed `build/` (i.e. after `npm run build`, which
  * also runs the `postbuild` generator at scripts/generate-llm-content.mjs
  * that this check verifies).
@@ -40,6 +43,7 @@ import {
   mdTwinPublicHref,
   routeToBuildDir,
 } from '../../scripts/lib/pages.mjs';
+import {REDIRECTS} from '../../scripts/lib/redirects.mjs';
 
 function checkRoute(route, label, failures) {
   const buildDir = routeToBuildDir(route);
@@ -87,6 +91,18 @@ function main() {
     checkRoute(page.route, `Page ${page.route}`, failures);
   }
   checkRoute(HOME_ROUTE, 'Homepage', failures);
+
+  for (const {from, to} of REDIRECTS) {
+    const oldDir = routeToBuildDir(from);
+    if (!existsSync(path.join(oldDir, 'index.html'))) {
+      failures.push(`Old address ${from}: missing its forwarding page.`);
+    }
+    const oldTwin = path.join(oldDir, 'index.md');
+    const newTwin = path.join(routeToBuildDir(to), 'index.md');
+    if (!existsSync(oldTwin) || !existsSync(newTwin) || readFileSync(oldTwin, 'utf8') !== readFileSync(newTwin, 'utf8')) {
+      failures.push(`Old address ${from}: missing an up-to-date copy of the Markdown twin of ${to}.`);
+    }
+  }
 
   const checkedCount = pages.length + 1;
   if (failures.length > 0) {

@@ -17,6 +17,8 @@
  *      internal links to absolute URLs with a trailing slash.
  *   5. Regenerates llms.txt at the site root from page frontmatter,
  *      with absolute links straight to each page's Markdown twin.
+ *   6. Copies the twin of each moved page to its old address too (see
+ *      scripts/lib/redirects.mjs), so saved links to it keep working.
  *
  * The homepage is a special case: index.js has no Markdown source, so
  * src/pages/home.md is a hand-authored twin (excluded from Docusaurus's
@@ -31,7 +33,7 @@
  * step's output independently.
  */
 
-import {readFileSync, writeFileSync} from 'node:fs';
+import {copyFileSync, readFileSync, writeFileSync} from 'node:fs';
 import path from 'node:path';
 import {
   BUILD_DIR,
@@ -49,6 +51,7 @@ import {
   ROOT,
   stripMdxForTwin,
 } from './lib/pages.mjs';
+import {REDIRECTS} from './lib/redirects.mjs';
 
 // Card data for <SampleGrid> on the Work page, so the twin can list the
 // cards as plain Markdown. Loaded from source text (not a file import)
@@ -137,6 +140,12 @@ async function main() {
     throw new Error(`Expected the homepage's hand-authored Markdown twin at ${HOME_SOURCE}.`);
   }
   publishTwin(HOME_ROUTE, readFileSync(HOME_SOURCE, 'utf8'), sampleData);
+
+  for (const {from, to} of REDIRECTS) {
+    const oldDir = routeToBuildDir(from);
+    mkdirSync(oldDir, {recursive: true});
+    copyFileSync(path.join(routeToBuildDir(to), 'index.md'), path.join(oldDir, 'index.md'));
+  }
 
   pages.sort((a, b) => a.route.localeCompare(b.route));
 

@@ -1,6 +1,7 @@
 // @ts-check
 import {themes as prismThemes} from 'prism-react-renderer';
 import {GlobExcludeDefault} from '@docusaurus/utils';
+import {REDIRECTS} from './scripts/lib/redirects.mjs';
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
@@ -57,30 +58,9 @@ const config = {
     ],
   ],
 
-  plugins: [
-    [
-      // Forwards the addresses used before 2026-12-28 to the new ones, so old
-      // links and bookmarks keep working. Any #section is kept.
-      '@docusaurus/plugin-client-redirects',
-      {
-        redirects: [
-          {from: '/docs/portfolio/samples', to: '/work'},
-          {
-            from: '/docs/portfolio/projects/dita-to-markdown-migration',
-            to: '/work/dita-to-markdown',
-          },
-          {
-            from: '/docs/portfolio/projects/agent-ready-docs-framework',
-            to: '/work/agent-ready-docs',
-          },
-          {
-            from: '/docs/portfolio/projects/intelligent-customer-assistant-docs',
-            to: '/work/ai-bill-assistant',
-          },
-        ],
-      },
-    ],
-  ],
+  // Forwards old addresses to the new ones, so old links and bookmarks keep
+  // working. The list is in scripts/lib/redirects.mjs.
+  plugins: [['@docusaurus/plugin-client-redirects', {redirects: REDIRECTS}]],
 
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
