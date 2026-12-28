@@ -32,7 +32,7 @@ The footer is one row: Resume, How I Built This, GitHub (this repo), Blog, and C
 
 **Pages are not published until they have real content** (a standing policy, not an oversight — see commit `572dd84`). A "coming soon" stub is not added as a live route, even unlinked, because it still appears in `llms.txt` and search results. When a page is ready, add it to the navbar/footer config and this section together.
 
-Favicon is a custom RR monogram (`static/img/favicon.ico`), not the Docusaurus default.
+Favicon (the browser tab icon) is a white serif R on the site's teal, chosen by Richard on 2026-12-28. `static/img/favicon.svg` is the source drawing. `static/img/favicon.ico` is made from it at 16, 32, 48, and 64 pixels, and is the file that the site uses.
 
 ## Repo structure
 
