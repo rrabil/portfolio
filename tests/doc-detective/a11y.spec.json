@@ -27,7 +27,7 @@
       "steps": [
         {
           "runShell": {
-            "command": "npx pa11y http://localhost:3000/docs/portfolio/samples"
+            "command": "npx pa11y http://localhost:3000/work"
           }
         }
       ]

@@ -2,7 +2,7 @@
  * The filter on the Work page. It shows in one of two places, by screen
  * width: under the left navigation on a computer (`placement="sidebar"`,
  * added in src/theme/DocSidebar/Desktop/Content), and above the cards on a
- * phone or tablet (`<WorkFilter />` in docs/portfolio/samples.md).
+ * phone or tablet (`<WorkFilter />` in docs/index.md).
  */
 import React, {useEffect, useRef} from 'react';
 import {useLocation} from '@docusaurus/router';

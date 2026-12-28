@@ -1,15 +1,15 @@
 // @ts-check
 
 /**
- * The Work sidebar follows the four sections of the Work page (samples.md).
+ * The Work sidebar follows the four sections of the Work page (docs/index.md).
  * A section with project stories is a category that lists them; a section
  * without stories is a plain link to its place on the page.
  *
- * To add a story: put the page in docs/portfolio/projects/, then add its ID
+ * To add a story: put the page in docs/, then add its ID
  * to `items` of the right section below. For a section's first story, turn
  * its workLink() into a workSection().
  */
-const WORK = '/docs/portfolio/samples/';
+const WORK = '/work/';
 
 const workLink = (label, anchor) => ({
   type: 'link',
@@ -33,16 +33,16 @@ const sidebars = {
     {
       type: 'category',
       label: 'Work',
-      link: {type: 'doc', id: 'portfolio/samples'},
+      link: {type: 'doc', id: 'index'},
       collapsible: false,
       items: [
         workSection('Technical Communication', 'technical-communication', [
-          'portfolio/projects/intelligent-customer-assistant-docs',
+          'ai-bill-assistant',
         ]),
         workLink('Knowledge Architecture', 'knowledge-architecture'),
         workSection('Content Engineering', 'content-engineering', [
-          'portfolio/projects/dita-to-markdown-migration',
-          'portfolio/projects/agent-ready-docs-framework',
+          'dita-to-markdown',
+          'agent-ready-docs',
         ]),
         workLink('Career & Craft', 'career--craft'),
       ],

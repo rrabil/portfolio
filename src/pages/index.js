@@ -123,7 +123,7 @@ export default function Home() {
             Hi, I'm Richard. I bring 20+ years of experience creating product and engineering documentation for SaaS and enterprise software.
           </p>
           <div className={styles.ctaRow}>
-            <Link className={styles.btnPrimary} to="/docs/portfolio/samples">
+            <Link className={styles.btnPrimary} to="/work">
               View My Work
               <svg
                 className={styles.btnIcon}
@@ -248,7 +248,7 @@ export default function Home() {
               </a>
             ))}
           </div>
-          <Link className={styles.sectionLink} to="/docs/portfolio/samples">
+          <Link className={styles.sectionLink} to="/work">
             View More Samples →
           </Link>
         </section>

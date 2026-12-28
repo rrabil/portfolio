@@ -7,7 +7,7 @@
       "steps": [
         {
           "goTo": {
-            "url": "/docs/portfolio/samples"
+            "url": "/work"
           }
         },
         {
@@ -38,7 +38,7 @@
       "steps": [
         {
           "goTo": {
-            "url": "/docs/portfolio/samples"
+            "url": "/work"
           }
         },
         {

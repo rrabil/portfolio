@@ -1,6 +1,7 @@
 // @ts-check
 import {themes as prismThemes} from 'prism-react-renderer';
 import {GlobExcludeDefault} from '@docusaurus/utils';
+import {REDIRECTS} from './scripts/lib/redirects.mjs';
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
@@ -36,6 +37,10 @@ const config = {
       /** @type {import('@docusaurus/preset-classic').Options} */
       ({
         docs: {
+          // docs/ holds the Work page (index.md) and its project stories, so
+          // their addresses are /work and /work/<story>. Must match the docs/
+          // prefix in scripts/lib/pages.mjs.
+          routeBasePath: 'work',
           sidebarPath: './sidebars.js',
           editUrl: 'https://github.com/rrabil/portfolio/tree/main/',
         },
@@ -52,6 +57,10 @@ const config = {
       }),
     ],
   ],
+
+  // Forwards old addresses to the new ones, so old links and bookmarks keep
+  // working. The list is in scripts/lib/redirects.mjs.
+  plugins: [['@docusaurus/plugin-client-redirects', {redirects: REDIRECTS}]],
 
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
@@ -107,7 +116,7 @@ const config = {
             items: [
               {label: 'Home', to: '/'},
               {label: 'About Me', to: '/about'},
-              {label: 'Work', to: '/docs/portfolio/samples'},
+              {label: 'Work', to: '/work'},
               {label: 'Resume', to: '/resume'},
             ],
           },
