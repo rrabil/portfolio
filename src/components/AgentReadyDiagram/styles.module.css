@@ -10,6 +10,6 @@
 }
 
 .button {
-  fill: var(--accent-contrast);
+  fill: var(--bg);
   font-size: 23px;
 }

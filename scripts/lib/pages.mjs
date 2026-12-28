@@ -201,6 +201,15 @@ export const MIGRATION_DIAGRAM_MARKDOWN =
 export const AGENT_READY_DIAGRAM_MARKDOWN =
   '**Diagram:** One Markdown source becomes a web page with a "Use with AI" button for people. The Markdown twin and `llms.txt` file for AI agents are generated from that page.';
 
+// Plain-Markdown version of src/components/KitDiagram. Keep the two in sync.
+export const KIT_DIAGRAM_MARKDOWN =
+  '**Diagram:** The kit is a blueprint that builds each new site. Every site calls one shared pipeline that checks style, checks links, builds the site, and runs the agent checks.';
+
+// Plain-Markdown version of src/components/SkillsLibraryDiagram. Keep the
+// two in sync.
+export const SKILLS_LIBRARY_DIAGRAM_MARKDOWN =
+  '**Diagram:** One shared library of skills is split into two plugins, docs and dev. Every project and agent installs the plugins from that one library.';
+
 /**
  * Turn MDX-only code in a published twin into plain Markdown, so a person
  * who copies the page (or an agent that reads it) gets text, not site code.
@@ -221,6 +230,8 @@ export const AGENT_READY_DIAGRAM_MARKDOWN =
  *     description of the diagram.
  *   - `<AgentReadyDiagram />` becomes AGENT_READY_DIAGRAM_MARKDOWN, a short
  *     description of the diagram.
+ *   - `<KitDiagram />` and `<SkillsLibraryDiagram />` become
+ *     KIT_DIAGRAM_MARKDOWN and SKILLS_LIBRARY_DIAGRAM_MARKDOWN.
  *   - `<WorkTags skills="…" tools="…" docs="…" />` becomes a list of the same
  *     labels, plus the documentation link if there is one.
  *   - A JSX `<img src={require('@site/static/…').default} alt="…" />`
@@ -276,6 +287,14 @@ export function stripMdxForTwin(raw, sampleData = {}) {
     }
     if (/^\s*<AgentReadyDiagram\s*\/>\s*$/.test(line)) {
       out.push(AGENT_READY_DIAGRAM_MARKDOWN);
+      continue;
+    }
+    if (/^\s*<KitDiagram\s*\/>\s*$/.test(line)) {
+      out.push(KIT_DIAGRAM_MARKDOWN);
+      continue;
+    }
+    if (/^\s*<SkillsLibraryDiagram\s*\/>\s*$/.test(line)) {
+      out.push(SKILLS_LIBRARY_DIAGRAM_MARKDOWN);
       continue;
     }
     if (/^\s*<WorkTags\s[^>]*\/>\s*$/.test(line)) {
