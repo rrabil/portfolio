@@ -17,11 +17,11 @@ Hi, I'm Richard. I bring 20+ years of experience creating product and engineerin
 
 ## What I do
 
+My work falls into three interconnected practices: technical communication, knowledge architecture, and content engineering. [More about me](/about)
+
 - **Technical Communication**: I write docs that people read and use. I research complex products, organize what I learn, and present it so readers find the answer fast. I hold a master's degree in technical communication.
 - **Knowledge Architecture**: I design the structure under the docs: information architecture, content models, taxonomy, and metadata. I also set the governance rules that keep a knowledge system healthy as it grows. Good structure helps people find answers, and it helps AI agents retrieve them.
 - **Content Engineering**: I build the systems that create, check, and publish the docs. I work in docs-as-code: plain text in Git, with automated style and link checks before anything goes live. I also build AI workflows and agent skills. This site is a working example: [see how I built it](/how-i-built-this).
-
-[More about me](/about)
 
 ## A sampling of things I've shipped
 

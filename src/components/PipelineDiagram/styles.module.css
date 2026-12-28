@@ -163,8 +163,9 @@
   }
 }
 
-/* On a page with a section color (How I Built This is amber), the diagram
-   takes that color. On the home page it stays teal. */
-:global(.band-ce) .frame {
+/* On a page or band with a section color (amber, on How I Built This and on
+   the home page), the diagram takes that color. */
+:global(.band-ce) .frame,
+[data-practice] .frame {
   --accent: var(--p-ink);
 }
