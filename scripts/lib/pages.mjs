@@ -209,6 +209,8 @@ export const AGENT_READY_DIAGRAM_MARKDOWN =
  *   - `import …` / `export …` lines are removed (MDX module code).
  *   - `<SampleGrid items={name} />` becomes a Markdown list of the cards in
  *     `sampleData[name]` (from src/components/SampleGrid/data.js).
+ *   - The Work page's filter is dropped: `<WorkFilter />` and the
+ *     `<FilterSection …>` wrapper lines. The content inside them stays.
  *   - `<PipelineDiagram />` becomes PIPELINE_DIAGRAM_MARKDOWN, a numbered
  *     list of the same source, steps, and outputs.
  *   - `<MigrationDiagram />` becomes MIGRATION_DIAGRAM_MARKDOWN, a one-line
@@ -255,6 +257,9 @@ export function stripMdxForTwin(raw, sampleData = {}) {
     if (/^(import|export)\s/.test(line)) {
       const done = /;\s*$/.test(line) || /from\s+['"][^'"]+['"]\s*;?\s*$/.test(line) || /^import\s+['"]/.test(line);
       if (!done) inImport = true;
+      continue;
+    }
+    if (/^\s*(<WorkFilter\s*\/>|<FilterSection\s[^>]*>|<\/FilterSection>)\s*$/.test(line)) {
       continue;
     }
     if (/^\s*<PipelineDiagram\s*\/>\s*$/.test(line)) {
