@@ -26,7 +26,7 @@ My work falls into three interconnected practices: **technical communication** (
 
 ## Technical Communication
 
-Technical writing and documentation for SaaS and enterprise products: user, admin, configuration, implementation, and engineering docs (such as SDK and API content).
+Technical writing and documentation for SaaS and enterprise products: user, admin, configuration, implementation, and developer docs.
 
 <FilterSection show="product-docs">
 
