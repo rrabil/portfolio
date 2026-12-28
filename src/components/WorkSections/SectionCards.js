@@ -19,7 +19,7 @@ export default function SectionCards() {
                 See {items.length} pieces <Arrow direction="down" size={17} />
               </span>
             </span>
-            <Picture className={styles.jumpPicture} src={picture} loading="eager" />
+            <Picture className={styles.jumpPicture} src={picture} />
           </Link>
         ))}
       </div>

@@ -76,10 +76,12 @@ function MoreLink({to, children}) {
   );
 }
 
-function Venn() {
+// The page has this twice, and CSS shows one: beside the headline on a computer,
+// and under "What I do" on a tablet or phone, where the heading explains it.
+function Venn({className}) {
   return (
     <svg
-      className={styles.venn}
+      className={clsx(styles.venn, className)}
       viewBox="24 11 312 298"
       role="img"
       aria-label="Three overlapping circles: Technical Communication, Knowledge Architecture, and Content Engineering. My work sits where all three meet.">
@@ -140,13 +142,14 @@ export default function Home() {
                 View My Work
                 <Arrow />
               </Link>
-              <Link className={styles.btn} to="/resume">
+              <Link className={clsx(styles.btn, styles.heroResume)} to="/resume">
                 View My Resume
+                <Arrow />
               </Link>
               <LinkedInButton>Contact Me on LinkedIn</LinkedInButton>
             </div>
           </div>
-          <Venn />
+          <Venn className={styles.vennHero} />
         </section>
 
         <section className={styles.section}>
@@ -154,6 +157,7 @@ export default function Home() {
             <h2>What I do.</h2>
             <MoreLink to="/about">More about me</MoreLink>
           </div>
+          <Venn className={styles.vennSection} />
           <div className={styles.practices}>
             {practiceText.map((practice) => (
               <PracticeCard key={practice.id} {...practice} />
@@ -198,6 +202,7 @@ export default function Home() {
             <LinkedInButton className={styles.btnLight}>Connect on LinkedIn</LinkedInButton>
             <Link className={styles.btn} to="/resume">
               View My Resume
+              <Arrow />
             </Link>
           </div>
         </section>
