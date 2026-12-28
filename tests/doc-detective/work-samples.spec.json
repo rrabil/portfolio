@@ -1,5 +1,5 @@
 {
-  "specId": "Work samples page - sections render and the Doc Detective cross-link is live",
+  "specId": "Work samples page - sections render and the How I Built This link works",
   "tests": [
     {
       "testId": "Work page renders all four category sections",
@@ -33,8 +33,8 @@
       ]
     },
     {
-      "testId": "Work page links to the live Doc Detective Checks section",
-      "description": "This is the page's own link to the page these tests document \u00e2\u20ac\u201d a real regression check that the cross-link doesn't rot as both pages change.",
+      "testId": "Work page links to How I Built This",
+      "description": "The Content Engineering section points to How I Built This as a pipeline that anyone can look inside. This checks that the link still works as both pages change.",
       "steps": [
         {
           "goTo": {
@@ -43,7 +43,7 @@
         },
         {
           "find": {
-            "selector": "a[href*='doc-detective-checks']",
+            "selector": "section a[href*='how-i-built-this']",
             "moveTo": true,
             "click": true
           }
@@ -51,7 +51,7 @@
         { "wait": 1500 },
         {
           "find": {
-            "elementText": "/Doc Detective Checks/"
+            "elementText": "/Content Pipeline/"
           }
         }
       ]

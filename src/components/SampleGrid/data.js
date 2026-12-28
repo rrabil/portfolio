@@ -89,6 +89,14 @@ export const reportsAndTraining = [
 
 export const iaKm = [
   {
+    meta: 'Article · A List Apart',
+    title: 'Order Out of Chaos: Patterns of Organization for Writing on the Job',
+    blurb: 'Reusable organizational patterns for technical writing under real deadline pressure.',
+    href: 'https://alistapart.com/article/order-out-of-chaos-patterns-of-organization-for-writing-on-the-job',
+    readLabel: 'Read the piece',
+    thumb: '/img/samples/alistapart-article.webp',
+  },
+  {
     meta: 'Article',
     title: 'Best Practices for Content Reuse',
     blurb: 'Guidelines for reusing content safely across a documentation set without losing context.',
@@ -103,14 +111,6 @@ export const iaKm = [
     href: 'https://richardrabil.com/2023/12/21/my-article-from-stc-intercom-content-strategy-in-action-how-documentation-can-enable-sales/',
     readLabel: 'Read the piece',
     thumb: '/img/samples/stc-intercom-article.webp',
-  },
-  {
-    meta: 'Article · A List Apart',
-    title: 'Order Out of Chaos: Patterns of Organization for Writing on the Job',
-    blurb: 'Reusable organizational patterns for technical writing under real deadline pressure.',
-    href: 'https://alistapart.com/article/order-out-of-chaos-patterns-of-organization-for-writing-on-the-job',
-    readLabel: 'Read the piece',
-    thumb: '/img/samples/alistapart-article.webp',
   },
   {
     meta: 'Article · Intercom (archived)',

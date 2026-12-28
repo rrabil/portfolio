@@ -1,13 +1,21 @@
 ---
 title: How I Built This
 description: The system, content pipeline, automated checks, skills, and agent context behind this site.
+wrapperClassName: page-built band-ce
 ---
 
+import {PageIntro, PageBody} from '@site/src/components/PageLayout';
 import PipelineDiagram from '@site/src/components/PipelineDiagram';
+
+<PageIntro>
 
 # How I Built This
 
 My goal in this portfolio is to demonstrate my deep experience in technical writing, content engineering, knowledge architecture, and AI-assisted workflow design. To that end, I created this page to showcase the underlying system, content pipeline, skills, and agents I used to produce this site.
+
+</PageIntro>
+
+<PageBody>
 
 ## System Overview
 
@@ -41,7 +49,7 @@ This is a different layer than the rest of my Doc Detective suite. While the oth
 
 **home.spec.json:** This spec checks two things beyond what Vale and Lychee can check:
 
-1. The homepage actually renders a hero headline and at least one "Selected Work" card (not just that the URL returns a 200 OK response from the web server).
+1. The homepage actually renders a hero headline and at least one work card (not just that the URL returns a 200 OK response from the web server).
 2. The primary work call-to-action (CTA) actually navigates to the Work samples page when clicked. The check targets the CTA's structural class and href rather than its visible label so that editing the button text doesn't break the test.
 
 **resume.spec.json:** This spec checks that the resume renders its name, headline, and Work Experience heading, and that its LinkedIn link resolves via Doc Detective's own checkLink step. (The latter is distinct from Lychee's check of the same URL, since Lychee only confirms the string is a valid link in source, not that a resolved DOM href on the live page actually works.)
@@ -71,3 +79,5 @@ The first skill evaluated was [no-ai-slop](https://github.com/petergyang/no-ai-s
 ## AGENTS.md
 
 I added a single AGENTS.md file at the repo root to contain tool-agnostic project context for any AI coding agent working here (Claude, Codex, or otherwise). This keeps decisions consistent across sessions instead of needing to be explained again each time. The file contains site architecture decisions, the full repo structure, the CI pipeline stages, the self-healing docs principle, and other bits of context. It's yet another example of the "serve two audiences" philosophy: a file that both humans and agents can read.
+
+</PageBody>

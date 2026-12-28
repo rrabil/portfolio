@@ -1,0 +1,203 @@
+.band {
+  padding: 34px var(--gutter) 56px;
+  background: var(--p-fill);
+  color: var(--p-on);
+}
+
+.path ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0 0 34px;
+  padding: 0;
+  font-size: 0.94rem;
+  list-style: none;
+}
+
+.path li + li::before {
+  content: '/' / '';
+  margin-right: 10px;
+}
+
+.path a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
+}
+
+/* The menu goes under the description, so its row must not hold it. */
+.heroText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+}
+
+.heroText :global(.page-title-row) {
+  display: contents;
+}
+
+.heroText :global(.uwa-docusaurus) {
+  order: 1;
+}
+
+.heroText h1 {
+  font-size: clamp(2.35rem, 5vw, 4.4rem);
+}
+
+.heroText p {
+  max-width: 52ch;
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.heroPicture {
+  border-radius: 18px;
+}
+
+.columns {
+  display: flex;
+  gap: 48px;
+  align-items: flex-start;
+  padding: 60px var(--gutter) 96px;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+}
+
+.facts {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 28px;
+  margin: 0 0 60px;
+}
+
+.facts > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 2px solid var(--p-ink);
+}
+
+.facts dt {
+  font-size: 0.94rem;
+  font-weight: 400;
+}
+
+.facts dd {
+  margin: 0;
+  color: var(--p-ink);
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4.4vw, 3.9rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.text {
+  position: relative;
+  margin-bottom: 40px;
+}
+
+/* On a wide screen the Skills and Tools labels (WorkTags) sit beside the text. */
+@media (min-width: 1181px) {
+  .text {
+    min-height: 420px;
+    padding-right: 286px;
+  }
+}
+
+.next {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 48px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--p-tile);
+  color: var(--text);
+}
+
+.next:hover {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nextText {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 30px;
+}
+
+.nextLabel {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.nextTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.nextMore {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  color: var(--p-ink);
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.next:hover .nextMore {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 996px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .next {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sections {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .band {
+    padding-block: 22px 32px;
+  }
+
+  .path ol {
+    margin-bottom: 24px;
+  }
+
+  .columns {
+    padding-block: 36px 64px;
+  }
+
+  .facts {
+    grid-auto-flow: row;
+    margin-bottom: 40px;
+  }
+}

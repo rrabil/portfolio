@@ -41,7 +41,8 @@ const config = {
           // their addresses are /work and /work/<story>. Must match the docs/
           // prefix in scripts/lib/pages.mjs.
           routeBasePath: 'work',
-          sidebarPath: './sidebars.js',
+          // No left navigation: these pages have their own menus.
+          sidebarPath: false,
           editUrl: 'https://github.com/rrabil/portfolio/tree/main/',
         },
         pages: {
@@ -77,7 +78,7 @@ const config = {
         {
           property: 'og:image:alt',
           content:
-            'Richard Rabil, Principal Technical Writer, with practices in knowledge architecture and content engineering: delivering useful technical knowledge at scale, for humans and agents.',
+            'Richard Rabil. Delivering useful technical knowledge at scale, for humans and agents. Beside the text is a wall of his work samples.',
         },
       ],
       colorMode: {
@@ -86,11 +87,10 @@ const config = {
       navbar: {
         title: 'Richard Rabil',
         items: [
-          {to: '/', label: 'Home', position: 'left'},
+          {to: '/', label: 'Home', position: 'left', activeBaseRegex: '^/$'},
           {to: '/about', label: 'About Me', position: 'left'},
           {
-            type: 'docSidebar',
-            sidebarId: 'portfolioSidebar',
+            to: '/work',
             label: 'Work',
             position: 'left',
           },
@@ -111,31 +111,13 @@ const config = {
       footer: {
         style: 'dark',
         links: [
-          {
-            title: 'Site',
-            items: [
-              {label: 'Home', to: '/'},
-              {label: 'About Me', to: '/about'},
-              {label: 'Work', to: '/work'},
-              {label: 'Resume', to: '/resume'},
-            ],
-          },
-          {
-            title: 'More',
-            items: [
-              {label: 'How I Built This', to: '/how-i-built-this'},
-              {label: 'Blog', href: 'https://richardrabil.com'},
-              {label: 'Contact (LinkedIn)', href: 'https://www.linkedin.com/in/rrabil/'},
-            ],
-          },
-          {
-            title: 'Source',
-            items: [
-              {label: 'GitHub', href: 'https://github.com/rrabil/portfolio'},
-            ],
-          },
+          {label: 'Resume', to: '/resume'},
+          {label: 'How I Built This', to: '/how-i-built-this'},
+          {label: 'GitHub', href: 'https://github.com/rrabil/portfolio'},
+          {label: 'Blog', href: 'https://richardrabil.com'},
+          {label: 'Contact', href: 'https://www.linkedin.com/in/rrabil/'},
         ],
-        copyright: `© ${new Date().getFullYear()} Richard Rabil. Built with Docusaurus — lint, link-check, build, and deploy all gate this site's own pipeline.`,
+        copyright: `© ${new Date().getFullYear()} Richard Rabil`,
       },
       prism: {
         theme: prismThemes.github,

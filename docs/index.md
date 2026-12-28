@@ -1,22 +1,28 @@
 ---
-sidebar_position: 1
-hide_table_of_contents: true
 title: Work
 description: Published, production work in three practices—technical communication, knowledge architecture, and content engineering—plus writing on the craft.
 ---
 
-import WorkFilter from '@site/src/components/WorkFilter';
-import FilterSection from '@site/src/components/WorkFilter/FilterSection';
+import {PageIntro} from '@site/src/components/PageLayout';
+import WorkSections from '@site/src/components/WorkSections';
+import SectionCards from '@site/src/components/WorkSections/SectionCards';
+import FilterSection from '@site/src/components/WorkSections/FilterSection';
 import SampleGrid from '@site/src/components/SampleGrid';
 import {productDocs, developerDocs, reportsAndTraining, iaKm, aiKnowledge, careerCraft} from '@site/src/components/SampleGrid/data';
 
+<PageIntro>
+
 # Work
 
-My work falls into three practices that build on each other: technical communication (the docs people read), knowledge architecture (the structure under the docs), and content engineering (the systems that run them). In some cases the original venue is paywalled, and I've linked to an archived copy on my blog instead.
+My work falls into three practices that build on each other: **technical communication** (the docs people read), **knowledge architecture** (the structure under the docs), and **content engineering** (the systems that run them). In some cases the original venue is paywalled, and I've linked to an archived copy on my blog instead.
 
-<WorkFilter />
+</PageIntro>
 
-<FilterSection show="product-docs developer-docs reports">
+<SectionCards />
+
+<WorkSections>
+
+<FilterSection practice="tc" show="product-docs developer-docs reports">
 
 ## Technical Communication
 
@@ -34,7 +40,7 @@ Technical writing and documentation for SaaS and enterprise products: user, admi
 
 ### Developer Docs
 
-<SampleGrid items={developerDocs} headingLevel={4} />
+<SampleGrid items={developerDocs} layout="wide" headingLevel={4} />
 
 </FilterSection>
 
@@ -42,13 +48,13 @@ Technical writing and documentation for SaaS and enterprise products: user, admi
 
 ### Reports, Design, and Training
 
-<SampleGrid items={reportsAndTraining} headingLevel={4} />
+<SampleGrid items={reportsAndTraining} layout="thirds" headingLevel={4} />
 
 </FilterSection>
 
 </FilterSection>
 
-<FilterSection show="knowledge-architecture">
+<FilterSection practice="ka" show="knowledge-architecture">
 
 ## Knowledge Architecture
 
@@ -58,26 +64,26 @@ Information architecture, content models, taxonomy, and knowledge management: th
 
 </FilterSection>
 
-<FilterSection show="content-engineering">
+<FilterSection practice="ce" show="content-engineering">
 
 ## Content Engineering
 
-Docs-as-code, publishing pipelines, AI workflows, and agent skills.
+The systems behind the docs: pipelines, automations, and AI workflows that make content usable for people and AI agents.
 
-This is where I build the systems behind the docs: the pipelines, automations, and AI workflows that cut manual effort for writers and make content usable for both people and AI agents.
+<SampleGrid items={aiKnowledge} layout="pair" />
 
-Most of these projects run inside Oracle, so I can't share the source files. Instead, each story below covers the problem, what I built, and what came of it. For a pipeline you can look inside, see [How I Built This](/how-i-built-this), which covers the [content pipeline](/how-i-built-this#content-pipeline), [Doc Detective checks](/how-i-built-this#doc-detective-checks), [agent skills](/how-i-built-this#skills), and [AGENTS.md](/how-i-built-this#agentsmd) file behind this site.
-
-<SampleGrid items={aiKnowledge} />
+[For a pipeline you can look inside, see How I Built This](/how-i-built-this)
 
 </FilterSection>
 
-<FilterSection show="career-craft">
+<FilterSection practice="cc" show="career-craft">
 
 ## Career & Craft
 
 Writing on the craft of technical communication.
 
-<SampleGrid items={careerCraft} />
+<SampleGrid items={careerCraft} layout="list" />
 
 </FilterSection>
+
+</WorkSections>

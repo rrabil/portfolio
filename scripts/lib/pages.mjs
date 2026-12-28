@@ -212,8 +212,9 @@ export const AGENT_READY_DIAGRAM_MARKDOWN =
  *   - `import …` / `export …` lines are removed (MDX module code).
  *   - `<SampleGrid items={name} />` becomes a Markdown list of the cards in
  *     `sampleData[name]` (from src/components/SampleGrid/data.js).
- *   - The Work page's filter is dropped: `<WorkFilter />` and the
- *     `<FilterSection …>` wrapper lines. The content inside them stays.
+ *   - Layout tags are dropped: `<PageIntro>`, `<PageBody>`, and, on the Work
+ *     page, `<SectionCards />`, `<WorkSections>`, and `<FilterSection …>`.
+ *     The content inside them stays.
  *   - `<PipelineDiagram />` becomes PIPELINE_DIAGRAM_MARKDOWN, a numbered
  *     list of the same source, steps, and outputs.
  *   - `<MigrationDiagram />` becomes MIGRATION_DIAGRAM_MARKDOWN, a one-line
@@ -262,7 +263,7 @@ export function stripMdxForTwin(raw, sampleData = {}) {
       if (!done) inImport = true;
       continue;
     }
-    if (/^\s*(<WorkFilter\s*\/>|<FilterSection\s[^>]*>|<\/FilterSection>)\s*$/.test(line)) {
+    if (/^\s*(<SectionCards\s*\/>|<\/?(PageIntro|PageBody|WorkSections|FilterSection)(\s[^>]*)?>)\s*$/.test(line)) {
       continue;
     }
     if (/^\s*<PipelineDiagram\s*\/>\s*$/.test(line)) {
@@ -285,7 +286,7 @@ export function stripMdxForTwin(raw, sampleData = {}) {
       if (docs) out.push(`- **Docs:** [Read the documentation](${docs[1]})`);
       continue;
     }
-    const grid = line.match(/^\s*<SampleGrid\s+items=\{(\w+)\}(?:\s+headingLevel=\{\d\})?\s*\/>\s*$/);
+    const grid = line.match(/^\s*<SampleGrid\s+items=\{(\w+)\}(?:\s+(?:layout="\w+"|headingLevel=\{\d\}))*\s*\/>\s*$/);
     if (grid) {
       const items = sampleData[grid[1]];
       if (!Array.isArray(items)) {

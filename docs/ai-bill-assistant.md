@@ -1,8 +1,12 @@
 ---
-sidebar_position: 3
 sidebar_label: AI Bill Assistant Docs
 title: Documenting an AI Bill Assistant
 description: How I wrote the docs for Oracle Utilities Intelligent Customer Assistant, an AI chat assistant that explains utility bills, with an AI-powered docs pipeline.
+facts:
+  - value: "2"
+    label: "guides live on Oracle's docs site"
+  - value: "10 hours"
+    label: "of writer time saved by agent testing, estimated"
 ---
 
 import WorkTags from '@site/src/components/WorkTags';
