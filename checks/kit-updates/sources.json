@@ -3,13 +3,14 @@
     {
       "name": "Docs That Work kit",
       "repo": "rrabil/docs-that-work-kit",
-      "reviewed": "77b7460673d259dce48ce7409007661bb417100d",
+      "reviewed": "0cec71e5056d8e707f74d5e2b7ebc6ae2839ffba",
       "watch": [
         "menu",
         "template",
         "checks",
         "docs/standard.md",
         "docs/changelog-standard.md",
+        "docs/narrative-guide.md",
         "docs/release-notes-how-it-works.md",
         "release-notes",
         "changelog",
@@ -39,7 +40,7 @@
     {
       "name": "Shared skills library",
       "repo": "rrabil/skills",
-      "reviewed": "4542cbba4bc4a00132c5a2b72faac2c1a35c1ac5",
+      "reviewed": "952222cf62bb8c4cee4872b1f1d26838ef8206bc",
       "watch": ["skills", ".claude-plugin"],
       "copies": []
     }
