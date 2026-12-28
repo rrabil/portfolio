@@ -1,7 +1,7 @@
 ---
 title: About Me
 description: Principal Technical Writer working across technical communication, knowledge architecture, and content engineering.
-wrapperClassName: page-about band-tc
+wrapperClassName: page-about
 ---
 
 import styles from './about.module.css';

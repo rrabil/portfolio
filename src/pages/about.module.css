@@ -1,21 +1,22 @@
-/* The photo sits over the lower edge of the color band. */
+/* On the right of the opening text, under the "Use with AI" menu. */
 .photoWrap {
-  width: 272px;
-  margin: -148px auto 40px;
+  float: right;
+  width: clamp(220px, 25vw, 340px);
+  margin: 6px 0 32px 56px;
 }
 
 .photo {
   display: block;
   width: 100%;
   height: auto;
-  border: 8px solid var(--bg);
   border-radius: 18px;
-  background: var(--bg);
 }
 
 @media (max-width: 700px) {
   .photoWrap {
-    width: 220px;
-    margin: -122px auto 28px;
+    float: none;
+    width: 100%;
+    max-width: 300px;
+    margin: 0 0 26px;
   }
 }

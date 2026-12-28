@@ -487,47 +487,34 @@ main p a:not([class]):hover {
   justify-self: start;
 }
 
-/* About Me: one centered column that reads like a story. */
-.page-about .page-title-row {
+/* Resume and About Me: the title on the left, the menu on the right. */
+:is(.page-resume, .page-about) .page-title-row {
   display: flex;
-  flex-direction: column;
-  gap: 26px;
+  flex-wrap: wrap;
+  gap: 20px 40px;
   align-items: center;
-  padding: 52px var(--gutter) 190px;
-  background: var(--band-fill);
-  color: var(--band-on);
+  justify-content: space-between;
+  margin-bottom: 40px;
 }
 
-.page-about h1 {
-  font-size: clamp(3.4rem, 6.4vw, 5.75rem);
+:is(.page-resume, .page-about) h1 {
+  font-size: clamp(2.65rem, 7vw, 6.5rem);
+  letter-spacing: -0.03em;
+  white-space: nowrap;
 }
 
+/* About Me: the title row of the Resume, then the opening text with the photo
+   on its right. The styles of the photo are in src/pages/about.module.css. */
 .page-about .page {
-  padding-bottom: 110px;
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-}
-
-.page-about .page > :not(header, [class*='photo']) {
-  max-width: 690px;
-  margin-inline: auto;
-}
-
-@media (max-width: 770px) {
-  .page-about .page > :not(header, [class*='photo']) {
-    margin-inline: 20px;
-  }
+  padding: 48px var(--gutter) 110px;
 }
 
 .page-about .page > [class*='photo'] + p {
-  margin-bottom: 30px;
-  font-size: 1.56rem;
-  line-height: 1.48;
-}
-
-.page-about .page h2 {
-  margin-block: 52px 14px;
-  font-size: 2.1rem;
+  max-width: 62rem;
+  margin-bottom: 40px;
+  font-family: var(--font-display);
+  font-size: clamp(1.34rem, 2.1vw, 1.8rem);
+  line-height: 1.45;
 }
 
 .page-about .page h2:nth-of-type(2) {
@@ -565,19 +552,7 @@ main p a:not([class]):hover {
 }
 
 .page-resume .page-title-row {
-  display: flex;
-  flex-wrap: wrap;
   grid-column: 1 / -1;
-  gap: 20px 40px;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 40px;
-}
-
-.page-resume h1 {
-  font-size: clamp(2.65rem, 7vw, 6.5rem);
-  letter-spacing: -0.03em;
-  white-space: nowrap;
 }
 
 .page-resume .page-intro > p {
@@ -700,7 +675,11 @@ main p a:not([class]):hover {
     padding-block: 30px 72px;
   }
 
-  .page-resume .page-title-row {
+  .page-about .page {
+    padding-block: 30px 72px;
+  }
+
+  :is(.page-resume, .page-about) .page-title-row {
     margin-bottom: 26px;
   }
 
@@ -742,23 +721,6 @@ main p a:not([class]):hover {
 
   .docs-doc-id-index .page-intro {
     margin-bottom: 30px;
-  }
-
-  .page-about .page-title-row {
-    gap: 20px;
-    padding-block: 34px 150px;
-  }
-
-  .page-about .page {
-    font-size: 1.16rem;
-  }
-
-  .page-about .page > [class*='photo'] + p {
-    font-size: 1.34rem;
-  }
-
-  .page-about .page h2 {
-    font-size: 1.8rem;
   }
 }
 
