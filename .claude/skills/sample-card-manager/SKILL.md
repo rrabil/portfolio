@@ -5,13 +5,13 @@ description: Add, update, reorder, or re-image the sample/work cards on the port
 
 # Sample card manager
 
-The home page ("Selected Work," 6 cards) and the Work/samples page (`docs/portfolio/samples.md`, ~25 cards across 4 categories) both use the same card design: an image-top tile on desktop that reflows to an image-left "shelf" row on mobile. That responsive CSS already exists and works — never re-derive it. For a card, this skill is about the two things that actually change: **the thumbnail image** and **the data entry**. Some cards open a story page on this site, and that page has its own standard design. See "Story pages" below.
+The home page ("Selected Work," 6 cards) and the Work/samples page (`docs/index.md`, ~25 cards across 4 categories) both use the same card design: an image-top tile on desktop that reflows to an image-left "shelf" row on mobile. That responsive CSS already exists and works — never re-derive it. For a card, this skill is about the two things that actually change: **the thumbnail image** and **the data entry**. Some cards open a story page on this site, and that page has its own standard design. See "Story pages" below.
 
 ## Where things live
 
 - Home page cards: `src/pages/index.js`, the `samples` array.
 - Samples page cards: `src/components/SampleGrid/data.js`, exported as `productDocs`, `developerDocs`, `reportsAndTraining` (the three groups under Technical Communication), `iaKm`, `aiKnowledge`, `careerCraft` (one array per grid on the page). The component that renders them is `src/components/SampleGrid/index.js` — don't touch it for a normal card change, it's just a renderer.
-- Story pages: `docs/portfolio/projects/*.md`, listed by hand in `sidebars.js`. The labels under the title come from `src/components/WorkTags`.
+- Story pages: every other `.md` file in `docs/`, listed by hand in `sidebars.js`. The labels under the title come from `src/components/WorkTags`.
 - Thumbnails: `static/img/samples/*.webp`, referenced as `/img/samples/<name>.webp` in the data.
 - A card object has `meta`, `title`, `blurb`, `href`, `readLabel`, and usually `thumb`. A card for a story page has `page: true` instead of `readLabel`: the component writes "Read more" and opens it in the same tab. Links to files (`/files/...` PDFs on this site) need `internal: true` so the href gets run through `withBaseUrl`.
 
@@ -50,7 +50,7 @@ If Richard says "keep the old one in case I switch back," save the new image und
 
 ## Story pages
 
-A story page tells what Richard did on a project and why it mattered. Use one when the work is private, or when the work needs more explanation than a card can give. Richard approved this design on 2026-12-27. Read one page in `docs/portfolio/projects/` before you write a new one, and match it.
+A story page tells what Richard did on a project and why it mattered. Use one when the work is private, or when the work needs more explanation than a card can give. Richard approved this design on 2026-12-27. Read one story page in `docs/` before you write a new one, and match it.
 
 | Part | What goes there |
 |---|---|
@@ -70,7 +70,7 @@ A story page tells what Richard did on a project and why it mattered. Use one wh
 
 **Hook it up.** A new story needs all of these:
 
-1. The page in `docs/portfolio/projects/`, with `title`, `description`, and `sidebar_label` in the front matter. Write `sidebar_label` in title case.
+1. The page in `docs/`, with a short file name (it becomes the web address, such as `/work/dita-to-markdown`), and `title`, `description`, and `sidebar_label` in the front matter. Write `sidebar_label` in title case.
 2. The page's ID in `sidebars.js`, in the same section as its card. That list is kept by hand. For a section's first story, change its `workLink()` to a `workSection()`.
 3. The card in `data.js`, with `page: true`.
 4. For a new diagram component, a plain-text version in `scripts/lib/pages.mjs` (see `stripMdxForTwin`). Without it, `check:md-twins` fails.

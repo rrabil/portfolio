@@ -34,7 +34,7 @@ Then there's the part that people see: a **Use with AI** button beside the page 
 - View the page as Markdown.
 - View the guide's `llms.txt` index.
 
-I piloted all this on the docs for [Oracle Utilities Intelligent Customer Assistant](/docs/portfolio/projects/intelligent-customer-assistant-docs), an AI chat assistant that explains your utility bill. It was a small effort among many in-flight projects, and a good proving ground.
+I piloted all this on the docs for [Oracle Utilities Intelligent Customer Assistant](/work/ai-bill-assistant), an AI chat assistant that explains your utility bill. It was a small effort among many in-flight projects, and a good proving ground.
 
 Along the way, I checked the content with [AFDocs](https://afdocs.dev), a tool created by Dachary Carey of NVIDIA, that scores how well AI agents can find and use a set of docs. The score gave me something concrete to improve against, rather than guessing at what an agent might need. I also had agents run tests, such as opening the menu and seeing what they could discover from there.
 

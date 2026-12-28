@@ -26,7 +26,7 @@ I changed my authoring approach to deliver agent-ready documentation in a timely
 - I researched and created the docs in Markdown and VS Code while using our new internal AI authoring tool. The tool draws on models, skills, and context that I set up and fine-tuned using a standardized workflow.
 - I developed the content natively as Markdown in our new docs-as-code Git environment, which I've taken a lead role in architecting and socializing across teams.
 - I ran agents to test the content against the product itself. The agents flagged gaps and inaccuracies, and helped me update the docs.
-- I made the guides agent-ready through the use of `llms.txt` indexes, Markdown twins, and a **Use with AI** button on every page. That framework is its own story, which you can read about in [Building an Agent-Ready Docs Framework](/docs/portfolio/projects/agent-ready-docs-framework).
+- I made the guides agent-ready through the use of `llms.txt` indexes, Markdown twins, and a **Use with AI** button on every page. That framework is its own story, which you can read about in [Building an Agent-Ready Docs Framework](/work/agent-ready-docs).
 
 ![The Getting Started page of the Intelligent Customer Assistant Admin User Guide on Oracle Help Center, with the Use with AI menu open and a flowchart of how a customer asks the assistant about a bill](/img/stories/ica-admin-guide-getting-started.webp)
 

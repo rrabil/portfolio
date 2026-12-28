@@ -23,9 +23,10 @@ export const BASE_URL = '/';
 // llms.txt directives, and internal links inside the Markdown twins.
 export const SITE_URL = 'https://portfolio.richardrabil.com';
 
+// The docs/ prefix must match `docs.routeBasePath` in docusaurus.config.js.
 export const PAGE_SOURCE_ROOTS = [
   {dir: path.join(ROOT, 'src', 'pages'), routePrefix: ''},
-  {dir: path.join(ROOT, 'docs'), routePrefix: 'docs'},
+  {dir: path.join(ROOT, 'docs'), routePrefix: 'work'},
 ];
 
 export const HOME_SOURCE = path.join(ROOT, 'src', 'pages', 'home.md');
@@ -70,7 +71,9 @@ export function sourceToRoute(sourceFile, root) {
   const rel = path
     .relative(root.dir, sourceFile)
     .replace(/\\/g, '/')
-    .replace(/\.mdx?$/, '');
+    .replace(/\.mdx?$/, '')
+    // An index file is its folder's own page: docs/index.md -> /work
+    .replace(/(^|\/)index$/, '');
   const segments = [root.routePrefix, rel].filter(Boolean);
   return '/' + segments.join('/');
 }

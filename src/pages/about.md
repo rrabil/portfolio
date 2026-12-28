@@ -41,4 +41,4 @@ I apply my systems thinking and editorial judgment to develop content, skills, a
 
 In this portfolio I have focused on putting the principles of content quality and AI-driven sustainability into practice using an actual docs-as-code pipeline. See [how I built this site](/how-i-built-this) for more information.
 
-For a closer look at my published work and my experience, see my [portfolio samples](/docs/portfolio/samples) and my [resume](/resume). If you would like to get in touch with me, please reach out on [LinkedIn](https://www.linkedin.com/in/rrabil/).
+For a closer look at my published work and my experience, see my [portfolio samples](/work) and my [resume](/resume). If you would like to get in touch with me, please reach out on [LinkedIn](https://www.linkedin.com/in/rrabil/).

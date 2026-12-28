@@ -9,7 +9,7 @@ description: Principal Technical Writer specializing in product and engineering 
 
 I create documentation and knowledge systems that people and AI agents can trust. For 20+ years, I've documented SaaS and enterprise products in corporate, startup, and regulated environments, from user and developer guides to data specifications and the knowledge bases teams rely on. Today, in addition to my docs and knowledge management work, I lead my team's transformation to docs-as-code: moving content into Git and building the AI workflows, standards, and governance writers need to work there.
 
-[LinkedIn](https://www.linkedin.com/in/rrabil) · [Samples](/docs/portfolio/samples) · [Blog](https://richardrabil.com/)
+[LinkedIn](https://www.linkedin.com/in/rrabil) · [Samples](/work) · [Blog](https://richardrabil.com/)
 
 ## Work Experience
 
@@ -115,7 +115,7 @@ I create documentation and knowledge systems that people and AI agents can trust
 - "[Maintain Your Wiki Garden: A Cost-Free Method for Archiving Wiki Pages in Confluence](https://richardrabil.com/2019/01/29/my-article-from-stc-intercom-a-cost-free-method-of-archiving-wiki-pages-in-confluence/)." *Intercom*, 2017. A method for archiving outdated wiki pages with only built-in Confluence features, no paid plugins.
 - "[Getting Organized: Practical Guidelines for Documentation Scalability](https://www.slideshare.net/slideshow/getting-organized-practical-guidelines-for-documentation-scalability/41119405)." November 2014. Presentation delivered at a local technical communication meetup, later published on SlideShare.
 
-See the full list on [Work Samples](/docs/portfolio/samples).
+See the full list on [Work Samples](/work).
 
 ## Awards
 

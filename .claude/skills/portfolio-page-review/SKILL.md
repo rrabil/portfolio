@@ -51,7 +51,7 @@ Anything that changes how a sentence *sounds* goes in a separate **Voice suggest
 
 Most of the highest-value errors are invisible from any single page. Run this pass even when the draft touches only one page, because the page has to agree with all the others.
 
-Start with the visible pages: `src/pages/home.md`, `src/pages/index.js`, `about.md`, `resume.md`, `how-i-built-this.md`, `docs/portfolio/samples.md`, the story pages in `docs/portfolio/projects/`, `src/components/SampleGrid/data.js`, and every frontmatter `description:` field.
+Start with the visible pages: `src/pages/home.md`, `src/pages/index.js`, `about.md`, `resume.md`, `how-i-built-this.md`, `docs/index.md`, the story pages (the other files in `docs/`), `src/components/SampleGrid/data.js`, and every frontmatter `description:` field.
 
 A file list alone always misses somewhere, so for every term that has more than one variant, or that the draft renames, search the whole repo for each variant (old and new), skipping `node_modules`, `build`, and `.docusaurus`. The places page reviews have missed:
 

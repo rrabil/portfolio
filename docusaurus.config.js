@@ -36,6 +36,10 @@ const config = {
       /** @type {import('@docusaurus/preset-classic').Options} */
       ({
         docs: {
+          // docs/ holds the Work page (index.md) and its project stories, so
+          // their addresses are /work and /work/<story>. Must match the docs/
+          // prefix in scripts/lib/pages.mjs.
+          routeBasePath: 'work',
           sidebarPath: './sidebars.js',
           editUrl: 'https://github.com/rrabil/portfolio/tree/main/',
         },
@@ -50,6 +54,31 @@ const config = {
           customCss: './src/css/custom.css',
         },
       }),
+    ],
+  ],
+
+  plugins: [
+    [
+      // Forwards the addresses used before 2026-12-28 to the new ones, so old
+      // links and bookmarks keep working. Any #section is kept.
+      '@docusaurus/plugin-client-redirects',
+      {
+        redirects: [
+          {from: '/docs/portfolio/samples', to: '/work'},
+          {
+            from: '/docs/portfolio/projects/dita-to-markdown-migration',
+            to: '/work/dita-to-markdown',
+          },
+          {
+            from: '/docs/portfolio/projects/agent-ready-docs-framework',
+            to: '/work/agent-ready-docs',
+          },
+          {
+            from: '/docs/portfolio/projects/intelligent-customer-assistant-docs',
+            to: '/work/ai-bill-assistant',
+          },
+        ],
+      },
     ],
   ],
 
@@ -107,7 +136,7 @@ const config = {
             items: [
               {label: 'Home', to: '/'},
               {label: 'About Me', to: '/about'},
-              {label: 'Work', to: '/docs/portfolio/samples'},
+              {label: 'Work', to: '/work'},
               {label: 'Resume', to: '/resume'},
             ],
           },

@@ -11,7 +11,7 @@ Delivering useful technical knowledge at scale—for humans *and* agents.
 
 Hi, I'm Richard. I bring 20+ years of experience creating product and engineering documentation for SaaS and enterprise software.
 
-- [View My Work](/docs/portfolio/samples)
+- [View My Work](/work)
 - [View My Resume](/resume)
 - [Contact Me on LinkedIn](https://www.linkedin.com/in/rrabil/)
 
@@ -36,7 +36,7 @@ A sampling of things I've shipped, including:
 - "Analytics Visualization"—User Guide, Oracle Utilities Docs
 - "Data Transfer Specifications"—Technical Spec, Oracle Utilities Docs
 
-[View More Samples](/docs/portfolio/samples)
+[View More Samples](/work)
 
 ## What Is This Site?
 

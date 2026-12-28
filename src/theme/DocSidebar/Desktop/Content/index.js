@@ -7,7 +7,7 @@ import {useBaseUrlUtils} from '@docusaurus/useBaseUrl';
 import WorkFilter from '@site/src/components/WorkFilter';
 import styles from './styles.module.css';
 
-const WORK_PAGE = '/docs/portfolio/samples';
+const WORK_PAGE = '/work';
 
 export default function ContentWrapper(props) {
   const {withBaseUrl} = useBaseUrlUtils();
