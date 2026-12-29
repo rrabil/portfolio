@@ -38,7 +38,7 @@ I also added a menu that regular readers see: a **Use with AI** button beside ev
 - View the page as Markdown.
 - View the guide's `llms.txt` index.
 
-I piloted the framework on the docs for [Oracle Utilities Intelligent Customer Assistant](/work/ai-bill-assistant), an AI chat assistant that explains your utility bill in plain language. Additionally, I incorporated a method to test the content with [AFDocs](https://afdocs.dev), a tool created by Dachary Carey of NVIDIA, which scores how well AI agents can find and use a set of docs. The score gave me something concrete to improve against, rather than guessing at what an agent might need. I also used subagents run tests on the content, such as opening the menu and seeing what they could discover from there.
+I piloted the framework on the docs for [Oracle Utilities Intelligent Customer Assistant](/work/ai-bill-assistant), an AI chat assistant that explains your utility bill in plain language. Additionally, I incorporated a method to test the content with [AFDocs](https://afdocs.dev), a tool created by Dachary Carey of NVIDIA, which scores how well AI agents can find and use a set of docs. The score gave me something concrete to improve against, rather than guessing at what an agent might need. I also used subagents to run tests on the content, such as opening the menu and seeing what they could discover from there.
 
 ## Outcome
 
