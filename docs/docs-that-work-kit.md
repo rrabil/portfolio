@@ -46,11 +46,11 @@ I considered adding reusable skills to the kit, but after some research decided 
 
 ## Outcome
 
-Here’s where the kit is in use as of December 2026:
+Here’s how my sites use the kit:
 
-- My game design site was the first to run the kit’s full pipeline. This portfolio was the second.
-- My portfolio and my interactive storytelling report use its “Use with AI” menu.
-- Four repos (the kit itself, the portfolio, the storytelling report, and the game design site) get their changelog from its weekly job. All but the portfolio get release notes too.
+- Most of my docs sites, including this portfolio, run the kit’s full pipeline.
+- Most of them also reuse its “Use with AI” menu.
+- Five repos get their changelog from its weekly job, and three of them also get release notes.
 
 But the coolest thing is how the kit runs a standard pipeline of checks that catch issues I would have missed. The checks that make sure AI agents can read each site started as fixes I made on this portfolio. Those fixes raised its score on [AFDocs](https://afdocs.dev), a tool that rates how well AI agents can use a docs site, from 87 to 97 out of 100. And when I first tested the kit on a throwaway site, it failed three times and helped me learn from the mistakes before rolling it out across my real sites.
 
