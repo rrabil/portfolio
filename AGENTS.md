@@ -92,7 +92,7 @@ The steps live in the [Docs That Work kit](https://github.com/rrabil/docs-that-w
 3. **Build** runs `npm ci` and `npm run build`, which also runs `scripts/generate-llm-content.mjs` as `postbuild` (see "Machine-readable content layer").
 4. **Kit checks** runs the kit's checks on the build, then this site's own checks with `npm run check:site` (`site-checks`): `checks/md-twin-checker` and `checks/llms-txt-checker`. Both block the deploy.
 5. **afdocs score** scores how well AI agents can read the build. It never blocks.
-6. **Deploy** publishes to GitHub Pages. It runs only on a push to `main`, after Lint, Build, and Kit checks pass.
+6. **Deploy** publishes to GitHub Pages. It runs on a push to `main`, or when someone starts the pipeline by hand on `main`, after Lint, Build, and Kit checks pass. If GitHub fails to publish, it tries two more times.
 
 Lint and Build run at the same time. Links, Kit checks, and the afdocs score start after Build. Links needs the build so that it can follow a link such as `/work` to the built page. `sample.meta.yml` tells the kit the site's address, generator, and main pages. The pipeline runs on a push or pull request to `main` and by hand.
 
