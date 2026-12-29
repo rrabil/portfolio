@@ -81,6 +81,8 @@ static/                    → images, favicon, .nojekyll
 - **Sections:** `src/components/practices.js` is the one list of sections, filter groups, and cards. The Work page, story pages, and home page all read it.
 - **Color bands:** story pages and How I Built This have a color band at the top, and the top menu takes its color. Other pages set the band with `wrapperClassName: band-ce` in the front matter.
 - **Page layouts:** Resume and How I Built This wrap their text in `<PageIntro>` and `<PageBody>` (`src/components/PageLayout`), which adds the "On this page" menu. The swizzled `MDXPage`, `DocRoot/Layout`, and `DocItem/Layout` replace the Docusaurus columns with full-width pages.
+- **Page styles:** in `src/css/custom.css`, style the Work page through `page-work` (a class on the page itself). Don't use the `docs-doc-id-…` class that Docusaurus puts on `<html>`. Docusaurus takes it away for a moment while a page starts, and the page jumps.
+- **Pictures load late:** `Picture` (`src/components/SampleGrid`) uses `content-visibility: auto`, so the browser downloads a picture only when the reader gets near it. Keep that line, or the Work page downloads all of its pictures at once.
 - **Arrows:** a sideways arrow stays on this site, a diagonal arrow opens another site in a new tab, and a down arrow goes to a place on the same page. Use `src/components/Arrow.js`.
 
 ## CI pipeline (GitHub Actions — `.github/workflows/pages.yml`)

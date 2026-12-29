@@ -449,22 +449,22 @@ main p a:not([class]):hover {
 }
 
 /* Work (docs/index.md) */
-.docs-doc-id-index .page {
+.page-work {
   padding: 52px var(--gutter) 110px;
 }
 
-.docs-doc-id-index .page-intro {
+.page-work .page-intro {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 640px);
   gap: 18px 72px;
   margin-bottom: 44px;
 }
 
-.docs-doc-id-index .page-title-row {
+.page-work .page-title-row {
   display: contents;
 }
 
-.docs-doc-id-index h1 {
+.page-work h1 {
   grid-row: 1 / 3;
   align-self: end;
   font-size: clamp(4.75rem, 10vw, 9.4rem);
@@ -472,17 +472,17 @@ main p a:not([class]):hover {
   letter-spacing: -0.035em;
 }
 
-.docs-doc-id-index .page-intro p {
+.page-work .page-intro p {
   grid-area: 1 / 2;
   max-width: none;
   margin: 0;
 }
 
-.docs-doc-id-index .page-intro strong {
+.page-work .page-intro strong {
   font-weight: 600;
 }
 
-.docs-doc-id-index .page-intro .uwa-docusaurus {
+.page-work .page-intro .uwa-docusaurus {
   grid-area: 2 / 2;
   justify-self: start;
 }
@@ -654,7 +654,7 @@ main p a:not([class]):hover {
 }
 
 @media (max-width: 996px) {
-  .docs-doc-id-index .page-intro,
+  .page-work .page-intro,
   .page-built .page-intro {
     display: flex;
     flex-direction: column;
@@ -662,11 +662,11 @@ main p a:not([class]):hover {
   }
 
   /* The title, then the text, then the menu. */
-  :is(.docs-doc-id-index, .page-built) .page-title-row > .uwa-docusaurus {
+  :is(.page-work, .page-built) .page-title-row > .uwa-docusaurus {
     order: 1;
   }
 
-  :is(.docs-doc-id-index, .page-built) h1 {
+  :is(.page-work, .page-built) h1 {
     align-self: flex-start;
   }
 
@@ -715,11 +715,11 @@ main p a:not([class]):hover {
     margin-top: 48px;
   }
 
-  .docs-doc-id-index .page {
+  .page-work {
     padding-block: 32px 72px;
   }
 
-  .docs-doc-id-index .page-intro {
+  .page-work .page-intro {
     margin-bottom: 30px;
   }
 }

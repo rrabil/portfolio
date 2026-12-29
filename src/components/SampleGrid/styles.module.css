@@ -3,6 +3,8 @@
   display: block;
   overflow: hidden;
   aspect-ratio: 3 / 2;
+  /* The browser downloads a picture only when the reader gets near it. */
+  content-visibility: auto;
 }
 
 .image {
