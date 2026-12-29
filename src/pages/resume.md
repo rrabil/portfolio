@@ -1,6 +1,6 @@
 ---
 title: Resume
-description: Principal Technical Writer specializing in product and engineering docs, docs-as-code, and AI content engineering—work experience, tools, and publications.
+description: Principal Technical Writer specializing in product and engineering docs, knowledge architecture, content engineering, and docs-as-code.
 wrapperClassName: page-resume
 ---
 
@@ -12,9 +12,13 @@ import {PageIntro, PageBody} from '@site/src/components/PageLayout';
 
 **Principal Technical Writer | Knowledge Architecture | Content Engineering | Docs-as-Code**
 
-I create documentation and knowledge systems that people and AI agents can trust. For 20+ years, I've documented SaaS and enterprise products in corporate, startup, and regulated environments, from user and developer guides to data specifications and the knowledge bases teams rely on. Today, in addition to my docs and knowledge management work, I lead my team's transformation to docs-as-code: moving content into Git and building the AI workflows, standards, and governance writers need to work there.
+*Professional Summary*
 
-[Samples](/work) · [Blog](https://richardrabil.com/) · [LinkedIn](https://www.linkedin.com/in/rrabil)
+I create documentation and knowledge systems that people and AI agents can trust. For 20+ years, I've documented SaaS and enterprise products in corporate, startup, and regulated environments, from user and developer guides to data specifications and the knowledge bases teams rely on. Today, in addition to my docs and knowledge management work, I lead my team's transformation to docs-as-code: moving content into Git and building the AI workflows, standards, and governance that writers need to produce high-quality deliverables.
+
+*These descriptions are representative of my work. For a full resume, [message me on LinkedIn](https://www.linkedin.com/in/rrabil).*
+
+[Samples](/work) · [Blog](https://richardrabil.com/)
 
 </PageIntro>
 
@@ -26,76 +30,48 @@ I create documentation and knowledge systems that people and AI agents can trust
 
 *Arlington, VA · August 2016–Present*
 
-#### Docs-as-Code Transformation (September 2026–Present)
+- Create and maintain technical product documentation for large-scale SaaS, enterprise, and on-premises products, totaling more than 1,000 pages of user, admin, configuration, and implementation content.
+- Own documentation systems end to end: knowledge bases, templates, content models, governance rules, style guidelines, and editorial standards.
+- Develop specs, requirements, and content engineering solutions for a documentation authoring tool rolled out to 60+ writers, designing cross-team content libraries and context files that keep deliverables consistent with enterprise standards.
+- Lead large-scale migration of 1,000+ publications from legacy formats to modern repositories, designing the architecture, templates, and contribution policies across teams spanning five industries.
+- Drive adoption of AI-assisted authoring and review workflows to improve documentation quality and efficiency at scale.
+- Piloted llms.txt and Markdown twins that raised one product's AFDocs agent-readiness score from 49 to 91.
 
-- Lead my team's migration from DITA/XML to Markdown in Git. Design the migration spec and pattern for Oracle Industries docs teams, run end-to-end test migrations, and create Codex agent skills to automate key steps of the process.
-- Collaborated with a developer on a migration tool that converts published HTML to Markdown, creates repositories where needed, and places each publication in the right location. The tool has converted and placed 1,000+ publications in under 30 hours of automated run time, and I contribute pull requests as the migration surfaces new cases.
-- Built a test harness and AI agent workflows that validate, repair, and log every fix as a rule, first proven on 33 pilot publications converted in under 12 hours.
-- Designed the Git repository architecture for Oracle Industries docs teams, now standardized across 115 repositories, with a branching policy and automated link and style checks now built into our authoring plugins.
-
-#### AI Authoring Workflows (March 2026–Present)
-
-- Write specs and product requirements (PRDs) for the Oracle Industries AI authoring tool, now rolled out to 60+ writers, and ran MVP and UAT testing through GA rollout.
-- Architected and administer a shared AI knowledge workspace (approved prompts, a cross-team prompt library, and team context files) and converted it into an installable AI plugin for ChatGPT and Codex.
-
-#### Product and Engineering Docs (2016–Present)
-
-- Have owned the docs for 20+ products and 40+ guides since 2016. Currently own and maintain a variety of user, admin, configuration, and implementation guides for customer-facing SaaS products in affordability, customer engagement, energy efficiency, rates, and analytics, and for on-premises analytics, totaling 1,000+ pages of content.
-- Lead writer for Intelligent Customer Assistant, a new AI chat that explains utility customers' bills from their own cost and usage data. Wrote and published its docs from Git, ran AI agents to test them against the live product (saving about 10 hours of PM and engineering review), and piloted llms.txt and Markdown twins that raised the docs' AFDocs agent-readiness score from 49 to 91.
-- Lead the modernization of the Opower Data Transfer Standards, the interface specifications utilities use to launch and run Opower products, with a new information architecture and a structured data model.
-- Restructured SDK, embedded widget, JavaScript integration, and SSO configuration content around developer tasks, and close gaps between documented and actual behavior that surface in engineering and customer troubleshooting.
-- Maintain the team's documentation standards, including WCAG accessibility rules, and lead iteration planning and intake in Jira, with AI automations that draft documentation tickets and release-notes placeholders.
-
-#### Structured Content Migrations (2017–2025)
-
-- Led the migration of 40+ guides from MadCap Flare to enterprise DITA/XML in Oxygen, with standards for reusable components, metadata, and images.
-- Led the team-wide move of the remaining print documentation to the web: wrote the migration plan, designed the navigation and cross-linking rules, and built a CSS stylesheet to match Oracle branding.
+**Related Samples:** [Migration from DITA to Markdown](/work/dita-to-markdown/) · [Agent-ready docs framework](/work/agent-ready-docs/) · [Documenting an AI bill assistant](/work/ai-bill-assistant/)
 
 ### Opower—Senior Technical Writer
 
-*Arlington, VA · April 2012–July 2016 · Energy-efficiency SaaS for utilities; acquired by Oracle in 2016*
+*Arlington, VA · April 2012–July 2016*
 
-- First technical writer hired by the company's first documentation manager: created product and engineering docs and release notes, built single-source publishing for print and web, and later hired and onboarded three writers.
-- Led a cross-org initiative to design a full-lifecycle SOP knowledge system for delivery teams, from SME focus groups to the content model, taxonomy, governance, and adoption training. It is still in active use at Oracle a decade later.
-- Co-led the design of the company's central product knowledge base, which sales and implementation teams relied on for accurate product claims. It is still in use at Oracle.
-- Managed localization of technical briefs into six locales, working directly with the translation vendor, setting its review guidance, and managing translation memory. Used condition tags to adapt data specifications for four English-speaking markets.
+- First technical writer hired at Opower, a venture-backed energy-efficiency SaaS company for utilities, acquired by Oracle in 2016.
+- Created and maintained product and engineering documentation, system diagrams, release notes, and single-source publishing architectures with multichannel output.
+- Led cross-org initiatives to build a full-lifecycle SOP knowledge system and a central product knowledge base from scratch—defining content models, taxonomies, information architectures, governance, and lifecycle rules that scaled contributions company-wide and remain in active use at Oracle a decade later.
+- Developed documentation frameworks, style guidelines, and templates, and hired and onboarded three writers.
 
 ### SAIC—Technical Writer/Editor
 
 *Rockville, MD · October 2011–April 2012*
 
-- Collaborated with software engineers, systems analysts, and other technical staff in an Agile environment to document grants management applications and public health data repositories for the Department of Health and Human Services (HHS) Health Resources and Services Administration (HRSA).
-- Developed system and software documentation (business requirements, XML data dictionaries, design documents, technical specifications, release notes, online help, training presentations) to help users learn and understand the products. Ran usability testing for a large-scale web redesign.
+- Documented grants management applications and public health data repositories for HHS/HRSA in an Agile environment, collaborating with engineers and systems analysts to produce accurate, user-friendly information.
+- Developed system documentation including business requirements, data dictionaries, design documents, specifications, release notes, online help, and training presentations to help users learn and understand the products.
+- Collaborated with the design team to conduct usability testing (focus groups, card sorting) for a web application redesign.
 
 ### Digital Infuzion—Technical Writer/Editor
 
 *Rockville, MD · June 2006–October 2011*
 
-- Created and maintained system and software documentation in support of large-scale federal healthcare IT contracts, working closely with development teams. Ran usability tests to improve the corporate website and the efficacy of user guides.
-- Wrote the technical sections of 100+ page federal proposals that won new contract awards (technical solution, system architecture, software development and testing approach, implementation work plan, and information security), and wrote and shaped the executive summaries.
-- Researched and wrote technical marketing materials, including service descriptions, web copy, success stories, and product profiles. Developed a detailed content model of the marketing material (metadata dimensions, information types, and content units) to support planning, structure, and consistency.
-- Wrote and edited the system architecture description for the NIH/NIAID Division of AIDS Enterprise System, a clinical research platform, published in the online appendix to a [2011 JAMIA article](https://pmc.ncbi.nlm.nih.gov/articles/PMC3241160/).
+- Created and maintained system documentation for large-scale federal healthcare IT contracts, working with development teams on user guides, system specs, and training materials.
+- Built RACI matrices for federal technical proposals and project plans, showing which team owned each project and task.
+- Wrote the technical sections of 100+ page federal proposals that won contract awards, including technical solutions, system architecture, and executive summaries.
+- Researched and wrote technical marketing materials, including service descriptions, web copy, success stories, and product profiles for use in presentations and sales discussions.
+- Conducted extensive usability tests for a corporate website redesign and delivered a report that led to practical improvements in navigation, page layout, and web copy.
+- Wrote and edited the system architecture description (logical and technical architecture, web-services data exchange, and a CDISC-based information model) for the NIH/NIAID Division of AIDS Enterprise System, a clinical research platform, published in the online appendix to a [2011 JAMIA article](https://pmc.ncbi.nlm.nih.gov/articles/PMC3241160/).
 
 ## Selected Projects
 
-### Docs-as-code portfolio site
-
-*This site—see [How I Built This](/how-i-built-this)*
-
-- Build and maintain a Docusaurus site published on GitHub Pages through a gated CI/CD workflow in GitHub Actions that runs Vale style checks, link checks, a build, and content checks before any update goes live.
-- Publish a machine-readable content layer: every page ships a raw Markdown twin and an `llms.txt` entry, so AI agents can retrieve the source instead of scraping rendered HTML.
-
-### Docs That Work Kit
-
-*[GitHub](https://github.com/rrabil/docs-that-work-kit)*
-
-- Build and maintain a shared kit and harness of quality checks (prose style, links, build, and machine-readable content) that all my web-based documentation sites run. It raised the portfolio's AFDocs agent-readiness score from 87 to 97.
-
-### Docs skills library
-
-*[GitHub](https://github.com/rrabil/skills)*
-
-- Maintain a library of AI agent skills that write, review, and check documentation, packaged as plugins that work in Claude Code, Codex, and other AI agents.
+- **Docs-as-code portfolio site:** this site, built and checked through a gated CI/CD pipeline. [How I built it](/how-i-built-this)
+- **Docs That Work Kit:** a shared kit of quality checks that all my documentation sites run. [Read the story](/work/docs-that-work-kit/)
+- **Docs skills library:** a central library of reusable AI agent skills that write, review, and check documentation. [Read the story](/work/shared-skills-library/)
 
 ## Education
 

@@ -157,18 +157,21 @@ Conventions on this page, apply them to any edit:
 
 Note: the earlier version of this page carried an "Editorial judgment" section (concrete moments of catching or correcting AI output — a linting Action that silently swallowed failures, an MDX comment-syntax fix that solved the build error but not the linter-suppression goal). The consolidated copy drops it. That material is preserved in the archive alongside the retired pages and in git history at `367eb9d`; if judgment-call narrative returns to the site, it needs a deliberate home rather than being re-added here by default.
 
-**Resume** (`src/pages/resume.md`) — written. Mirrors Richard's master resume (a Google Doc) as his general, broad-audience resume. It is not a trimmed version: content matches the master except for the allowed differences below. Edits arrive as batches in `../handoffs/portfolio-resume-sync.md`, written by Richard's tailor-resume skill; apply them rather than rewording the page independently.
+**Resume** (`src/pages/resume.md`) — written. Mirrors Richard's master resume (a Google Doc). Each job shows the master's "Summary:" paragraph split into bullets, one sentence per bullet, plus a few selected results. The master's detailed bullets and Oracle's group headings are left off on purpose, and a line after the professional summary tells readers how to ask for a full resume (Richard, 2026-12-29). The Oracle entry ends with a "Related Samples:" line linking its Work stories. Selected Projects has one short bullet per project, each ending with a link to its page on this site. Selected Publications and Awards stay on the page. Content matches the master except for the allowed differences below. Edits to resume wording start in the master; don't reword the page independently.
 
 **No downloadable resume PDF (decided 2026-11-19):** Richard doesn't want his resume downloadable. Every resume call to action links to the `/resume` page instead. Don't add a PDF or a download button back without asking him.
 
 **Allowed differences from the master** (never "fix" these to match):
 
 - No street address, phone number, or email. Contact goes through LinkedIn.
-- A link row under the summary (Samples, Blog, LinkedIn, in that order) instead of the master's contact line.
+- A link row under the summary (Samples, Blog, in that order) instead of the master's contact line. LinkedIn is in the "message me on LinkedIn" line above it, so the row leaves it out (Richard, 2026-12-29).
 - The headline ends with "Content Engineering | Docs-as-Code" (Richard, 2026-12-28), where the master has "Content Engineering & Docs-as-Code".
 - Web formatting: italic date lines, en dashes, the Tools table, straight apostrophes.
-- Site-native links: Selected Projects links to How I Built This; Publications ends with a link to Work Samples instead of the master's "See more samples" line.
+- Site-native links: Selected Projects links to How I Built This and the Work stories; Publications ends with a link to Work Samples instead of the master's "See more samples" line.
 - Evidence links inside bullets (to samples, How I Built This, blog posts) — added value for portfolio visitors; the words around them still match the master.
+- Job summaries: the master's "Summary:" label is dropped, the paragraph becomes bullets, and the Opower descriptor on the date line is dropped because its summary already says it.
+- The master's sentence about capturing test results for Oracle's company-wide rendering tool is left off this public page.
+- "e.g.," becomes "for example," (Vale's Google.Latin rule blocks it).
 
 ## Skills and local checks
 
