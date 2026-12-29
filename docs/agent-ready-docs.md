@@ -18,29 +18,27 @@ import WorkTags from '@site/src/components/WorkTags';
 
 ## Problem
 
-People aren't the only readers of documentation anymore. AI agents read it too, and while they benefit from the same quality markers that humans do, such as structure and clarity, they have unique needs as well. A person can glance past menus and page clutter to find the paragraph they came for. But an AI agent that answers a question about the product doesn't need the formatting; it just needs a clean copy of the page. It also needs a way to find the right page in the first place.
+Technical writers now have a new audience: AI agents. And while agents benefit from many of the same quality markers that humans do, such as a logical structure and clear sentences, they have unique needs as well. A person can glance past menus and visual cues to find the paragraph they came for. But an AI agent that answers a question about a product doesn't need any formatting. It needs a clean copy of the page. It also needs a way to find the right page in the first place.
 
-I wanted our docs at Oracle Utilities to serve humans as well as agents. The question was: How do we do that without asking writers to maintain a second version of everything?
+I wanted our docs at Oracle Utilities to serve humans as well as agents. One common strategy is to generate readable HTML content for humans, as well as Markdown copies for agents. The question was: How do we do that without asking writers to maintain a second version of every HTML file?
 
 ## Solution
 
-I built and piloted a framework for my team that makes docs more agent-friendly, using AI to build and test it. Writers keep one source, in Markdown, and the framework takes care of the rest:
+I used AI to build and test a framework for my team that makes docs more agent-friendly. Writers create and maintain one source in Markdown, including dynamic content such as variables, snippets, and conditions. This content is resolved and rendered as HTML for human consumption. The agent-friendly framework then picks up the HTML and takes care of the rest:
 
-- **A Markdown twin of each topic:** The same content as the web page but in Markdown format, which AI agents read most easily.
-- **An `llms.txt` file for each guide:** An index that tells an agent where each clean copy is. Every guide home page also has a short line for AI agents that points them to the `llms.txt`.
-- **No second version to maintain:** The framework derives both of these automatically from the rendered HTML, so writers don't have to manually maintain two sources.
+- **A Markdown twin of each topic:** The framework creates a copy of the rendered web page in a clean Markdown file, which AI agents read most easily.
+- **An `llms.txt` file for each guide:** An index that tells agents where each clean copy can be found. Each guide home page also includes a short line for AI agents that points them to the `llms.txt`.
+- **No second version to maintain:** The framework derives the Markdown twins and llms.txt automatically from the rendered HTML, so writers don't have to manually maintain two sources.
 
 <AgentReadyDiagram />
 
-Then there's the part that people see: a **Use with AI** button beside the page title. It opens a small menu, which I designed iteratively with my AI toolset after benchmarking multiple agent-friendly documentation websites. The menu has three options:
+I also added a menu that regular readers see: a **Use with AI** button beside every page title. I designed the menu iteratively with my AI toolset after benchmarking three agent-friendly documentation websites and evaluating different ways of presenting the information. The menu has three options:
 
 - Copy the page as Markdown, ready to paste into an AI tool.
 - View the page as Markdown.
 - View the guide's `llms.txt` index.
 
-I piloted all this on the docs for [Oracle Utilities Intelligent Customer Assistant](/work/ai-bill-assistant), an AI chat assistant that explains your utility bill. It was a small effort among many in-flight projects, and a good proving ground.
-
-Along the way, I checked the content with [AFDocs](https://afdocs.dev), a tool created by Dachary Carey of NVIDIA, that scores how well AI agents can find and use a set of docs. The score gave me something concrete to improve against, rather than guessing at what an agent might need. I also had agents run tests, such as opening the menu and seeing what they could discover from there.
+I piloted the framework on the docs for [Oracle Utilities Intelligent Customer Assistant](/work/ai-bill-assistant), an AI chat assistant that explains your utility bill in plain language. Additionally, I incorporated a method to test the content with [AFDocs](https://afdocs.dev), a tool created by Dachary Carey of NVIDIA, which scores how well AI agents can find and use a set of docs. The score gave me something concrete to improve against, rather than guessing at what an agent might need. I also used subagents run tests on the content, such as opening the menu and seeing what they could discover from there.
 
 ## Outcome
 
