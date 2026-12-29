@@ -157,7 +157,7 @@ Conventions on this page, apply them to any edit:
 
 Note: the earlier version of this page carried an "Editorial judgment" section (concrete moments of catching or correcting AI output — a linting Action that silently swallowed failures, an MDX comment-syntax fix that solved the build error but not the linter-suppression goal). The consolidated copy drops it. That material is preserved in the archive alongside the retired pages and in git history at `367eb9d`; if judgment-call narrative returns to the site, it needs a deliberate home rather than being re-added here by default.
 
-**Resume** (`src/pages/resume.md`) — written. Mirrors Richard's master resume (a Google Doc) as his general, broad-audience resume. It is not a trimmed version: content matches the master except for the allowed differences below. Edits arrive as batches in `../handoffs/portfolio-resume-sync.md`, written by Richard's tailor-resume skill; apply them rather than rewording the page independently.
+**Resume** (`src/pages/resume.md`) — written. A short version of Richard's master resume (a Google Doc). **Decided 2026-12-29: each job shows only its summary paragraph, not bullets.** The paragraph is copied word for word from the "Summary:" paragraph that opens each job in the master. The Oracle entry ends with a "See the work:" line linking its Work stories, which carry the detailed evidence. Everything else (headline, professional summary, Selected Projects, Education, Tools, Publications, Awards) still matches the master, except for the allowed differences below. To sync, compare only those parts with the master. Do not add job bullets back without asking Richard. Edits to resume wording start in the master; don't reword the page independently.
 
 **No downloadable resume PDF (decided 2026-11-19):** Richard doesn't want his resume downloadable. Every resume call to action links to the `/resume` page instead. Don't add a PDF or a download button back without asking him.
 
@@ -169,6 +169,7 @@ Note: the earlier version of this page carried an "Editorial judgment" section (
 - Web formatting: italic date lines, en dashes, the Tools table, straight apostrophes.
 - Site-native links: Selected Projects links to How I Built This; Publications ends with a link to Work Samples instead of the master's "See more samples" line.
 - Evidence links inside bullets (to samples, How I Built This, blog posts) — added value for portfolio visitors; the words around them still match the master.
+- Job summaries: the master's "Summary:" label is dropped, and the Opower descriptor on the date line is dropped because its summary already says it.
 
 ## Skills and local checks
 
