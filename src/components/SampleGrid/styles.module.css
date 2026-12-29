@@ -66,7 +66,7 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 7px;
+  gap: 3px;
   min-width: 0;
 }
 
@@ -77,91 +77,15 @@
 }
 
 .blurb {
-  font-size: 0.94rem;
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
   line-height: 1.5;
 }
 
-.more {
-  display: flex;
-  gap: 7px;
-  align-items: center;
-  margin-top: auto;
-  padding-top: 6px;
-  color: var(--p-ink);
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-
-.card:hover .more,
 .row:hover :is(h3, h4) {
   text-decoration: underline;
   text-underline-offset: 4px;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
-}
-
-.thirds {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.tile {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border-radius: 14px;
-  background: var(--p-tile);
-}
-
-.tile .fullColor {
-  border-radius: 14px 14px 0 0;
-}
-
-.tile .text {
-  padding: 16px 18px 18px;
-}
-
-.wide {
-  grid-column: span 2;
-}
-
-/* Below this width, these are ordinary cards. */
-@media (min-width: 1181px) {
-  .side {
-    flex-direction: row;
-    grid-column: span 2;
-  }
-
-  .side .picture {
-    flex: none;
-    width: 42%;
-    aspect-ratio: auto;
-  }
-
-  .side .text {
-    justify-content: center;
-  }
-
-  .side .more {
-    margin-top: 0;
-  }
-}
-
-.big {
-  grid-column: span 2;
-  grid-row: span 2;
-}
-
-.big .text {
-  gap: 10px;
-  padding: 24px 26px 26px;
-}
-
-.big :is(h3, h4) {
-  font-size: clamp(1.5rem, 2.3vw, 2.05rem);
 }
 
 .list {
@@ -185,71 +109,31 @@
   border-radius: 9px;
 }
 
-.row .text {
-  gap: 3px;
-}
-
-/* On a tablet or in a narrow window, two cards fit side by side. A card that
-   has a row to itself puts its picture beside the text, so it stays small. */
-@media (min-width: 701px) and (max-width: 1180px) {
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+/* Rows with a description. */
+@media (min-width: 701px) {
+  .detail .row {
+    align-items: flex-start;
+    padding: 18px 0;
   }
 
-  .big,
-  .wide {
-    grid-column: auto;
-    grid-row: auto;
-  }
-
-  .big .text {
-    padding: 18px 20px 20px;
-  }
-
-  .big :is(h3, h4) {
-    font-size: 1.44rem;
-  }
-
-  .feature .tile:first-child,
-  .feature .tile:last-child:nth-child(even),
-  .grid:not(.feature) .tile:last-child:nth-child(odd) {
-    flex-direction: row;
-    grid-column: 1 / -1;
-  }
-
-  .feature .tile:first-child .picture,
-  .feature .tile:last-child:nth-child(even) .picture,
-  .grid:not(.feature) .tile:last-child:nth-child(odd) .picture {
-    flex: none;
-    width: 50%;
-    aspect-ratio: auto;
-    min-height: 190px;
+  .detail .picture {
+    width: 150px;
   }
 }
 
-/* On a phone every card is a row: a small picture beside the title. */
+/* The description needs room, so these rows are in one column here. */
+@media (min-width: 701px) and (max-width: 1300px) {
+  .detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* On a phone the rows are in one column, without descriptions. */
 @media (max-width: 700px) {
-  .grid {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-  }
-
   .list {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .tile {
-    flex-direction: row;
-    gap: 15px;
-    align-items: center;
-    padding: 13px 0;
-    border-top: 1px solid var(--rule);
-    border-radius: 0;
-    background: none;
-  }
-
-  .tile:first-child,
   .list .row:first-child {
     border-top: 0;
   }
@@ -259,39 +143,11 @@
     padding: 13px 0;
   }
 
-  .tile .picture,
   .row .picture {
-    flex: none;
     width: 98px;
-    aspect-ratio: 4 / 3;
-    border-radius: 9px;
   }
 
-  /* The small picture gets the tint like the others, so the rows match. */
-  .tile .fullColor {
-    border-radius: 9px;
-  }
-
-  .tile .fullColor::after {
-    content: none;
-  }
-
-  .tile .fullColor .image {
-    background-color: var(--p-wash);
-    background-blend-mode: multiply;
-  }
-
-  .tile .text {
-    gap: 3px;
-    padding: 0;
-  }
-
-  .card :is(h3, h4) {
-    font-size: 1.19rem;
-  }
-
-  .tile .blurb,
-  .tile .more {
+  .blurb {
     display: none;
   }
 }

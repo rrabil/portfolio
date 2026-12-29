@@ -5,7 +5,7 @@ description: Add, update, reorder, or re-image the sample/work cards on the port
 
 # Sample card manager
 
-The Work/samples page (`docs/index.md`, ~25 cards across 4 categories) and the home page ("A sampling of things I've shipped," 12 cards) share one card design: a tinted tile or an image-left row on desktop, and always a row on mobile. The color comes from the card's section. That CSS already exists and works — never re-derive it. For a card, this skill is about the two things that actually change: **the thumbnail image** and **the data entry**. Some cards open a story page on this site, and that page has its own standard design. See "Story pages" below.
+The Work/samples page (`docs/index.md`, ~25 cards across 4 categories) and the home page ("A sampling of things I've shipped," 12 cards) share one card design: a row with a small tinted picture on the left. On the Work page, a wide enough window also shows the `blurb`, except in Career & Craft. The color comes from the card's section. That CSS already exists and works — never re-derive it. For a card, this skill is about the two things that actually change: **the thumbnail image** and **the data entry**. Some cards open a story page on this site, and that page has its own standard design. See "Story pages" below.
 
 ## Where things live
 
@@ -13,7 +13,7 @@ The Work/samples page (`docs/index.md`, ~25 cards across 4 categories) and the h
 - Samples page cards: `src/components/SampleGrid/data.js`, exported as `productDocs`, `developerDocs`, `reportsAndTraining` (the three groups under Technical Communication), `iaKm`, `aiKnowledge`, `careerCraft` (one array per grid on the page). The component that renders them is `src/components/SampleGrid/index.js` — don't touch it for a normal card change, it's just a renderer.
 - Story pages: every other `.md` file in `docs/`. The layout around the text comes from `src/components/Story`. The labels beside the text come from `src/components/WorkTags`.
 - Thumbnails: `static/img/samples/*.webp`, referenced as `/img/samples/<name>.webp` in the data.
-- A card object has `meta`, `title`, `blurb`, `href`, `readLabel`, and usually `thumb`. A card for a story page has `page: true` instead of `readLabel`: the component writes "Read more" and opens it in the same tab. Links to files (`/files/...` PDFs on this site) need `internal: true` so the href gets run through `withBaseUrl`.
+- A card object has `meta`, `title`, `blurb`, `href`, and usually `thumb`. A card for a story page also has `page: true`, so it opens in the same tab. Links to files (`/files/...` PDFs on this site) need `internal: true` so the href gets run through `withBaseUrl`.
 
 Read a few neighboring entries in whichever file you're editing before adding one — match the existing shape exactly rather than inventing new fields.
 
@@ -28,7 +28,7 @@ python .claude/skills/sample-card-manager/scripts/make_thumbnail.py pad  <source
 
 Run it from the root of this repo. It needs Python with Pillow (`pip install pillow`). `crop` top-crops to fill the frame (use this by default); `pad` scales the whole image to fit and letterboxes the gap in the site's pale ink-white tone (`--accent-contrast`, i.e. `HILITE` in the script) — use `pad` only when the source is an odd aspect ratio (a wide diagram, a square illustration) where cropping would cut off content that matters. If you're not sure which, ask — it's a real judgment call, not a formality. **Never fill empty space with black or with the accent teal** — both were tried in the thread this skill came from and rejected; the pale near-white is the standard.
 
-**Exception: full color.** When the look of the work is the point of the card, such as a docs site that Richard designed, set `fullColor: true` on the card in `data.js` and save the screenshot in its own colors, without the script. Only the large pictures show those colors. The small ones in rows (the home page and phones) still get the tint. Keep this rare, because the tint is what makes the cards look like one set.
+**Exception: full color.** When the look of the work is the point of the card, such as a docs site that Richard designed, set `fullColor: true` on the card in `data.js` and save the screenshot in its own colors, without the script. Only the large pictures on story pages show those colors. The small ones in rows still get the tint. Keep this rare, because the tint is what makes the cards look like one set.
 
 ### Finding the source image — check these in order
 
@@ -80,10 +80,9 @@ A story page tells what Richard did on a project and why it mattered. Use one wh
 ## Card copy
 
 - **One link per card.** Never stack two links on a card; Richard rejected that as inelegant. A second link, such as the live docs, goes on the story page. The whole card is the link.
-- **The arrow shows where the link goes.** "Read more" with a sideways arrow (→) opens a story page on this site, in the same tab. Every other label gets the diagonal arrow (↗) and opens a new tab. `SampleGrid` draws both, so never type an arrow into the text.
-- **`readLabel`** (cards without a story page) by what's on the other end of the link. Stay consistent with the ones in use: `Explore the report` / `Explore the design doc` (an interactive site), `View PDF`, `View deck` (training/slide decks), `Read the documentation` (a live docs site), `Read the piece` (an article/blog post), `Watch the video`, `Listen to the episode` (podcast), `View slides` (SlideShare-style presentation).
+- **No link text on a card.** A card for a story page opens in the same tab, and every other card opens a new tab. `SampleGrid` does that.
 - **`meta`**: on the samples page's Technical Writing category, this is a short type label matching the source's own genre (`Admin Guide`, `Design Document`, `Overview Guide`, `Specification`, `User Guide`, `Writing Workshop`, `Technical Report`, `Instructional Design`). Everywhere else, it's `Format · Source` (e.g. `Article · TechWhirl`, `Podcast · Document360`) — drop the source if it's just Richard's own blog. Leave out dates; Richard prefers cards without them. A story card names the kind of project (e.g. `Migration Project`).
-- **`blurb`**: one plain sentence describing what the piece actually covers — specific to its content, not a generic category description. Write it the way a person would describe the piece to a colleague, not marketing copy: no throat-clearing ("In this article, we explore..."), no hedging filler, no invented claims about impact or results that aren't in the source. If a blurb you write reads like it could be pasted onto a dozen other cards unchanged, it's too generic — go find the one specific thing this piece is actually about.
+- **`blurb`**: one plain sentence of about 110 characters, so it fits in three lines, describing what the piece actually covers — specific to its content, not a generic category description. Write it the way a person would describe the piece to a colleague, not marketing copy: no throat-clearing ("In this article, we explore..."), no hedging filler, no invented claims about impact or results that aren't in the source. If a blurb you write reads like it could be pasted onto a dozen other cards unchanged, it's too generic — go find the one specific thing this piece is actually about.
 
 ## After editing
 

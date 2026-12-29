@@ -40,7 +40,7 @@ Technical writing and documentation for SaaS and enterprise products: user, admi
 
 ### Developer Docs
 
-<SampleGrid items={developerDocs} layout="lead" headingLevel={4} />
+<SampleGrid items={developerDocs} headingLevel={4} />
 
 </FilterSection>
 
@@ -48,7 +48,7 @@ Technical writing and documentation for SaaS and enterprise products: user, admi
 
 ### Reports, Design, and Training
 
-<SampleGrid items={reportsAndTraining} layout="thirds" headingLevel={4} />
+<SampleGrid items={reportsAndTraining} headingLevel={4} />
 
 </FilterSection>
 
@@ -70,7 +70,7 @@ Information architecture, content models, taxonomy, and knowledge management: th
 
 The systems behind the docs: pipelines, automations, and AI workflows that make content usable for people and AI agents.
 
-<SampleGrid items={aiKnowledge} layout="pair" />
+<SampleGrid items={aiKnowledge} />
 
 [For a pipeline you can look inside, see How I Built This](/how-i-built-this)
 
