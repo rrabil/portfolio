@@ -19,7 +19,7 @@ import WorkTags from '@site/src/components/WorkTags';
 
 ## Problem
 
-Throughout my career I've written and edited a wide range of developer documentation: system architecture descriptions, data dictionaries, data transfer and extract specifications, widget integration guidance, and SDK content. While I had some experience reviewing and editing API documentation, I wanted to build my skills in writing it from scratch. I also wanted to create an interactive online writing sample that anyone could open and try.
+Throughout my career I've written and edited a wide range of developer documentation: system architecture descriptions, data dictionaries, data transfer and extract specifications, widget integration guidance, and SDK content. And while I had some experience reviewing and editing API documentation, I wanted to build my skills in writing it from scratch. I also wanted to create an interactive online writing sample that anyone could open and try.
 
 So in the fall of 2026 I took *Mastering API Documentation*, a seven-part live course from [Docs Geek](https://www.docsgeek.io/mastering-api-documentation-course). As part of the course, students were required to document an API for a fictional restaurant ordering application. Patrons use it to browse the menu and order food, and restaurant staff use it to receive and prepare the orders.
 
