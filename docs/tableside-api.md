@@ -19,7 +19,7 @@ import WorkTags from '@site/src/components/WorkTags';
 
 ## Problem
 
-Throughout my career I've written and edited a wide range of developer documentation: system architecture descriptions, data dictionaries, data transfer and extract specifications, widget integration guidance, and SDK content. But I wanted to build my skills and experience writing API documentation, which is a unique form of technical writing. And I wanted to create a writing sample that anyone could open and try.
+Throughout my career I've written and edited a wide range of developer documentation: system architecture descriptions, data dictionaries, data transfer and extract specifications, widget integration guidance, and SDK content. While I had some experience reviewing and editing API documentation, I wanted to build my skills in writing it from scratch. I also wanted to create an interactive online writing sample that anyone could open and try.
 
 So in the fall of 2026 I took *Mastering API Documentation*, a seven-part live course from [Docs Geek](https://www.docsgeek.io/mastering-api-documentation-course). As part of the course, students were required to document an API for a fictional restaurant ordering application. Patrons use it to browse the menu and order food, and restaurant staff use it to receive and prepare the orders.
 
@@ -43,13 +43,11 @@ Some of the comments made the page better. For example, one suggested telling de
 
 ### Creating a Docs Site
 
-I first started drafting the docs in [Mintlify](https://www.mintlify.com/) during the course. Afterward, I worked with Claude to turn the docs into a site you can use:
+I first started drafting the docs in Mintlify during the course. Afterward, I worked with Claude Code to turn the docs into [a site you can use](https://tableside-api.richardrabil.com/):
 
 - A **Try it** button on every endpoint page sends a request to a mock server, which returns sample data. (No account necessary, and the requests don't break anything.)
 - A [quickstart](https://tableside-api.richardrabil.com/quickstart) that gets you from an empty terminal to your first order in three steps.
 - The docs live in Git, and Vale checks the writing style. My [Docs That Work Kit](/work/docs-that-work-kit/) supplies the weekly link check and changelog.
-
-![The Create an order page of the Tableside API docs with the Try it window open. A test request was sent, and the mock server returned a 201 Created response with a sample order.](/img/stories/tableside-api-try-it.webp)
 
 ## Outcome
 
