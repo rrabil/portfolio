@@ -145,9 +145,41 @@
   gap: 3px;
 }
 
-@media (max-width: 1180px) {
+/* On a tablet or in a narrow window, two cards fit side by side. A card that
+   has a row to itself puts its picture beside the text, so it stays small. */
+@media (min-width: 701px) and (max-width: 1180px) {
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .big,
+  .wide {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .big .text {
+    padding: 18px 20px 20px;
+  }
+
+  .big :is(h3, h4) {
+    font-size: 1.44rem;
+  }
+
+  .feature .tile:first-child,
+  .feature .tile:last-child:nth-child(even),
+  .grid:not(.feature) .tile:last-child:nth-child(odd) {
+    flex-direction: row;
+    grid-column: 1 / -1;
+  }
+
+  .feature .tile:first-child .picture,
+  .feature .tile:last-child:nth-child(even) .picture,
+  .grid:not(.feature) .tile:last-child:nth-child(odd) .picture {
+    flex: none;
+    width: 50%;
+    aspect-ratio: auto;
+    min-height: 190px;
   }
 }
 

@@ -76,6 +76,7 @@ const TILE_SIZES = {
  *   wide     two medium cards
  *   thirds   three small cards in a row
  *   list     two columns of rows, for a long list
+ * In a narrow window or on a tablet, the cards are in two columns.
  * On a phone, every layout is a list of rows.
  *
  * `headingLevel` is the level of the card titles. Use 4 when the grid sits
@@ -93,7 +94,7 @@ export default function SampleGrid({items, layout = 'feature', headingLevel = 3}
     );
   }
   return (
-    <div className={clsx(styles.grid, layout === 'thirds' && styles.thirds)}>
+    <div className={clsx(styles.grid, layout === 'feature' && styles.feature, layout === 'thirds' && styles.thirds)}>
       {items.map((item, i) => (
         <Tile key={item.title} item={item} size={TILE_SIZES[layout](i)} CardTitle={CardTitle} />
       ))}
