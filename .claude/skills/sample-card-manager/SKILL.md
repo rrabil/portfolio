@@ -5,7 +5,7 @@ description: Add, update, reorder, or re-image the sample/work cards on the port
 
 # Sample card manager
 
-The Work/samples page (`docs/index.md`, ~25 cards across 4 categories) and the home page ("A sampling of things I've shipped," 10 cards) share one card design: a tinted tile or an image-left row on desktop, and always a row on mobile. The color comes from the card's section. That CSS already exists and works — never re-derive it. For a card, this skill is about the two things that actually change: **the thumbnail image** and **the data entry**. Some cards open a story page on this site, and that page has its own standard design. See "Story pages" below.
+The Work/samples page (`docs/index.md`, ~25 cards across 4 categories) and the home page ("A sampling of things I've shipped," 12 cards) share one card design: a tinted tile or an image-left row on desktop, and always a row on mobile. The color comes from the card's section. That CSS already exists and works — never re-derive it. For a card, this skill is about the two things that actually change: **the thumbnail image** and **the data entry**. Some cards open a story page on this site, and that page has its own standard design. See "Story pages" below.
 
 ## Where things live
 
@@ -27,6 +27,8 @@ python .claude/skills/sample-card-manager/scripts/make_thumbnail.py pad  <source
 ```
 
 Run it from the root of this repo. It needs Python with Pillow (`pip install pillow`). `crop` top-crops to fill the frame (use this by default); `pad` scales the whole image to fit and letterboxes the gap in the site's pale ink-white tone (`--accent-contrast`, i.e. `HILITE` in the script) — use `pad` only when the source is an odd aspect ratio (a wide diagram, a square illustration) where cropping would cut off content that matters. If you're not sure which, ask — it's a real judgment call, not a formality. **Never fill empty space with black or with the accent teal** — both were tried in the thread this skill came from and rejected; the pale near-white is the standard.
+
+**Exception: full color.** When the look of the work is the point of the card, such as a docs site that Richard designed, set `fullColor: true` on the card in `data.js` and save the screenshot in its own colors, without the script. Only the large pictures show those colors. The small ones in rows (the home page and phones) still get the tint. Keep this rare, because the tint is what makes the cards look like one set.
 
 ### Finding the source image — check these in order
 

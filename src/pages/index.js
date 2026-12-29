@@ -10,11 +10,13 @@ import {PRACTICES} from '@site/src/components/practices';
 import styles from './index.module.css';
 
 // The cards under "A sampling of things I've shipped", from the Work page's
-// lists. If you change this list, change it in home.md too.
+// lists. If you change either one, change home.md too.
+// The list fills two columns, left to right, so the first two share the top row.
 const selected = [
-  ...aiKnowledge.slice(0, 2).map((item) => ({item, practice: 'ce'})),
+  ...developerDocs.slice(0, 1).map((item) => ({item, practice: 'tc'})),
+  ...aiKnowledge.slice(0, 3).map((item) => ({item, practice: 'ce'})),
   ...productDocs.slice(0, 3).map((item) => ({item, practice: 'tc'})),
-  ...developerDocs.slice(0, 2).map((item) => ({item, practice: 'tc'})),
+  ...developerDocs.slice(1, 3).map((item) => ({item, practice: 'tc'})),
   ...[iaKm[0], iaKm[2]].map((item) => ({item, practice: 'ka'})),
   ...careerCraft.slice(0, 1).map((item) => ({item, practice: 'cc'})),
 ];

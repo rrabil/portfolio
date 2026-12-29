@@ -43,6 +43,15 @@ export const productDocs = [
 
 export const developerDocs = [
   {
+    meta: 'API Documentation',
+    title: 'Tableside API Docs',
+    blurb: 'Developer docs for a restaurant ordering API: a reference for 24 endpoints, a quickstart, and two workflows. You can send a test request from any endpoint page.',
+    href: '/work/tableside-api/',
+    thumb: '/img/samples/tableside-api.webp',
+    fullColor: true,
+    page: true,
+  },
+  {
     meta: 'Integration Guide',
     title: 'Embeddable Widgets Integration',
     blurb: 'A developer guide to embedding energy management widgets in single-page and multi-utility portals.',

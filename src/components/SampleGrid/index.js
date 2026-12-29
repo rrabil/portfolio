@@ -27,12 +27,12 @@ function CardLink({item, className, ...props}) {
   );
 }
 
-// A picture on top with the text below. `size` is small, wide, or big. Only
-// wide and big tiles show the description.
+// A picture on top with the text below. `size` is small, wide, big,
+// or side (the picture on the left). Small tiles don't show the description.
 function Tile({item, size, CardTitle}) {
   return (
     <CardLink item={item} className={clsx(styles.tile, styles[size])}>
-      <Picture src={item.thumb} />
+      <Picture src={item.thumb} fullColor={item.fullColor} />
       <span className={styles.text}>
         <span className={styles.meta}>{item.meta}</span>
         <CardTitle>{keepHyphenatedWords(item.title)}</CardTitle>
@@ -62,6 +62,7 @@ export function SampleRow({item, practice, CardTitle = 'h3', className}) {
 // The size of each tile in a layout, by position.
 const TILE_SIZES = {
   feature: (i) => (i === 0 ? 'big' : 'small'),
+  lead: (i) => (i === 0 ? 'big' : 'side'),
   pair: () => 'big',
   wide: () => 'wide',
   thirds: () => 'small',
@@ -72,6 +73,7 @@ const TILE_SIZES = {
  *
  * `layout` sets how they are arranged on a computer:
  *   feature  the first card large, the rest small beside it (the default)
+ *   lead     the first card large, and two cards beside it with the picture on the left
  *   pair     two large cards
  *   wide     two medium cards
  *   thirds   three small cards in a row

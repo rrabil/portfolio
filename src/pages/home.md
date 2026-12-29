@@ -25,8 +25,10 @@ My work falls into three interconnected practices: technical communication, know
 
 ## A sampling of things I've shipped
 
+- [Tableside API Docs](/work/tableside-api): API Documentation
 - [Migration from DITA to Markdown and Docs-as-Code](/work/dita-to-markdown): Migration Project
 - [Building an Agent-Ready Docs Framework](/work/agent-ready-docs): Agent-Ready Docs Project
+- [Docs That Work Kit: A Blueprint for My Docs Sites](/work/docs-that-work-kit): Docs Template Project
 - [Intelligent Customer Assistant](/work/ai-bill-assistant): Overview and Admin Guide
 - [Digital Self-Service - Energy Management](https://docs.oracle.com/en/industries/utilities/digital-self-service/energy-management-overview/energy_use_view_residential.html): Overview Guide
 - [Analytics Visualization](https://docs.oracle.com/en/industries/utilities/opower-analytics-visualization/opower-av-user-guide/get-started-opower-av.html#GUID-46E22F9F-E5D5-41C6-829C-06803B7B0350): User Guide
