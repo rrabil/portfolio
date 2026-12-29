@@ -2,6 +2,30 @@
 
 All notable changes to this project are in this file. The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/).
 
+## 2026-12-28
+
+### Added
+
+- Add the card and page review skills to the repo ([#41](https://github.com/rrabil/portfolio/pull/41))
+- Add three project stories to the Work page ([#40](https://github.com/rrabil/portfolio/pull/40))
+- Add an intro sentence and an amber band to Home ([#50](https://github.com/rrabil/portfolio/pull/50))
+- Add the Docs That Work Kit and skills library stories ([#46](https://github.com/rrabil/portfolio/pull/46))
+
+### Changed
+
+- Retry the Vale download in CI so a stalled download doesn't block deploys ([#35](https://github.com/rrabil/portfolio/pull/35))
+- Shorten the Technical Communication description ([#51](https://github.com/rrabil/portfolio/pull/51))
+- Mark the latest kit and skills updates as reviewed ([#48](https://github.com/rrabil/portfolio/pull/48))
+- Run the site on the Docs That Work kit's pipeline ([#47](https://github.com/rrabil/portfolio/pull/47))
+- Change the browser tab icon to match the new design ([#45](https://github.com/rrabil/portfolio/pull/45))
+- Apply the Gallery design to the whole site ([#44](https://github.com/rrabil/portfolio/pull/44))
+- Shorten the Work page and story addresses ([#43](https://github.com/rrabil/portfolio/pull/43))
+- Group the technical samples and add a filter to the Work page ([#42](https://github.com/rrabil/portfolio/pull/42))
+
+### Fixed
+
+- Fix the phone and tablet layout of Home and the Work pictures ([#49](https://github.com/rrabil/portfolio/pull/49))
+
 ## 2026-12-24
 
 ### Added
