@@ -15,7 +15,7 @@ import WorkTags from '@site/src/components/WorkTags';
 
 # Documenting a Restaurant API for Developers
 
-<WorkTags skills="API documentation, Docs-as-code, AI workflow design, Technical writing" tools="OpenAPI, Postman, cURL, Mintlify, Markdown, Git, Vale, Claude Code" docs="https://tableside-api.richardrabil.com/" />
+<WorkTags skills="Technical writing, Docs-as-code, AI workflow design" tools="OpenAPI, Postman, cURL, Mintlify, Markdown, Git, Vale, Claude Code" docs="https://tableside-api.richardrabil.com/" />
 
 ## Problem
 
