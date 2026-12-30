@@ -10,7 +10,7 @@ import {PageIntro, PageBody} from '@site/src/components/PageLayout';
 
 # Richard Rabil, Jr.
 
-**Principal Technical Writer**
+**Principal Technical Writer | Knowledge Architect | Content Engineer**
 
 I create documentation and knowledge systems that people and AI agents can trust. For 20+ years, I've documented SaaS and enterprise products in corporate, startup, and regulated environments, from user and developer guides to data specifications and the knowledge bases teams rely on. Today, in addition to my docs and knowledge management work, I lead my team's transformation to docs-as-code: moving content into Git and building the AI workflows, standards, and governance that writers need to produce high-quality deliverables.
 
