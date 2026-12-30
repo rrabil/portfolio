@@ -12,6 +12,7 @@ export const productDocs = [
     title: 'Digital Self-Service - Energy Management',
     blurb: 'The complete guide to the product experience, from bill comparisons to data trends to solar power usage.',
     href: 'https://docs.oracle.com/en/industries/utilities/digital-self-service/energy-management-overview/energy_use_view_residential.html',
+    linkText: 'Read the docs',
     thumb: '/img/samples/dss-solar-bidirectional.webp',
   },
   {
@@ -19,6 +20,7 @@ export const productDocs = [
     title: 'Analytics Visualization',
     blurb: 'How subject areas, measures, and attributes come together to build visualizations and inform business decisions.',
     href: 'https://docs.oracle.com/en/industries/utilities/opower-analytics-visualization/opower-av-user-guide/get-started-opower-av.html#GUID-46E22F9F-E5D5-41C6-829C-06803B7B0350',
+    linkText: 'Read the docs',
     thumb: '/img/samples/av-user-guide.webp',
   },
   {
@@ -26,6 +28,7 @@ export const productDocs = [
     title: 'Data Intelligence',
     blurb: 'The full administration guide for a suite of analytics applications, from setup to keeping the data current.',
     href: 'https://docs.oracle.com/en/industries/utilities/data-intelligence/266/data-intelligence-admin-guide/about-oracle-utilities-data-intelligence.html',
+    linkText: 'Read the docs',
     thumb: '/img/samples/admin-guide-object-storage.webp',
   },
   {
@@ -33,6 +36,7 @@ export const productDocs = [
     title: 'Business Customer Engagement Digital Self-Service',
     blurb: 'Documentation about an energy management software-as-a-service product for business owners who want to save energy.',
     href: 'https://docs.oracle.com/en/industries/utilities/business-customer-engagement/business-customer-engagement-overview/power_view.html',
+    linkText: 'Read the docs',
     thumb: '/img/samples/bce-power-view.webp',
   },
 ];
@@ -52,6 +56,7 @@ export const developerDocs = [
     title: 'Embeddable Widgets Integration',
     blurb: 'A developer guide to embedding energy management widgets in single-page and multi-utility portals.',
     href: 'https://docs.oracle.com/en/industries/utilities/digital-self-service/energy-management-widget-integration-guide/improving_user_experience_scenarios_with_custom_events.html',
+    linkText: 'Read the docs',
     thumb: '/img/samples/widget-integration-guide.webp',
   },
   {
@@ -59,6 +64,7 @@ export const developerDocs = [
     title: 'Data Transfer Specifications',
     blurb: 'Documentation on transferring energy use data securely from utilities to Oracle in the right structure and format.',
     href: 'https://docs.oracle.com/en/industries/utilities/opower-platform/data-transfer/rates-data-file-specifications.html#GUID-0973077D-0779-414D-97AD-F687C19345DB',
+    linkText: 'Read the docs',
     thumb: '/img/samples/data-transfer-spec.webp',
   },
 ];
@@ -69,6 +75,7 @@ export const reportsAndTraining = [
     title: 'Evaluation of Software Tools for Interactive Storytelling',
     blurb: 'An interactive report comparing four authoring tools for branching game writing, scored against a 33-person survey.',
     href: 'https://storytelling.richardrabil.com/',
+    linkText: 'Read the report',
     thumb: '/img/samples/storytelling-report-site.webp',
   },
   {
@@ -76,6 +83,7 @@ export const reportsAndTraining = [
     title: 'How to Generate Great-Looking Output Using Adobe RoboHelp',
     blurb: 'A recorded tutorial on how to format production-quality output from a RoboHelp project.',
     href: 'https://www.youtube.com/watch?v=fbQ2ypdel0I',
+    linkText: 'Watch the video',
     thumb: '/img/samples/robohelp-video.webp',
   },
   {
@@ -83,6 +91,7 @@ export const reportsAndTraining = [
     title: 'Calydon: High-Level Game Design Document',
     blurb: 'A 2011 design document for an action-adventure RPG, rebuilt in 2026 as a docs-as-code website.',
     href: 'https://gamedesigndoc.richardrabil.com/',
+    linkText: 'Read the design doc',
     thumb: '/img/samples/calydon-design-doc-site.webp',
   },
 ];
@@ -93,6 +102,7 @@ export const iaKm = [
     title: 'Order Out of Chaos: Patterns of Organization for Writing on the Job',
     blurb: 'Reusable organizational patterns for technical writing under real deadline pressure.',
     href: 'https://alistapart.com/article/order-out-of-chaos-patterns-of-organization-for-writing-on-the-job',
+    linkText: 'Read the article',
     thumb: '/img/samples/alistapart-article.webp',
   },
   {
@@ -100,6 +110,7 @@ export const iaKm = [
     title: 'Best Practices for Content Reuse',
     blurb: 'Guidelines for reusing content safely across a documentation set without losing context.',
     href: 'https://richardrabil.com/2020/04/20/some-suggestions-for-content-reuse/',
+    linkText: 'Read the article',
     thumb: '/img/samples/content-reuse.webp',
   },
   {
@@ -107,6 +118,7 @@ export const iaKm = [
     title: 'Content Strategy in Action: Enabling Sales with Product Documentation',
     blurb: 'How documentation structure became a sales enablement asset.',
     href: 'https://richardrabil.com/2023/12/21/my-article-from-stc-intercom-content-strategy-in-action-how-documentation-can-enable-sales/',
+    linkText: 'Read the article',
     thumb: '/img/samples/stc-intercom-article.webp',
   },
   {
@@ -114,6 +126,7 @@ export const iaKm = [
     title: "Designing Wiki Templates for Today's Web",
     blurb: 'Practical guidance for designing wiki page templates that hold up as content scales.',
     href: 'https://richardrabil.com/2018/06/12/my-article-from-stc-intercom-designing-wiki-templates-for-todays-web/',
+    linkText: 'Read the article',
     thumb: '/img/samples/wiki-template.webp',
   },
   {
@@ -121,6 +134,7 @@ export const iaKm = [
     title: 'Getting Organized: Practical Guidelines for Documentation Scalability',
     blurb: 'An InfoDevDC meetup presentation on organizing documentation to scale with a growing team.',
     href: 'https://www.slideshare.net/slideshow/getting-organized-practical-guidelines-for-documentation-scalability/41119405',
+    linkText: 'View the slides',
     thumb: '/img/samples/getting-organized-slide2.webp',
   },
 ];

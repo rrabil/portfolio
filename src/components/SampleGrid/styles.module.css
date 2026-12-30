@@ -85,7 +85,18 @@
   line-height: 1.5;
 }
 
-.row:hover :is(h3, h4) {
+.more {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: 5px;
+  color: var(--p-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.row:hover :is(h3, h4),
+.row:hover .more {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
