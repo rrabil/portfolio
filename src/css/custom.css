@@ -559,7 +559,7 @@ main p a:not([class]):hover {
   grid-column: 2;
 }
 
-.page-resume .page-intro > p:nth-of-type(1) {
+.page-resume .page-intro > p:has(> strong:only-child) {
   max-width: none;
   font-size: 1.125rem;
   line-height: 1.45;
